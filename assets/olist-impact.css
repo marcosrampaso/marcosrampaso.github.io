@@ -1,0 +1,334 @@
+#delivery-impact {
+  --impact-checkpoint: #116d64;
+  --impact-original: #476680;
+  --impact-route: #6451a0;
+}
+
+:root[data-theme="dark"] #delivery-impact {
+  --impact-checkpoint: #82d4c7;
+  --impact-original: #a5c0df;
+  --impact-route: #b9aaff;
+}
+
+#delivery-impact [data-policy="checkpoint"] { --policy-color: var(--impact-checkpoint); }
+#delivery-impact [data-policy="original"] { --policy-color: var(--impact-original); }
+#delivery-impact [data-policy="route"] { --policy-color: var(--impact-route); }
+
+.impact-controls,
+.impact-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.impact-control {
+  display: grid;
+  gap: 5px;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.impact-dashboard {
+  margin: 18px 0 24px;
+}
+
+.impact-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.impact-metrics > div {
+  min-width: 0;
+  padding: 14px clamp(11px, 2.5vw, 23px) 16px;
+}
+
+.impact-metrics > div + div {
+  border-inline-start: 1px solid var(--line);
+}
+
+.impact-metrics dt,
+.impact-metrics .impact-metric-note {
+  color: var(--muted);
+  font-size: .79rem;
+  line-height: 1.25;
+}
+
+.impact-metrics dd {
+  margin: 5px 0;
+  color: var(--policy-color);
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+
+.impact-metrics .impact-metric-note {
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.impact-panel {
+  min-width: 0;
+  padding: clamp(13px, 2.7vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.impact-panel h3 {
+  margin-bottom: 6px;
+  font-size: 1.18rem;
+}
+
+.impact-panel p {
+  margin-bottom: 13px;
+  font-size: .86rem;
+}
+
+.impact-panel .impact-scenario {
+  margin-bottom: 7px;
+  color: var(--policy-color);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.impact-bars {
+  display: grid;
+  gap: 6px;
+}
+
+.impact-bar {
+  display: grid;
+  min-width: 0;
+  min-height: 52px;
+  gap: 7px;
+  padding: 7px 9px 9px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.impact-bar:hover,
+.impact-bar[aria-pressed="true"] {
+  background: var(--soft);
+}
+
+.impact-bar[aria-pressed="true"] {
+  border-color: var(--policy-color);
+}
+
+.impact-bar-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: .84rem;
+  line-height: 1.2;
+}
+
+.impact-bar-heading strong {
+  color: var(--policy-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.impact-bar-track,
+.impact-bar-track > span {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.impact-bar-track {
+  background: var(--line);
+}
+
+.impact-bar-track > span {
+  background: var(--policy-color);
+}
+
+.impact-scale {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--muted);
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.impact-bars + .impact-scale {
+  margin: 5px 10px 0;
+}
+
+.impact-axis-label {
+  color: var(--muted);
+  font-size: .74rem;
+  text-align: center;
+}
+
+.impact-plot-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-bottom: 11px;
+  color: var(--muted);
+  font-size: .74rem;
+  line-height: 1.3;
+}
+
+.impact-plot-key > span:first-child {
+  color: var(--policy-color);
+  font-weight: 700;
+}
+
+.impact-chart-grid {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 3px 6px;
+}
+
+.impact-chart-grid > .impact-scale,
+.impact-chart-grid > .impact-axis-label {
+  grid-column: 2;
+}
+
+.impact-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: -.52em;
+  color: var(--muted);
+  font-size: .72rem;
+  line-height: 1.05;
+  text-align: end;
+}
+
+.impact-plot {
+  position: relative;
+  height: 138px;
+  margin-inline-end: 8px;
+  border-block-end: 1px solid var(--line);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / 3) calc(100% / 3);
+}
+
+.impact-plot > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.impact-dot {
+  position: absolute;
+  inset-block-end: var(--point-y);
+  inset-inline-start: var(--point-x);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transform: translate(-50%, 50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.impact-dot::before {
+  position: absolute;
+  inset: 16px;
+  border: 2px solid var(--policy-color);
+  border-radius: 50%;
+  background: var(--panel);
+  content: '';
+}
+
+.impact-dot > span {
+  position: absolute;
+  inset-block-end: 29px;
+  inset-inline-start: 50%;
+  min-width: 24px;
+  padding: 1px 3px;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--policy-color);
+  font-size: .73rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.impact-dot:hover::before,
+.impact-dot[aria-pressed="true"]::before {
+  background: var(--policy-color);
+}
+
+.impact-dot[aria-pressed="true"] > span {
+  box-shadow: 0 0 0 1px var(--policy-color);
+}
+
+.impact-chart-grid > .impact-scale {
+  margin-inline-end: 8px;
+}
+
+.impact-panel .impact-point-summary {
+  margin: 8px 0 0;
+  padding: 6px 8px;
+  border-inline-start: 2px solid var(--policy-color);
+  background: var(--soft);
+  color: var(--text);
+  font-size: .76rem;
+  line-height: 1.35;
+}
+
+.impact-cost {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.impact-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 630px) {
+  .impact-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .impact-metrics dt,
+  .impact-metrics .impact-metric-note {
+    font-size: .72rem;
+  }
+
+  .impact-plot {
+    height: 152px;
+  }
+}
+
+@media (max-width: 428px) {
+  .impact-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}

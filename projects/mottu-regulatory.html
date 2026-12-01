@@ -3,12 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Regulatory automation for Mottu Mexico | Marcos Bezner</title>
-  <meta name="description" content="Vehicle registration, payment automation, and document reissue workflows at Mottu Mexico.">
+  <title>Getting motorcycles legally on the road at Mottu Mexico | Marcos Bezner</title>
+  <meta name="description" content="How I built fleet automation and operator tools at Mottu Mexico. The May–November 2026 production report covers 11 automation workflows and 7,545 government payments.">
   <meta name="theme-color" content="#f7f6f1">
   <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/project-carousel.css?v=20261201-recruiting">
+  <script src="../assets/project-carousel.js?v=20261201-gallery" defer></script>
+  <style>
+    .regulatory-payments {
+      table-layout: fixed;
+    }
+
+    .regulatory-payments caption {
+      margin-bottom: 8px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .regulatory-payments th,
+    .regulatory-payments td {
+      padding: 8px clamp(5px, 2vw, 13px);
+      white-space: normal;
+    }
+
+    .regulatory-payments :is(th, td):not(:first-child) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .regulatory-payments tbody th {
+      background: transparent;
+      font-weight: 500;
+    }
+
+    .regulatory-payments tfoot {
+      background: var(--panel);
+      font-weight: 700;
+    }
+  </style>
+
+  <script src="../assets/case-navigation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,33 +61,136 @@
   </header>
 
   <main id="main" class="case-main">
-    <a class="back-link" href="../index.html#automation-applications">← Back to projects</a>
+    <a class="back-link" href="../index.html#work">← Back to projects</a>
     <p class="eyebrow">Mottu Mexico · Regulatory operations</p>
-    <h1>Fleet registration &amp; document reissue</h1>
-    <p class="case-lead">I work directly with the Mexico operations team to build and maintain .NET services, browser automations, and the internal tools used to run vehicle registration and document workflows.</p>
+    <h1>Getting motorcycles legally on the road</h1>
+    <p class="case-lead"><strong>I’m the primary engineer responsible for automating the steps that let Mottu’s motorcycles operate legally in Mexico.</strong> I build the .NET services, browser automations, and operator tools for first-plate applications, government payments, and document reissue.</p>
+
+    <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
+      <h2 id="executive-heading">Executive summary</h2>
+      <p>I led the engineering work that automated first registration, government payments, and document reissue for Mottu motorcycles in Mexico.</p>
+      <ul role="list">
+        <li><strong>Registration volume</strong>5,444 motorcycles had their first registration paid between May and November 2026. The dispatch service coordinates 11 production workflows.</li>
+        <li><strong>Faster plate issuance</strong>Typical time to plate issuance fell from 16 to 8 days between May and September, while the queue dropped from 1,366 to 201 motorcycles.</li>
+        <li><strong>Less robot time</strong>The reissue redesign reduced robot time from 33 to 13 minutes per request.</li>
+      </ul>
+    </section>
+
+    <nav class="case-toc" aria-labelledby="case-toc-title">
+      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
+      <a href="#contribution">My contribution</a>
+      <a href="#automations">Production automations</a>
+      <a href="#impact">Measured impact</a>
+      <a href="#payments">Registration volume</a>
+      <a href="#visuals">Project visuals</a>
+      <a href="#monitoring">Monitoring</a>
+    </nav>
 
     <figure class="project-cover cover-mottu-regulatory case-cover">
-      <img src="../assets/images/covers/mottu-regulatory.webp" alt="Illustrated fleet operations center in Mexico with plates and registration cards. Its monitor shows monthly averages of about 1,750 motorcycles and 1,040 payments from May to October 2026." width="1360" height="766" loading="lazy" decoding="async">
+      <img src="../assets/images/covers/mottu-regulatory-v2.webp" alt="Illustration of a Mexican motorcycle fleet operations center with registration documents and license plates." width="1360" height="766" decoding="async">
       <figcaption class="cover-metrics">
-        <div class="cover-stat"><strong>635</strong><span>Reissue cases migrated</span></div>
-        <div class="cover-stat"><strong>60%</strong><span>Fewer robot submissions per request</span></div>
+        <div class="cover-stat"><strong>11</strong><span>Automation workflows in production</span></div>
+        <div class="cover-stat"><strong>5,444</strong><span>Motorcycles with first registration paid · May–Nov 2026</span></div>
       </figcaption>
     </figure>
 
-    <section class="case-section">
-      <h2>Registration and payments</h2>
-      <p>I build and maintain workflows for first-time plate applications, document reissue, and CURP validation. This includes national vehicle registry checks before first-plate applications, REST integrations with internal services, and automated payment file generation.</p>
-      <p>From May through October 2026, the registration and reissue workflows I maintain in Mexico handled approximately 1,750 motorcycles and 1,040 payments per month on average.</p>
+    <section class="case-section" id="contribution">
+      <h2>What I built</h2>
+      <p>I build and maintain workflows for first-plate applications, document reissue, and national ID (CURP) validation. That work includes vehicle registry checks, integration with internal APIs, and automated generation of payment files.</p>
       <p>I added a format check for payment references and reviewed the results with BigQuery.</p>
+      <p>For document reissue, I built an idempotent migration with dry-run validation and moved 635 cases from Pipefy to Mottu’s internal workflow. I integrated DHL tracking, automated eligible approvals using license plate OCR, and redesigned how requests reach the robots.</p>
+      <p>I integrated Angular 16 micro-frontends into the internal admin with single-spa. Operators could track cases through Kanban, open the relevant approval or vehicle page, and confirm receipt at the branch. I also added shipment badges and improved how dynamic forms handle validation and display API errors.</p>
     </section>
 
-    <section class="case-section">
-      <h2>Moving document reissue out of Pipefy</h2>
-      <p>I built an idempotent migration with dry-run validation and moved 635 cases from Pipefy into Mottu’s internal workflow. I integrated shipment tracking and helped deliver a Kanban board so the teams managing reissues could follow cases in the internal workflow.</p>
-      <p>I also redesigned the RPA workflow, lowering average robot submissions from 2.54 to 1.02 per reissue request, a reduction of about 60%.</p>
+    <section class="case-section" id="automations">
+      <h2>What the production automations do</h2>
+      <p>The dispatch service coordinates 11 automation workflows across five areas. The Mexico pools recorded about 494,000 robot runs from May to November 2026.</p>
+      <ul>
+        <li><strong>First registration (4).</strong> Request a filing reference, check status by VIN, retrieve issued plates, and query the national vehicle registry (REPUVE).</li>
+        <li><strong>Payments (1).</strong> Retrieve the electronic tax invoice (CFDI) after payment.</li>
+        <li><strong>Reissue and replacement (3).</strong> Request replacement registration cards, submit plate changes, and download proof of a completed change.</li>
+        <li><strong>Shared processing (2).</strong> Retrieve case documents and cancel cases on the government portal.</li>
+        <li><strong>Plate deregistration (1).</strong> Submit a plate cancellation (<i lang="es">baja</i>) in the State of Mexico.</li>
+      </ul>
+      <p>The rollout included batch recovery for stalled cases, validation for payment codes, and electronic invoice retrieval. The document-reissue workflow had already been running through the dispatch service while requests originated in Pipefy. Customer billing moved into the dispatch service on September 21, 2026.</p>
     </section>
 
-    <section class="case-section">
+    <section class="case-section" id="impact">
+      <h2>What changed for operations</h2>
+      <dl class="case-facts">
+        <div><dt>Motorcycles waiting for plates</dt><dd><strong>1,366 → 201</strong> · 85% fewer, May to September</dd></div>
+        <div><dt>Typical time to plate issuance</dt><dd><strong>16 → 8 days</strong> · May to September</dd></div>
+        <div><dt>Robot time per reissue request</dt><dd><strong>33 → 13 minutes</strong> · after the August redesign</dd></div>
+      </dl>
+      <p>In the reissue workflow I redesigned, average robot submissions per request fell from <strong>2.54 to 1.02</strong>, a reduction of about <strong>60%</strong>. Across the operation, automated review, batch recovery, and payment recovery unblocked <strong>498 cases</strong> without manual handling. The invoice workflow retrieved <strong>4,929 electronic tax invoices</strong> from June through November.</p>
+      <p>The September review also estimated that avoiding 78,000 repeat lookups of already-issued plates freed about 1,950 hours of robot time.</p>
+      <p class="notice">The backlog and time-to-plate figures are team-wide outcomes from the September operational review. Production volumes below come from BigQuery and Datadog as of December 1, 2026.</p>
+    </section>
+
+    <section class="case-section" id="payments">
+      <h2>Registration volume from May to November 2026</h2>
+      <p><strong>5,444 distinct motorcycles</strong> had their first registration paid, clearing the payment step toward legal operation. The report also counted <strong>1,942 motorcycles</strong> with a paid reissue or plate replacement. Across all case types, the workflow processed <strong>7,545 government payments</strong> totaling approximately <strong>MXN 10.6 million</strong>.</p>
+      <table class="regulatory-payments">
+        <caption>Government payments by month the case was opened</caption>
+        <thead><tr><th scope="col">Month</th><th scope="col">First plate</th><th scope="col">Reissue</th><th scope="col"><i lang="es">Baja</i></th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">May</th><td>601</td><td>192</td><td>0</td><td>793</td></tr>
+          <tr><th scope="row">Jun</th><td>545</td><td>46</td><td>0</td><td>591</td></tr>
+          <tr><th scope="row">Jul</th><td>926</td><td>249</td><td>0</td><td>1,175</td></tr>
+          <tr><th scope="row">Aug</th><td>611</td><td>390</td><td>0</td><td>1,001</td></tr>
+          <tr><th scope="row">Sep</th><td>738</td><td>216</td><td>0</td><td>954</td></tr>
+          <tr><th scope="row">Oct</th><td>1,244</td><td>483</td><td>2</td><td>1,729</td></tr>
+          <tr><th scope="row">Nov</th><td>833</td><td>429</td><td>40</td><td>1,302</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>5,498</td><td>2,005</td><td>42</td><td>7,545</td></tr></tfoot>
+      </table>
+      <p class="notice">A motorcycle can have multiple cases. The table counts paid cases by opening month, so late payments can increase recent months’ totals after the December 1 snapshot.</p>
+    </section>
+
+    <section class="case-section" id="visuals" aria-label="Project visuals">
+      <div class="demo-shot">
+        <div class="project-carousel" data-carousel aria-label="Fleet registration gallery">
+                <div class="carousel-slide" data-slide="First-plate registration">
+                  <div class="carousel-data" role="group" aria-label="Paid first-plate cases by opening month">
+                    <strong>First-plate registration</strong>
+                    <p>Paid first-plate cases by opening month · May–Nov 2026</p>
+                    <dl class="carousel-data-columns">
+                      <div><dt>May</dt><dd><b>601</b><span aria-hidden="true" style="--column-height: 40.0667%"></span></dd></div>
+                      <div><dt>Jun</dt><dd><b>545</b><span aria-hidden="true" style="--column-height: 36.3333%"></span></dd></div>
+                      <div><dt>Jul</dt><dd><b>926</b><span aria-hidden="true" style="--column-height: 61.7333%"></span></dd></div>
+                      <div><dt>Aug</dt><dd><b>611</b><span aria-hidden="true" style="--column-height: 40.7333%"></span></dd></div>
+                      <div><dt>Sep</dt><dd><b>738</b><span aria-hidden="true" style="--column-height: 49.2000%"></span></dd></div>
+                      <div><dt>Oct</dt><dd><b>1,244</b><span aria-hidden="true" style="--column-height: 82.9333%"></span></dd></div>
+                      <div><dt>Nov</dt><dd><b>833</b><span aria-hidden="true" style="--column-height: 55.5333%"></span></dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-slide="Fleet operations illustration" hidden>
+                  <img src="../assets/images/covers/mottu-regulatory-v2.webp" alt="Illustration of a Mexican motorcycle fleet operations center with registration documents and license plates." width="1360" height="766" loading="lazy" decoding="async">
+                </div>
+                <div class="carousel-slide" data-slide="Document reissue workflow" hidden>
+                  <div class="carousel-diagram">
+                    <strong>Document reissue</strong>
+                    <dl>
+                      <div><dt>Before</dt><dd>Cases tracked in Pipefy</dd></div>
+                      <div><dt>After migration</dt><dd>Kanban boards in the fleet operations admin</dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-slide="Measured operating impact" hidden>
+                  <div class="carousel-diagram">
+                    <strong>Measured operating impact</strong>
+                    <dl>
+                      <div><dt>16 → 8 days</dt><dd>Typical time to issue a plate · May–Sep</dd></div>
+                      <div><dt>33 → 13 min</dt><dd>Robot time per reissue request</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="monitoring">
       <h2>Monitoring workflows in production</h2>
       <p>I built Datadog dashboards, alerts, and a service-level objective using Terraform. I added metrics for regulatory backlogs, payment failures, and integration health across Brazil and Mexico. I also build internal monitoring screens and contribute to automated tests, code reviews, and CI/CD for applications deployed with Docker and Kubernetes.</p>
     </section>

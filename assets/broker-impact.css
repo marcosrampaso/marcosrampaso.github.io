@@ -1,0 +1,92 @@
+.broker-impact {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--panel);
+  color: var(--text);
+}
+
+.broker-impact .broker-impact-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.9vw, 1.55rem);
+  letter-spacing: -.025em;
+}
+
+.broker-impact-scale {
+  margin: -6px 0 0;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.broker-impact-group {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.broker-impact-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: .9rem;
+  line-height: 1.25;
+}
+
+.broker-impact-heading > span {
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.broker-impact-row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) 3rem;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.3;
+}
+
+.broker-impact-row b {
+  color: var(--text);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.broker-impact-row meter {
+  --broker-bar: var(--muted);
+  width: 100%;
+  height: 9px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--soft);
+}
+
+.broker-impact-with meter {
+  --broker-bar: var(--accent);
+}
+
+.broker-impact-row meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: 3px;
+  background: var(--soft);
+}
+
+.broker-impact-row meter::-webkit-meter-optimum-value {
+  border-radius: 3px;
+  background: var(--broker-bar);
+}
+
+.broker-impact-row meter::-moz-meter-bar {
+  border-radius: 3px;
+  background: var(--broker-bar);
+}

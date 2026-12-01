@@ -4,11 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VPN Broker at Mottu | Marcos Bezner</title>
-  <meta name="description" content="Designing and building a shared API for on-demand VPN provisioning at Mottu.">
+  <meta name="description" content="How I built a shared API for on-demand VPN access at Mottu. A 15-day production snapshot recorded 46 automation workflows and 55,101 VPN leases from five RPA pools.">
   <meta name="theme-color" content="#f7f6f1">
   <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/broker-impact.css">
+  <style>
+    .broker-table {
+      table-layout: fixed;
+    }
+
+    .broker-table th:first-child {
+      width: 31%;
+    }
+
+    .broker-table caption {
+      margin-bottom: 8px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    .broker-table th,
+    .broker-table td {
+      padding: 8px clamp(6px, 2vw, 13px);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .broker-table :is(th, td):not(:first-child) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 450px) {
+      .broker-table {
+        font-size: .77rem;
+      }
+
+      .broker-table th,
+      .broker-table td {
+        padding-inline: 4px;
+      }
+    }
+
+    .broker-table tbody th {
+      background: transparent;
+      font-weight: 500;
+    }
+
+    .broker-table tfoot {
+      background: var(--panel);
+      font-weight: 700;
+    }
+  </style>
+
+  <script src="../assets/case-navigation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,38 +76,114 @@
   </header>
 
   <main id="main" class="case-main">
-    <a class="back-link" href="../index.html#distributed-systems">← Back to projects</a>
+    <a class="back-link" href="../index.html#work">← Back to projects</a>
     <p class="eyebrow">Mottu · Platform engineering</p>
     <h1>VPN Broker</h1>
-    <p class="case-lead">I designed and built a shared API so automation workloads on Kubernetes could request VPN profiles and credentials on demand through time-limited leases.</p>
+    <p class="case-lead"><strong>I designed and built the VPN Broker</strong> to provision time-limited VPN access for automation jobs and a shared HTTP proxy. I implemented the .NET API, client SDK, and automated OpenVPN health checks.</p>
 
-    <figure class="project-cover cover-vpn-broker case-cover">
-      <img src="../assets/images/covers/vpn-broker.webp" alt="Illustration of a VPN Broker host distributing connections to three automation clients. Its monitor shows about 66,500 lease requests in 30 days and six production deployments." width="1360" height="680" loading="lazy" decoding="async">
-      <figcaption class="cover-metrics">
-        <div class="cover-stat"><strong>~66,500</strong><span>Lease requests in 30 days</span></div>
-        <div class="cover-stat"><strong>6</strong><span>Production deployments</span></div>
+    <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
+      <h2 id="executive-heading">Executive summary</h2>
+      <p>I built an on-demand VPN service for automation jobs and a shared HTTP proxy, centralizing access provisioning and connection health checks.</p>
+      <ul role="list">
+        <li><strong>Production adoption</strong>The November 17–December 1, 2026 snapshot documented 46 automation workflows and 55,101 leases across five RPA pools.</li>
+        <li><strong>Mexico reliability</strong>The measured VPN failure rate fell from 7.1% before the rollout to 0.6% in the production snapshot.</li>
+        <li><strong>Brazil reliability</strong>Overall automation errors fell from 36.2% to 13.4% in the comparison. The rate had already started declining before rollout.</li>
+      </ul>
+    </section>
+
+    <nav class="case-toc" aria-labelledby="case-toc-title">
+      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
+      <a href="#broker-impact-title">Before and after</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#lease-flow">How a lease works</a>
+      <a href="#production">Production snapshot</a>
+      <a href="#rollout">Rollout and measurement</a>
+      <a href="#presentation">Presentation</a>
+    </nav>
+
+    <figure class="project-cover case-cover" id="impact">
+      <div class="broker-impact" role="group" aria-labelledby="broker-impact-title">
+        <h2 class="broker-impact-title" id="broker-impact-title">Before and with the VPN Broker</h2>
+        <p class="broker-impact-scale">Production runs · 0–40% scale · measured Nov 25, 2026</p>
+        <div class="broker-impact-group">
+          <div class="broker-impact-heading"><strong>Mexico · VPN failures</strong><span>−92%</span></div>
+          <div class="broker-impact-row"><span>Before</span><meter min="0" max="40" value="7.1" aria-hidden="true"></meter><b>7.1%</b></div>
+          <div class="broker-impact-row broker-impact-with"><span>With Broker</span><meter min="0" max="40" value="0.6" aria-hidden="true"></meter><b>0.6%</b></div>
+        </div>
+        <div class="broker-impact-group">
+          <div class="broker-impact-heading"><strong>Brazil · Overall automation errors</strong><span>−63%</span></div>
+          <div class="broker-impact-row"><span>Before</span><meter min="0" max="40" value="36.2" aria-hidden="true"></meter><b>36.2%</b></div>
+          <div class="broker-impact-row broker-impact-with"><span>With Broker</span><meter min="0" max="40" value="13.4" aria-hidden="true"></meter><b>13.4%</b></div>
+        </div>
+      </div>
+      <figcaption class="cover-metrics cover-metrics-grid">
+        <div class="cover-stat"><strong>46</strong><span>Automations supported · Nov 17–Dec 1, 2026</span></div>
+        <div class="cover-stat"><strong>55,101</strong><span>VPN leases from production RPA pools · same 15 days</span></div>
       </figcaption>
     </figure>
 
-    <section class="case-section">
+    <section class="case-section" id="architecture">
       <h2>Replacing per-deployment configuration</h2>
-      <p>Each deployment previously relied on its own VPN configuration bundle. I built the VPN Broker to centralize provisioning so deployments could request a profile and credentials when a workflow needed VPN access.</p>
+      <p>Each deployment previously relied on its own VPN configuration bundle. Centralized provisioning lets deployments request a profile and credentials whenever a workflow needs VPN access.</p>
     </section>
 
-    <section class="case-section">
+    <section class="case-section" id="lease-flow">
       <h2>How a lease works</h2>
       <div class="architecture" role="group" aria-label="High-level lease flow">
         <div class="workflow-node"><strong>Request</strong>A client requests VPN access when it needs a connection.</div>
         <div class="workflow-node"><strong>Provision</strong>The broker returns a profile and credentials under a time-limited lease.</div>
         <div class="workflow-node"><strong>Connect</strong>The client uses the leased profile to establish an OpenVPN connection.</div>
       </div>
-      <p>I implemented the API in C# with ASP.NET Core on .NET 10, PostgreSQL, and Entity Framework Core. I also built a .NET SDK with a local fallback and automated OpenVPN health checks and recovery.</p>
+      <p>I implemented the API in C# with ASP.NET Core on .NET 10, PostgreSQL, and Entity Framework Core. The .NET SDK supports a local fallback, and the service runs automated OpenVPN health checks and recovery.</p>
+      <p>The automation runtimes request leases for jobs that need VPN access. The HTTP proxy also requests leases and provides shared VPN-backed HTTP access to its clients.</p>
     </section>
 
-    <section class="case-section">
-      <h2>From pilot to production</h2>
-      <p>The service was piloted in Mexico and enabled across six production Kubernetes deployments configured for VPN access in Brazil, Mexico, and the United States. In an early production snapshot, the broker handled about 66,500 lease requests over 30 days.</p>
-      <p>I set up Datadog monitoring for lease requests and fallback behavior to track adoption and connection reliability as more workloads used the broker.</p>
+    <section class="case-section" id="production">
+      <h2>Production snapshot</h2>
+      <p>From <time datetime="2026-11-17">November 17</time> to <time datetime="2026-12-01">December 1, 2026</time>, the broker supported <strong>46 automation workflows</strong>, 35 in Brazil and 11 in Mexico. That count groups versions of the same workflow across 63 distinct XAML scripts.</p>
+
+      <dl class="case-facts">
+        <div><dt>Active RPA pools</dt><dd>5 · two in Brazil and three in Mexico</dd></div>
+        <div><dt>Runs across those pools</dt><dd>59,386</dd></div>
+        <div><dt>VPN leases from those pools</dt><dd>55,101</dd></div>
+      </dl>
+
+      <table class="broker-table">
+        <caption>Automation adoption and lease volume by RPA pool</caption>
+        <thead>
+          <tr><th scope="col">Pool</th><th scope="col">Workflows</th><th scope="col">XAMLs</th><th scope="col">Runs</th><th scope="col">Leases</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Brazil · Fines and payment slips</th><td>28</td><td>28</td><td>28,457</td><td>21,848</td></tr>
+          <tr><th scope="row">Brazil · Traffic fine appeals</th><td>7</td><td>22</td><td>616</td><td>640</td></tr>
+          <tr><th scope="row">Mexico · Regulatory pool 1</th><td>6</td><td>8</td><td>16,408</td><td>16,417</td></tr>
+          <tr><th scope="row">Mexico · Regulatory pool 2</th><td>4</td><td>4</td><td>13,883</td><td>16,174</td></tr>
+          <tr><th scope="row">Mexico · Reissue diagnostics</th><td>1</td><td>1</td><td>22</td><td>22</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>46</td><td>63</td><td>59,386</td><td>55,101</td></tr></tfoot>
+      </table>
+
+      <p class="notice">The workflow and script counts are lower bounds based on sampled Datadog traces. Runs and leases come from unsampled metrics for the five active RPA pools. The shared HTTP proxy is outside these totals. A job can request a new lease if a connection attempt fails.</p>
+    </section>
+
+    <section class="case-section" id="rollout">
+      <h2>Rollout and measurement</h2>
+      <p>After a pilot in Mexico, the broker reached six production Kubernetes deployments of the automation system, with VPN access in Brazil, Mexico, and the United States. An earlier 30-day window recorded about 66,500 lease requests.</p>
+      <p>I set up Datadog monitoring for lease requests and fallback behavior to track adoption and connection reliability.</p>
+      <p>The chart compares the 2026 pre-rollout baselines with the production snapshot measured on November 25. The reductions are relative to each baseline. Mexico counts VPN failures in robot results. Brazil counts automation errors from all causes in Datadog, with November 3–4 excluded due to an automation registration-error spike. Brazil’s error rate had already started falling before rollout.</p>
+    </section>
+
+    <section class="case-section" id="presentation">
+      <h2>Presenting the results</h2>
+      <p>At an internal Mottu tech talk, I shared what we learned from rolling out and operating the VPN Broker in production.</p>
+      <div class="demo-gallery">
+        <figure class="demo-shot">
+          <img src="../assets/images/vpn-broker/presentation.webp" alt="Marcos presenting the VPN Broker results to the Mottu team." width="1280" height="720" loading="lazy" decoding="async">
+        </figure>
+        <figure class="demo-shot">
+          <img src="../assets/images/vpn-broker/discussion.webp" alt="Wide view of the Mottu team listening to Marcos beside the presentation screen." width="1440" height="810" loading="lazy" decoding="async">
+        </figure>
+      </div>
     </section>
 
     <div class="actions">

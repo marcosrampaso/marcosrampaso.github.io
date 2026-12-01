@@ -1,128 +1,379 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <title>Olist Customer Retention Analysis | Marcos Bezner</title>
-  <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png" />
-  <meta name="description" content="An ongoing exploration of customer retention using the public Olist e-commerce dataset.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olist Marketplace Analytics | Marcos Bezner</title>
+  <meta name="description" content="An Olist data science case study on carrier handoff, delivery-risk triage, and the potential impact of early intervention.">
   <meta name="theme-color" content="#f7f6f1">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Olist Marketplace Analytics | Marcos Bezner">
+  <meta property="og:description" content="I added an early carrier checkpoint and estimated how many delivery delays a fixed daily review budget could prevent.">
+  <meta property="og:url" content="https://marcosrampaso.github.io/projects/brazilian_ecommerce.html">
+  <meta property="og:image" content="https://marcosrampaso.github.io/assets/images/olist/logistics-routes.png">
+  <meta property="og:image:alt" content="Map of delivery routes from São Paulo, highlighting 1,117 late deliveries to Rio de Janeiro in the Olist dataset">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://marcosrampaso.github.io/projects/brazilian_ecommerce.html">
+  <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
   <script src="../assets/theme.js"></script>
-  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/olist-data.js" defer></script>
+  <script src="../assets/olist-demo.js" defer></script>
+  <script src="../assets/olist-charts.js" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=20261201-ml-covers">
+  <link rel="stylesheet" href="../assets/olist-case.css">
+  <link rel="stylesheet" href="../assets/olist-charts.css">
+  <link rel="stylesheet" href="../assets/olist-impact.css">
+
+  <script src="../assets/case-navigation.js" defer></script>
 </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Marcos Bezner<span>.</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html#work">Projects</a>
+        <a class="nav-about" href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" hidden><span aria-hidden="true"></span></button>
+      </nav>
+    </div>
+  </header>
 
-<body><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap header-inner">
-<a class="brand" href="../index.html">Marcos Bezner<span>.</span></a>
-<nav class="nav" aria-label="Main navigation"><a href="../index.html#work">Projects</a><a class="nav-about" href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" hidden><span aria-hidden="true"></span></button></nav>
-</div></header>
-  <main id="main" class="layout">
-    <div class="container">
-      <a href="../index.html" class="back-link">← Back to home</a>
+  <main id="main" class="case-main">
+    <a class="back-link" href="../index.html#work">← Back to projects</a>
+    <p class="eyebrow">Personal project · Marketplace analytics</p>
+    <h1 id="top">Olist marketplace analytics</h1>
+    <nav class="olist-quick-links" aria-label="Case shortcuts">
+      <a href="#delivery-workflow">Results</a>
+      <a href="#delivery-impact">Simulator</a>
+      <a href="#insights">Recommendations</a>
+      <a href="#reproduce">Code and results</a>
+    </nav>
+    <p class="case-lead">I built and tested delivery-risk and demand models, then analyzed reviews and repeat purchases using a public dataset of 99,441 Brazilian marketplace orders.</p>
 
-      <h1 id="top">Olist Customer Retention Analysis</h1>
-    <figure class="project-cover cover-olist-retention case-cover">
-      <img src="../assets/images/covers/olist-retention.webp" alt="Illustrated e-commerce fulfillment workspace with parcels ready to ship." width="1200" height="800" loading="lazy" decoding="async">
+    <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
+      <h2 id="executive-heading">Executive summary</h2>
+      <p id="summary"><strong>Test whether earlier delivery triage improves customer ratings and pays for itself.</strong> In the July 2018 replay, the carrier checkpoint flagged 31 deliveries that later arrived late, compared with 23 for a historical route rule. Both reviewed 260 orders at the 5% daily limit.</p>
+      <ul role="list">
+        <li><strong>Customer ratings</strong><span>64.2% of rated late deliveries received 1–2 stars, versus 9.5% of rated on-time deliveries. On-time orders still made up about two-thirds of low ratings.</span></li>
+        <li><strong>Financial scenario</strong><span>At 25% prevention and R$100 per avoided delay, the 5% checkpoint estimates two more delays avoided and R$200 in savings before added costs.</span></li>
+        <li><strong>Repeat purchase</strong><span>1.09% of on-time buyers returned within 90 days, versus 0.69% of late buyers. The model found 16 repeat buyers versus 15 for the segment rule in 1,118 slots.</span></li>
+        <li><strong>Demand planning</strong><span>Next-day forecast error fell from 36.5 to 25.6 orders per day, about 30% below the best simple baseline.</span></li>
+      </ul>
+    </section>
+
+    <nav class="case-toc olist-contents" aria-labelledby="case-toc-title">
+      <details>
+        <summary class="case-toc-title" id="case-toc-title">Detailed contents</summary>
+        <div class="olist-contents-grid">
+          <div><h2>Delivery</h2><a href="#delivery-workflow">Carrier checkpoint</a><a href="#delivery-impact">Impact simulator</a><a href="#delivery-risk">Original delivery-risk model</a></div>
+          <div><h2>Customers and demand</h2><a href="#eda">Repeat-purchase patterns</a><a href="#feature-engineering">Prediction setup</a><a href="#modeling">Model comparison</a><a href="#outreach-demo">Try a shortlist</a><a href="#marketplace">Marketplace questions</a></div>
+          <div><h2>Decisions and methods</h2><a href="#insights">Ranked business opportunities</a><a href="#olist-analyses">Models and analyses</a><a href="#reproduce">Reproduce the analysis</a></div>
+        </div>
+      </details>
+    </nav>
+
+    <figure class="project-cover case-cover">
+      <img class="logistics-cover" src="../assets/images/olist/logistics-routes.png" alt="Map of selected delivery routes from São Paulo, highlighting 1,117 late deliveries to Rio de Janeiro between February 2017 and June 2018." width="1440" height="900" decoding="async">
       <figcaption class="cover-metrics">
-        <div class="cover-stat"><strong>100,000+</strong><span>Orders in the public dataset</span></div>
+        <div class="cover-stat"><strong>5,451</strong><span>Eligible orders in the July 2018 test</span></div>
+        <div class="cover-stat"><strong>31 vs 23</strong><span>Recorded late deliveries flagged at 260 reviews per policy</span></div>
       </figcaption>
     </figure>
-      <nav class="case-toc" aria-label="Project contents"><a href="#summary">Project Summary</a><a href="#eda">Exploratory Data Analysis</a><a href="#feature-engineering">Feature Engineering</a><a href="#modeling">Modeling</a><a href="#insights">Insights & Recommendations</a><a href="#conclusion">Conclusion</a></nav>
-<p class="notice">Work in progress. This page describes a retention-focused analysis. The associated repository retains its earlier delivery-delay project name; completed predictive results are not claimed here.</p>
-<p><a href="https://github.com/marcosrampaso/brazilian-ecommerce-delivery-delay-prediction">View the related project repository</a></p>
 
-      <p style="opacity: 0.8; font-style: italic; margin-bottom: 24px;">
-        🚧 This project is currently in progress. The analysis, modeling, and insights are being continuously refined.
-      </p>
+    <dl class="case-facts">
+      <div><dt>My contribution</dt><dd>Designed the carrier checkpoint, engineered time-aware features, and tested review capacity and potential impact.</dd></div>
+      <div><dt>Tools</dt><dd>Python, pandas, scikit-learn, and Matplotlib</dd></div>
+      <div><dt>Data</dt><dd>Public Olist marketplace orders from Brazil</dd></div>
+    </dl>
 
-      <section style="margin-bottom: 32px;">
-        <h2>Project Overview</h2>
-        <p>
-          This project analyzes the
-          <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data">
-            Brazilian E-Commerce Public Dataset by Olist
-          </a>
-          to understand customer behavior and identify patterns related to customer churn and retention.
-          The goal is to translate data-driven findings into actionable business insights that support
-          customer retention strategies in e-commerce.
-        </p>
+    <section class="case-section" id="olist-analyses" aria-labelledby="olist-analyses-heading">
+      <h2 id="olist-analyses-heading">Models and analyses</h2>
+      <div class="project-grid analysis-grid">
+        <article class="project project-summary analysis-card">
+          <figure class="project-cover"><img src="../assets/images/olist/checkpoint-queue.png" alt="" loading="lazy" decoding="async"></figure>
+          <div class="project-body">
+            <h3>Carrier checkpoint</h3>
+            <p>Uses the handoff and remaining time to prioritize orders still open before the deadline.</p>
+            <a class="project-link" href="#delivery-workflow">See the checkpoint results</a>
+          </div>
+        </article>
+        <article class="project project-summary analysis-card">
+          <figure class="project-cover"><img src="../assets/images/olist/delivery-risk-queue.png" alt="" loading="lazy" decoding="async"></figure>
+          <div class="project-body">
+            <h3>Delivery risk at approval</h3>
+            <p>Compares gradient boosting and logistic regression with a historical route and lead-time rule.</p>
+            <a class="project-link" href="#delivery-risk">See the approval-time results</a>
+          </div>
+        </article>
+        <article class="project project-summary analysis-card">
+          <figure class="project-cover"><img src="../assets/images/olist/order-forecast.png" alt="" loading="lazy" decoding="async"></figure>
+          <div class="project-body">
+            <h3>Next-day order forecast</h3>
+            <p>Uses past order counts and day of week to predict the next day's volume.</p>
+            <a class="project-link" href="#order-forecast">See the forecast results</a>
+          </div>
+        </article>
+        <article class="project project-summary analysis-card">
+          <figure class="project-cover"><img src="../assets/images/olist/review-themes.png" alt="" loading="lazy" decoding="async"></figure>
+          <div class="project-body">
+            <h3>Customer review analysis</h3>
+            <p>Classifies written reviews with TF-IDF and compares the themes customers mention.</p>
+            <a class="project-link" href="#review-analysis">See the review results</a>
+          </div>
+        </article>
+        <article class="project project-summary analysis-card">
+          <figure class="project-cover"><img src="../assets/images/olist/experience-segments.png" alt="" loading="lazy" decoding="async"></figure>
+          <div class="project-body">
+            <h3>Order experience clustering</h3>
+            <p>Uses K-means to group orders by fulfillment and order characteristics, then compares ratings across groups.</p>
+            <a class="project-link" href="#experience-clustering">See the cluster profiles</a>
+          </div>
+        </article>
+        <article class="project project-summary analysis-card">
+          <figure class="project-cover"><img src="../assets/images/olist/model-comparison.png" alt="" loading="lazy" decoding="async"></figure>
+          <div class="project-body">
+            <h3>90-day repeat-purchase ranking</h3>
+            <p>Scores customers at first delivery and compares the shortlist with a simple segment rule.</p>
+            <a class="project-link" href="#modeling">See the ranking results</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section" id="delivery-workflow" aria-labelledby="delivery-workflow-heading">
+      <h2 id="delivery-workflow-heading">Adding a carrier checkpoint</h2>
+      <p><strong>At the 5% review limit, the checkpoint flagged 31 recorded late arrivals and the route rule flagged 23, with 260 reviews per policy.</strong> The chart below gives a second comparison at 10% capacity, using all missed deadlines.</p>
+      <p>I kept the approval-time score and evaluated a second score during a daily 8 a.m. scan. Orders entered the queue at the first scan at least 48 hours after approval, while still undelivered and with at least 24 hours left before the deadline. The new model uses the time left and any handoff event recorded by that scan.</p>
+      <p>In July 2018, <strong>7.1%</strong> of orders without a confirmed handoff at the scan missed the deadline, versus <strong>3.3%</strong> with a confirmed handoff. Models for the updated queue used only orders whose deadlines had passed before July. All policies shared the same 5,451 eligible July orders and the same daily review limit.</p>
+      <div class="demo-gallery">
+        <figure class="demo-shot demo-shot-wide" data-olist-chart="checkpoint-queue">
+          <a href="../assets/images/olist/checkpoint-queue.png" aria-label="Open full-size chart of the July review queue"><img src="../assets/images/olist/checkpoint-queue.png" alt="With 530 reviews each, the route rule flagged 55 missed deadlines, the original model 54, the retrained approval-feature model 61, and the carrier checkpoint 74." width="1200" height="608" loading="lazy" decoding="async"></a>
+          <figcaption><strong>July replay with up to 10% of eligible orders reviewed each day</strong>The checkpoint flagged 74 missed deadlines, compared with 61 from retraining on approval data alone, 55 from the historical route rule, and 54 from the original model.</figcaption>
+        </figure>
+      </div>
+      <p>Among orders with a recorded late arrival, the checkpoint flagged 42, versus 26 from the original model and 33 from the route rule. The week-block 95% interval for the gain over the original model ranged from −3 to +40 flagged late arrivals. The holdout covers one month, so the size of that gain remains uncertain.</p>
+      <details class="notice">
+        <summary>Explain the case in 90 seconds</summary>
+        <p>Operations can only review a limited number of orders each day. I compared a historical route rule with a model that scores open orders on the first 8 a.m. scan at least 48 hours after approval. The model uses the time left and carrier handoff events recorded by that scan.</p>
+        <p>In the July 2018 replay, both policies reviewed 260 orders at the 5% limit. The checkpoint flagged 31 recorded late arrivals and the route rule flagged 23. I would randomly assign first-time customers to the two policies, hold review capacity and the intervention protocol fixed, and measure on-time arrivals and review cost. The replay measures which cases the model flagged. The pilot would measure how many delays the team prevented.</p>
+      </details>
+    </section>
+
+    <section class="case-section" id="delivery-impact" aria-labelledby="delivery-impact-heading">
+      <h2 id="delivery-impact-heading">How much could early review prevent?</h2>
+      <p>Compare models on the same July orders. Adjust the review limit and the share of flagged delays your team could prevent.</p>
+      <div class="impact-controls">
+        <div class="impact-control">
+          <label for="delivery-capacity">Daily review limit</label>
+          <select class="case-select" id="delivery-capacity" aria-controls="delivery-impact-result">
+            <option value="0.05" selected>5% of eligible orders</option>
+            <option value="0.10">10% of eligible orders</option>
+            <option value="0.20">20% of eligible orders</option>
+          </select>
+        </div>
+        <div class="impact-control">
+          <label for="delivery-prevention">Assumed prevention rate</label>
+          <select class="case-select" id="delivery-prevention" aria-controls="delivery-impact-result">
+            <option value="0.10">10% · conservative scenario</option>
+            <option value="0.25" selected>25% · middle scenario</option>
+            <option value="0.40">40% · optimistic scenario</option>
+          </select>
+        </div>
+      </div>
+      <div class="impact-dashboard" id="impact-dashboard" hidden>
+        <dl class="impact-metrics">
+          <div><dt>Estimated delays prevented</dt><dd data-impact-value="prevented"></dd><dd class="impact-metric-note" data-impact-value="selected-policy"></dd></div>
+          <div><dt data-impact-value="comparison-label"></dt><dd data-impact-value="difference"></dd><dd class="impact-metric-note">With the same number of reviews</dd></div>
+          <div><dt>Reviews in the July replay</dt><dd data-impact-value="reviews"></dd><dd class="impact-metric-note" data-impact-value="limit-label"></dd></div>
+        </dl>
+        <div class="impact-charts">
+          <section class="impact-panel" aria-labelledby="impact-comparison-heading">
+            <h3 id="impact-comparison-heading">Estimated impact by model</h3>
+            <p class="impact-scenario" data-impact-value="comparison-scenario"></p>
+            <p>Select a model to compare its impact at different review limits.</p>
+            <div class="impact-bars" id="impact-policy-bars" role="group" aria-label="Compare models"></div>
+            <div class="impact-scale" id="impact-policy-scale" aria-hidden="true"></div>
+            <div class="impact-axis-label">Estimated delays prevented</div>
+          </section>
+          <section class="impact-panel" aria-labelledby="impact-workload-heading">
+            <h3 id="impact-workload-heading">Impact by review workload</h3>
+            <p class="impact-scenario" data-impact-value="workload-scenario"></p>
+            <p>Select a point to change the daily review limit.</p>
+            <div class="impact-plot-key"><span data-impact-value="plot-policy"></span><span>Estimated delays prevented</span></div>
+            <div class="impact-chart-grid">
+              <div class="impact-y-axis" id="impact-y-axis" aria-hidden="true"></div>
+              <div class="impact-plot" id="impact-workload" role="group" aria-label="Review limits">
+                <canvas aria-hidden="true"></canvas>
+              </div>
+              <div class="impact-scale" id="impact-x-axis" aria-hidden="true"></div>
+              <div class="impact-axis-label">Number of reviews in July</div>
+            </div>
+            <p class="impact-point-summary" data-impact-value="workload-detail"></p>
+          </section>
+        </div>
+        <p class="impact-cost" data-impact-value="break-even"></p>
+      </div>
+      <p class="notice" id="impact-status"><output id="delivery-impact-result" for="delivery-capacity delivery-prevention" aria-live="polite">In 260 reviews at the 5% daily limit, the checkpoint is estimated to prevent 7.75 late deliveries, versus 5.75 with the route rule. The estimates assume a 25% prevention rate.</output></p>
+      <p>At a 5% limit, the checkpoint flagged 31 recorded late arrivals and the route rule flagged 23, with 260 reviews each. At a 10% limit, the checkpoint flagged 42 and the rule flagged 33, with 530 reviews each. The 5% queue is a lower-workload starting point for a pilot.</p>
+      <p>Estimated delays prevented equal the flagged late arrivals multiplied by the assumed prevention rate. Expected net value subtracts review and model costs from the value of those avoided delays. The dataset has no intervention or review cost records, so the results are scenarios for a prospective pilot.</p>
+    </section>
+
+    <section class="case-section" id="delivery-risk" aria-labelledby="delivery-risk-heading">
+      <h2 id="delivery-risk-heading">Original model at order approval</h2>
+      <p>I scored each order at approval using seller and destination states, days until the promised date, time to approval, item and seller counts, order value, freight share, and weekday. The target was an order still undelivered at the end of its promised date. Each order counted once, including orders with more than one seller.</p>
+      <p>I trained on 60,149 orders whose deadlines had passed before April 2018 and tested on 19,989 orders approved from April through June. In the test, 1,163 missed their promised date (5.8%). Gradient boosting reached <strong>0.180 average precision</strong>, versus 0.162 for logistic regression and 0.158 for historical risk by route and promised lead time.</p>
+      <div class="demo-gallery">
+        <figure class="demo-shot demo-shot-wide" data-olist-chart="delivery-risk-queue">
+          <a href="../assets/images/olist/delivery-risk-queue.png" aria-label="Open full-size chart of missed deadlines flagged"><img src="../assets/images/olist/delivery-risk-queue.png" alt="At a 10 percent daily review budget, the route rule flagged 25.6 percent of missed deadlines, logistic regression flagged 25.1 percent, and gradient boosting flagged 26.9 percent." width="1200" height="608" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Historical replay with 1,956 review slots</strong>Each method could use up to 10% of the orders approved each day. Gradient boosting flagged 313 missed deadlines, the route rule flagged 298, and logistic regression flagged 292.</figcaption>
+        </figure>
+      </div>
+      <p>The gain over the route rule was 15 flagged orders. A 95% interval from resampling test days ranged from −9 to +37, so I would keep the route rule as the benchmark. The replay measures which orders would have been flagged. A live pilot would be needed to measure how often an intervention gets an order back on schedule.</p>
+    </section>
+
+    <section class="case-section" id="eda" aria-labelledby="eda-heading">
+      <h2 id="eda-heading">How often customers returned</h2>
+      <p>The raw dataset contains 99,441 orders and 96,096 unique customers. I linked orders using Olist’s persistent customer ID and took each customer’s first recorded order across all statuses. I required a valid first delivery and excluded customers who had already placed another order by that delivery. A later purchase counted if it was delivered within 45 days of being placed.</p>
+      <p>The analysis starts with purchases from February 2017 because earlier months have sparse coverage. The snapshot ends before September 2018, when recorded volume dropped from 6,512 orders in August to 16 in September.</p>
+      <p>Across the same 41,741 customers, 243 bought again within 30 days (0.58%), 469 within 90 days (1.12%), and 749 within 180 days (1.79%). When I ignored purchases made in the first 24 hours after delivery, the 90-day rate was 1.07%.</p>
+      <p>In the larger cohort of 61,435 customers with a fully observed 90-day window, 625 of 57,093 customers whose first order arrived on time bought again (1.09%). Among customers whose first order arrived late, 30 of 4,342 did (0.69%). This is a historical association. The proposed pilot would estimate how delivery triage affects repeat purchase.</p>
+      <div class="demo-gallery">
+        <figure class="demo-shot demo-shot-wide" data-olist-chart="repurchase-horizons">
+          <img src="../assets/images/olist/repurchase-horizons.png" alt="Repeat-purchase rates rose from 0.58% after 30 days to 1.79% after 180 days." width="1008" height="630" loading="lazy" decoding="async">
+          <figcaption><strong>Three follow-up windows</strong>Each bar uses the same customers. Read across to see how much the repeat-purchase rate changes as customers get more time to return.</figcaption>
+        </figure>
+        <figure class="demo-shot demo-shot-wide" data-olist-chart="repurchase-cohorts">
+          <img src="../assets/images/olist/repurchase-cohorts.png" alt="Monthly 90-day repeat-purchase rates ranged from 0.83% in December 2017 to 1.43% in September 2017." width="1008" height="702" loading="lazy" decoding="async">
+          <figcaption><strong>Repeat purchase by month</strong>The chart groups customers by the month of their first delivery, from February 2017 to March 2018. The shaded band shows 95% Wilson confidence intervals.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" id="feature-engineering" aria-labelledby="features-heading">
+      <h2 id="features-heading">What the model knew at delivery</h2>
+      <p>The model scores a customer at first delivery and predicts whether they will place a qualifying repeat order in the next 90 days. I used the destination state, category of the most expensive item, item and seller counts, item value, freight, and both the promised and actual delivery times to capture whether the order arrived late.</p>
+      <p>The 90-day target takes up to 135 days to verify. Training scores ran through October 16, 2017, so all training outcomes were known before the test began. The training set had 291 repeat buyers among 24,747 customers. The March 1–April 18, 2018 holdout had 103 among 11,188 (0.92%).</p>
+    </section>
+
+    <section class="case-section" id="modeling" aria-labelledby="modeling-heading">
+      <h2 id="modeling-heading">Did the models improve the ranking?</h2>
+      <p>I compared logistic regression and gradient boosting with the base rate and a segment baseline. The segment baseline used the category of the most expensive item and whether the order arrived late, with rates pulled toward the training average for smaller segments. Average precision summarizes performance across the ranking. Top-10% lift compares the repeat-purchase rate among the highest-ranked customers with the overall rate.</p>
+      <p>Logistic regression led with 1.17% average precision and 1.55× lift in the top 10%. The segment rule reached 1.05% and 1.46×. The 95% paired bootstrap interval for the difference in average precision ranged from −0.18 to +0.52 percentage points. The logistic model’s lift interval ranged from 0.90× to 2.20×.</p>
+      <div class="demo-gallery">
+        <figure class="demo-shot demo-shot-wide" data-olist-chart="model-comparison">
+          <img src="../assets/images/olist/model-comparison.png" alt="Average precision was 0.92% for prevalence, 1.05% for the segment rule, 1.17% for logistic regression, and 0.96% for gradient boosting. Top-10% precision was 0.92%, 1.34%, 1.43%, and 0.63%, respectively." width="1008" height="837" loading="lazy" decoding="async">
+          <figcaption><strong>Chronological holdout</strong>Compare average precision across the full ranking with precision among the top 10% of customers.</figcaption>
+        </figure>
+      </div>
+      <section id="outreach-demo" aria-labelledby="outreach-demo-heading">
+        <h3 id="outreach-demo-heading">Try an outreach shortlist</h3>
+        <p>Choose a share of the holdout to compare how many observed repeat buyers each ranking would have shortlisted. Random selection is shown as an expectation.</p>
+        <label for="outreach-capacity">Share of customers to shortlist</label>
+        <select class="case-select" id="outreach-capacity" aria-controls="outreach-result">
+          <option value="5" data-result="At 559 slots, the segment rule included 9 repeat buyers, logistic regression included 8, and gradient boosting included 2. Random selection would average 5.15.">5%</option>
+          <option value="10" data-result="At 1,118 slots, the segment rule included 15 repeat buyers, logistic regression included 16, and gradient boosting included 7. Random selection would average 10.29." selected>10%</option>
+          <option value="20" data-result="At 2,237 slots, the segment rule included 26 repeat buyers, logistic regression included 32, and gradient boosting included 15. Random selection would average 20.59.">20%</option>
+        </select>
+        <p class="notice"><output id="outreach-result" for="outreach-capacity" aria-live="polite">At 1,118 slots, the segment rule included 15 repeat buyers, logistic regression included 16, and gradient boosting included 7. Random selection would average 10.29.</output></p>
       </section>
+    </section>
 
-      <h2 id="summary">Project Summary</h2>
-      <p>
-        From a business perspective, a key question for e-commerce operations is:
-        <strong>
-          "Which customers are unlikely to return, and what behavioral patterns can indicate churn risk?"
-        </strong>
-      </p>
+    <section class="case-section" id="marketplace" aria-labelledby="marketplace-heading">
+      <h2 id="marketplace-heading">Six questions about the marketplace</h2>
+      <p>I analyzed 82,941 delivered orders placed from February 2017 through June 2018, with deliveries and reviews recorded before September 2018. I aggregated line items to one row per order. Each item could come from a different seller. The volume forecast uses its own June–July 2018 holdout and counts all orders placed.</p>
 
-      <p>
-        This project follows an end-to-end data science workflow, including data cleaning,
-        exploratory data analysis (EDA), feature engineering, and churn-oriented customer analysis.
-        Predictive modeling is planned as a next step.
-      </p>
+      <h3 id="review-analysis">What do customers mention in their reviews?</h3>
+      <p>In 7,060 written reviews for purchases from April to June 2018, a TF-IDF logistic model distinguished 1–2-star reviews from 4–5-star reviews with 0.910 average precision. The share of low ratings was 23.2%. A separate Portuguese keyword analysis found late or missing delivery in 20.6% of low-rated comments and 1.1% of high-rated comments. Fast delivery appeared in 27.1% of high-rated comments. Keyword counts capture explicit mentions.</p>
+      <div class="demo-gallery">
+        <figure class="demo-shot demo-shot-wide" data-olist-chart="review-themes">
+          <a href="../assets/images/olist/review-themes.png" aria-label="Open full-size chart of review topics"><img src="../assets/images/olist/review-themes.png" alt="Late or missing delivery was mentioned in 20.6% of low-rated comments and 1.1% of high-rated comments. Fast delivery appeared in 27.1% of high-rated comments." width="1224" height="680" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Topics by rating</strong>Shares of written reviews containing Portuguese terms associated with each topic.</figcaption>
+        </figure>
+      </div>
 
-      <ul>
+      <h3 id="experience-clustering">What can we learn from customers who left no comment?</h3>
+      <p>There were 48,724 orders with a rating and no written comment, and 605 without a recorded rating. I clustered orders by delivery time, promised time, item value, freight share, and item and seller counts. Among ratings without text, 22.0% were low in the cluster with a median of two sellers, compared with 3.1% in the fastest cluster. This flags a group to investigate. The reasons behind individual ratings and the experience of unrated customers remain unknown.</p>
+
+      <h3 id="order-forecast">How well can we forecast daily orders?</h3>
+      <p>Across 61 days in June and July 2018, Ridge regression predicted next-day order volume with a mean absolute error of 25.6 orders per day, about 30% lower than the best simple baseline of 36.5 from using the previous day's count. The model used only past order counts and the day of the week.</p>
+      <div class="demo-gallery">
+        <figure class="demo-shot demo-shot-wide" data-olist-chart="order-forecast">
+          <a href="../assets/images/olist/order-forecast.png" aria-label="Open full-size chart of next-day order volume"><img src="../assets/images/olist/order-forecast.png" alt="Actual and predicted order counts by day in June and July 2018. The Ridge forecast averaged 25.6 orders of absolute error per day." width="1224" height="680" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Next-day order volume</strong>The model was fitted before June. Each prediction used order history only through the previous day.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Where could delivery operations improve?</h3>
+      <p>Among rated orders, 64.2% of late deliveries received 1 or 2 stars, compared with 9.5% of deliveries that met the promise. Median carrier transit was 27.4 days for late orders and 7.1 for on-time orders with valid stage timestamps. São Paulo → Rio de Janeiro led single-seller routes in late-order count, with 1,117 late out of 7,143 (15.6%), making it a starting point for a carrier investigation.</p>
+      <div class="demo-gallery">
+        <figure class="demo-shot demo-shot-wide" data-olist-chart="delivery-and-ratings">
+          <a href="../assets/images/olist/delivery-and-ratings.png" aria-label="Open full-size chart of ratings and delivery"><img src="../assets/images/olist/delivery-and-ratings.png" alt="Low ratings among rated orders rose from 9.5% for on-time deliveries to 64.2% for late deliveries." width="1224" height="646" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Ratings and delivery</strong>A late order arrived after its promised calendar date.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Which categories drew low ratings even when delivery was on time?</h3>
+      <p>Among on-time orders with a single known product category and at least 200 ratings per category, office furniture had the highest share of 1–2-star ratings, at 17.7% of 1,042 ratings. Audio followed at 14.6% of 253. These order ratings are a starting point for investigating product, packaging, or fulfillment problems.</p>
+
+      <h3>Which features matter, and when are they available?</h3>
+      <p>Item counts, distinct seller counts, item value, and freight share capture order complexity at purchase. Promised lead time and the state-to-state route add delivery context. Actual delivery time belongs in post-delivery analysis. Review text is available only after the customer responds. For demand forecasting I used lagged daily counts, rolling averages ending the day before the forecast, and weekday.</p>
+    </section>
+
+    <section class="case-section" id="insights" aria-labelledby="insights-heading">
+      <h2 id="insights-heading">Ranked business opportunities</h2>
+      <p id="conclusion">I prioritized actions by strength of evidence, operational reach, and how directly a team could test them. The historical results indicate where to start, and a pilot can measure the gain in practice.</p>
+      <ol class="olist-opportunities">
         <li>
-          <strong>Problem:</strong> Low customer retention directly impacts revenue and long-term growth in e-commerce.
+          <h3>Pilot earlier delivery triage</h3>
+          <p>At the 5% review limit, the carrier checkpoint flagged <strong>31 recorded late deliveries</strong> versus 23 for the route rule, with 260 reviews each. Randomly assign first-time customers to the two policies and keep review capacity and the intervention protocol equivalent.</p>
+          <p class="olist-opportunity-measure"><strong>Measure</strong> On-time delivery, 1–2-star ratings and response rates, intervention costs, and incremental repeat purchases 90 days after assignment. Net value combines direct savings and the contribution margin on additional purchases, minus added costs.</p>
+          <a href="#delivery-impact">Explore the estimated impact</a>
         </li>
         <li>
-          <strong>Data:</strong> Real-world Olist dataset with 100k+ orders (2016–2018), including customer, order,
-          product, payment, delivery, and review information.
+          <h3>Investigate the São Paulo → Rio de Janeiro route</h3>
+          <p>It led comparable single-seller routes by late-order count, with <strong>1,117 of 7,143 deliveries late (15.6%)</strong>. Audit the timing of handoffs and carrier transit by seller and carrier to find where delays accumulate.</p>
+          <p class="olist-opportunity-measure"><strong>Measure</strong> Share of late deliveries and 90th-percentile transit time on the route.</p>
         </li>
         <li>
-          <strong>Current Approach:</strong> Exploratory Data Analysis and customer behavior profiling using RFM-style
-          metrics (recency, frequency, monetary value).
+          <h3>Use the forecast to plan staffing</h3>
+          <p>In the 61-day test, the Ridge forecast reduced mean absolute error by <strong>about 30%</strong> against the previous-day baseline. Compare predicted order volume with the triage team's actual workload before using it to schedule shifts.</p>
+          <p class="olist-opportunity-measure"><strong>Measure</strong> End-of-day backlog and overtime hours.</p>
         </li>
         <li>
-          <strong>Preliminary Insight:</strong> Purchase frequency and repeat-purchase behavior are being explored. Causes of non-return have not been established.
+          <h3>Investigate low ratings on orders that arrived on time</h3>
+          <p>Office furniture drew <strong>17.7% low ratings</strong> among 1,042 rated orders in the on-time, single-category sample. Audio followed at 14.6%. Review complaint and return reasons to identify product, listing, or packaging issues.</p>
+          <p class="olist-opportunity-measure"><strong>Measure</strong> Share of 1–2 star ratings and return rate by category.</p>
         </li>
         <li>
-          <strong>Next Steps:</strong> Feature engineering and supervised learning models (e.g., Random Forest or
-          XGBoost) to estimate churn risk.
+          <h3>Test retention outreach at a small scale</h3>
+          <p>Only <strong>1.12% of observed buyers</strong> repurchased within 90 days. The modeled shortlist found 16 eventual repeat buyers versus 15 for the simpler segment rule. Start with a randomized offer test using the segment rule.</p>
+          <p class="olist-opportunity-measure"><strong>Measure</strong> Incremental repeat purchases and contribution margin after campaign costs.</p>
         </li>
-      </ul>
+      </ol>
+    </section>
 
-      <h2 id="eda">Exploratory Data Analysis</h2>
-      <p>
-        The exploratory analysis focuses on understanding purchase frequency, customer recency,
-        order value distributions, and product category behavior.
-        Visualizations and statistical summaries are used to highlight patterns related to retention and churn.
-      </p>
-      <!-- Gráficos e análises serão adicionados aqui -->
-
-      <h2 id="feature-engineering">Feature Engineering</h2>
-      <p>
-        Planned features include recency, frequency, monetary value (RFM),
-        delivery delay indicators, review scores, and product category aggregation at the customer level.
-      </p>
-      <!-- Documentação das features será adicionada aqui -->
-
-      <h2 id="modeling">Modeling</h2>
-      <p>
-        The modeling phase will focus on supervised classification techniques to estimate churn probability.
-        Model performance will be evaluated using metrics such as precision, recall, F1-score, and ROC-AUC.
-      </p>
-      <!-- Modelos e métricas serão adicionados aqui -->
-
-      <h2 id="insights">Insights & Recommendations</h2>
-      <p>
-        Business-oriented insights and recommendations will be derived from both exploratory analysis
-        and model outputs, with a focus on actionable retention strategies.
-      </p>
-      <!-- Insights finais serão adicionados aqui -->
-
-      <h2 id="conclusion">Conclusion</h2>
-      <p>
-        This project aims to demonstrate how data analysis can support customer retention decisions in e-commerce.
-        Final conclusions and results will be added as the project progresses.
-      </p>
-    </div>
+    <section class="case-section" id="reproduce" aria-labelledby="reproduce-heading">
+      <h2 id="reproduce-heading">Reproduce the analysis</h2>
+      <p>Start with the public Olist CSVs. The project README documents how to replay the approval and carrier queues, regenerate the impact scenarios, and reproduce the retention and marketplace analyses.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/marcosrampaso/olist-customer-retention">Project repository <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist dataset on Kaggle <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="gallery-note">Charts based on the Brazilian E-Commerce Public Dataset by Olist. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The cover shows schematic connections between states using <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html">IBGE boundaries</a>.</p>
+    </section>
   </main>
-  <!-- Footer -->
-  <footer class="site-footer"><div class="wrap footer-inner"><p>Marcos Bezner · São Paulo, Brazil</p><nav class="footer-links" aria-label="Social links"><a href="mailto:marcosbezner@gmail.com">Email</a><a href="https://www.linkedin.com/in/marcos-bezner/">LinkedIn</a><a href="https://github.com/marcosrampaso">GitHub</a></nav></div></footer>
-</body>
 
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Marcos Bezner · São Paulo, Brazil</p>
+      <nav class="footer-links" aria-label="Social links">
+        <a href="mailto:marcosbezner@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/marcos-bezner/">LinkedIn</a>
+        <a href="https://github.com/marcosrampaso">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
 </html>

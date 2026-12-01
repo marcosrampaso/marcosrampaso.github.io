@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batalha Naval | Marcos Bezner</title>
+  <meta name="description" content="A UTFPR distributed Battleship prototype with a Python coordinator and client, TCP sockets, and a multithreaded C room server.">
+  <meta name="theme-color" content="#f7f6f1">
+  <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <script src="../assets/case-navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Marcos Bezner<span>.</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html#work">Projects</a>
+        <a class="nav-about" href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" hidden><span aria-hidden="true"></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-main">
+    <a class="back-link" href="../index.html#distributed-game-rooms">← Back to projects</a>
+    <p class="eyebrow">UTFPR · Distributed systems coursework</p>
+    <h1>Batalha Naval</h1>
+    <p class="case-lead">I built a distributed Battleship prototype with a Python terminal client and coordinator, and a multithreaded C server that hosts rooms for two players.</p>
+
+    <figure class="project-cover case-cover cover-batalha-naval">
+      <img src="../assets/images/covers/batalha-naval.webp" alt="Illustration of two Battleship boards with ships and hit and miss markers" width="1440" height="811" decoding="async">
+      <figcaption class="cover-metrics">
+        <div class="cover-stat"><strong>2 players</strong><span>Each room accepts two TCP clients</span></div>
+        <div class="cover-stat"><strong>10 × 10</strong><span>Board printed by the terminal client</span></div>
+      </figcaption>
+    </figure>
+
+    <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
+      <h2 id="executive-heading">Executive summary</h2>
+      <p>I used sockets and threads to connect a central room coordinator with processing servers and game clients.</p>
+      <ul role="list">
+        <li><strong>Room discovery</strong>Each room registers its address with the coordinator. A client asks for an available room and then connects directly to it.</li>
+        <li><strong>Match lifecycle</strong>A room accepts two clients before starting the match routine. The documented protocol covers setup, shots, and the match result.</li>
+        <li><strong>Concurrent requests</strong>A semaphore protects the room lookup and state update so competing requests cannot interleave those operations.</li>
+      </ul>
+    </section>
+
+    <nav class="case-toc" aria-labelledby="case-toc-title">
+      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
+      <a href="#gameplay">Gameplay</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#lifecycle">Room lifecycle</a>
+      <a href="#concurrency">Concurrency</a>
+      <a href="#source">Source and protocol</a>
+    </nav>
+
+    <section class="case-section" id="gameplay" aria-labelledby="gameplay-title">
+      <h2 id="gameplay-title">The game</h2>
+      <p>Two players place ships on 10 × 10 boards and take turns choosing coordinates to fire at. The game logic tracks hits, misses, and sunk ships. The Python terminal client can print both the player's board and the opponent view sent by the room.</p>
+    </section>
+
+    <section class="case-section" id="architecture" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">Architecture</h2>
+      <div class="architecture" role="group" aria-label="Room discovery and gameplay">
+        <div class="workflow-node"><strong>Client</strong>Requests a room from the coordinator and connects to the returned address.</div>
+        <div class="workflow-node"><strong>Coordinator</strong>Registers rooms, tracks availability, and returns an available address.</div>
+        <div class="workflow-node"><strong>Processing server</strong>Starts a thread and listening socket for each room.</div>
+        <div class="workflow-node"><strong>Room</strong>Accepts two client connections and starts the match routine.</div>
+      </div>
+      <div class="demo-gallery">
+        <figure class="demo-shot demo-shot-wide">
+          <a href="../assets/images/batalha-naval/arquitetura.png" aria-label="Open the original architecture diagram">
+            <img src="../assets/images/batalha-naval/arquitetura.png" alt="Original architecture diagram in Portuguese showing room registration, client discovery, gameplay, and match reporting" width="766" height="751" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Original project diagram</strong>It traces room registration, the client's handoff from the coordinator to the room, and the planned match-result message.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section" id="lifecycle" aria-labelledby="lifecycle-title">
+      <h2 id="lifecycle-title">Room lifecycle</h2>
+      <p>A processing server starts one thread per room on consecutive ports. A room announces its address to the coordinator and starts the match routine after two players connect. The coordinator can consume a match result and mark the room available. In the repository snapshot, the C room routine still reads ship placements and shots from the server terminal, and sending the final room update is left as a comment.</p>
+    </section>
+
+    <section class="case-section" id="concurrency" aria-labelledby="concurrency-title">
+      <h2 id="concurrency-title">Concurrency</h2>
+      <p>The coordinator accepts room registrations and client requests on separate sockets. It looks for a room that already has one waiting player before using an empty room. A semaphore keeps the availability check and the reservation in the same critical section.</p>
+    </section>
+
+    <section class="case-section" id="source" aria-labelledby="source-title">
+      <h2 id="source-title">Source and protocol</h2>
+      <p>The coursework repository documents the message format and how the coordinator, processing server, and client communicate.</p>
+      <a class="button primary" href="https://github.com/marcosrampaso/Sistemas-Distribuidos/tree/main/Servidor_Hospedagem_Jogos">View the original Batalha Naval project <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Marcos Bezner · São Paulo, Brazil</p>
+      <nav class="footer-links" aria-label="Social links">
+        <a href="mailto:marcosbezner@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/marcos-bezner/">LinkedIn</a>
+        <a href="https://github.com/marcosrampaso">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

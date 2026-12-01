@@ -3,16 +3,10 @@
 <head>
     
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    <link rel="stylesheet" href="./leaflet/leaflet.css">
+    <link rel="stylesheet" href="./research-map.css">
+    <script src="./leaflet/leaflet.js"></script>
+    <script src="./research-basemap.js"></script>
     
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -78,24 +72,7 @@
 
         
     
-            var tile_layer_61d0beec08546741012f2c2c4b609041 = L.tileLayer(
-                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-                {
-  "minZoom": 0,
-  "maxZoom": 19,
-  "maxNativeZoom": 19,
-  "noWrap": false,
-  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
-  "subdomains": "abc",
-  "detectRetina": false,
-  "tms": false,
-  "opacity": 1,
-}
-
-            );
-        
-    
-            tile_layer_61d0beec08546741012f2c2c4b609041.addTo(map_2d733694aa6e35323e068f6c462f4dfa);
+            addResearchBasemap(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
             var marker_93d790f78d8823bda07bd104ffeae1e1 = L.marker(
@@ -105,15 +82,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_2088331f8b76e4ae68a96e893a2b70b3 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_2088331f8b76e4ae68a96e893a2b70b3 = researchMapPin("blue");
         
     
         var popup_46832ad8c0071d0bf9bdde4091f9c77d = L.popup({
@@ -122,7 +91,7 @@
 
         
             
-                var html_71e3ad82a7cb859b6ceaf049e52d2124 = $(`<div id="html_71e3ad82a7cb859b6ceaf049e52d2124" style="width: 100.0%; height: 100.0%;">sapezal<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 1402282.11<br>Radiação de Fogo (FRP): 168.67</div>`)[0];
+                var html_71e3ad82a7cb859b6ceaf049e52d2124 = `<div id="html_71e3ad82a7cb859b6ceaf049e52d2124" style="width: 100.0%; height: 100.0%;">sapezal<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 1402282.11<br>Radiação de Fogo (FRP): 168.67</div>`;
                 popup_46832ad8c0071d0bf9bdde4091f9c77d.setContent(html_71e3ad82a7cb859b6ceaf049e52d2124);
             
         
@@ -153,15 +122,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_ddae6a75af7a57d2acdcf2412243be82 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_ddae6a75af7a57d2acdcf2412243be82 = researchMapPin("blue");
         
     
         var popup_45c268c76866c627eca9866be6d2ad0d = L.popup({
@@ -170,7 +131,7 @@
 
         
             
-                var html_2057be7a6e3bfb10e417b281deee55f5 = $(`<div id="html_2057be7a6e3bfb10e417b281deee55f5" style="width: 100.0%; height: 100.0%;">sorriso<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 1361551.12<br>Radiação de Fogo (FRP): 169.0</div>`)[0];
+                var html_2057be7a6e3bfb10e417b281deee55f5 = `<div id="html_2057be7a6e3bfb10e417b281deee55f5" style="width: 100.0%; height: 100.0%;">sorriso<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 1361551.12<br>Radiação de Fogo (FRP): 169.0</div>`;
                 popup_45c268c76866c627eca9866be6d2ad0d.setContent(html_2057be7a6e3bfb10e417b281deee55f5);
             
         
@@ -201,15 +162,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_47c506feebdb40cfb11305ddb2d6e96c = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_47c506feebdb40cfb11305ddb2d6e96c = researchMapPin("blue");
         
     
         var popup_19c7eb3ceb4ec56bb122d8b296ef0786 = L.popup({
@@ -218,7 +171,7 @@
 
         
             
-                var html_0c5a1c4a144e4163fdb36b119fb46aac = $(`<div id="html_0c5a1c4a144e4163fdb36b119fb46aac" style="width: 100.0%; height: 100.0%;">diamantino<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 1107527.64<br>Radiação de Fogo (FRP): 151.53</div>`)[0];
+                var html_0c5a1c4a144e4163fdb36b119fb46aac = `<div id="html_0c5a1c4a144e4163fdb36b119fb46aac" style="width: 100.0%; height: 100.0%;">diamantino<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 1107527.64<br>Radiação de Fogo (FRP): 151.53</div>`;
                 popup_19c7eb3ceb4ec56bb122d8b296ef0786.setContent(html_0c5a1c4a144e4163fdb36b119fb46aac);
             
         
@@ -249,15 +202,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_87b8fea51f464241a6f0bf1508c3176c = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_87b8fea51f464241a6f0bf1508c3176c = researchMapPin("blue");
         
     
         var popup_ceecd974e5163e78e50fd7d7ab670b53 = L.popup({
@@ -266,7 +211,7 @@
 
         
             
-                var html_9ff7ff914b25f397900f2361864ce6cc = $(`<div id="html_9ff7ff914b25f397900f2361864ce6cc" style="width: 100.0%; height: 100.0%;">rio brilhante<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 857551.68<br>Radiação de Fogo (FRP): 154.0</div>`)[0];
+                var html_9ff7ff914b25f397900f2361864ce6cc = `<div id="html_9ff7ff914b25f397900f2361864ce6cc" style="width: 100.0%; height: 100.0%;">rio brilhante<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 857551.68<br>Radiação de Fogo (FRP): 154.0</div>`;
                 popup_ceecd974e5163e78e50fd7d7ab670b53.setContent(html_9ff7ff914b25f397900f2361864ce6cc);
             
         
@@ -297,15 +242,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_064299b7da6a1e66dc3b11e3c5cbe262 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "orange",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_064299b7da6a1e66dc3b11e3c5cbe262 = researchMapPin("orange");
         
     
         var popup_984216373862061f5d67a630d0550048 = L.popup({
@@ -314,7 +251,7 @@
 
         
             
-                var html_a897d5c482ce42d99381d1741dbd409c = $(`<div id="html_a897d5c482ce42d99381d1741dbd409c" style="width: 100.0%; height: 100.0%;">são desidério<br>Região: NORDESTE<br>Valor Agropecuário: 814476.56<br>Radiação de Fogo (FRP): 273.5</div>`)[0];
+                var html_a897d5c482ce42d99381d1741dbd409c = `<div id="html_a897d5c482ce42d99381d1741dbd409c" style="width: 100.0%; height: 100.0%;">são desidério<br>Região: NORDESTE<br>Valor Agropecuário: 814476.56<br>Radiação de Fogo (FRP): 273.5</div>`;
                 popup_984216373862061f5d67a630d0550048.setContent(html_a897d5c482ce42d99381d1741dbd409c);
             
         
@@ -345,15 +282,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_5191166958ba4429987b62141508dcf5 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_5191166958ba4429987b62141508dcf5 = researchMapPin("blue");
         
     
         var popup_a47a930e10cfbdd784f14bf850485ab8 = L.popup({
@@ -362,7 +291,7 @@
 
         
             
-                var html_e7b67075436e2adbbe2da4983f5f762c = $(`<div id="html_e7b67075436e2adbbe2da4983f5f762c" style="width: 100.0%; height: 100.0%;">maracaju<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 726916.74<br>Radiação de Fogo (FRP): 143.0</div>`)[0];
+                var html_e7b67075436e2adbbe2da4983f5f762c = `<div id="html_e7b67075436e2adbbe2da4983f5f762c" style="width: 100.0%; height: 100.0%;">maracaju<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 726916.74<br>Radiação de Fogo (FRP): 143.0</div>`;
                 popup_a47a930e10cfbdd784f14bf850485ab8.setContent(html_e7b67075436e2adbbe2da4983f5f762c);
             
         
@@ -393,15 +322,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_9a4a510b25f97eec6ee6aa272fc94e0d = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "purple",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_9a4a510b25f97eec6ee6aa272fc94e0d = researchMapPin("purple");
         
     
         var popup_0756fd143538bb2d35a8659fc39e9730 = L.popup({
@@ -410,7 +331,7 @@
 
         
             
-                var html_646e5f1495827953609ed0b10fe0149b = $(`<div id="html_646e5f1495827953609ed0b10fe0149b" style="width: 100.0%; height: 100.0%;">tupanciretã<br>Região: SUL<br>Valor Agropecuário: 485210.83<br>Radiação de Fogo (FRP): 196.5</div>`)[0];
+                var html_646e5f1495827953609ed0b10fe0149b = `<div id="html_646e5f1495827953609ed0b10fe0149b" style="width: 100.0%; height: 100.0%;">tupanciretã<br>Região: SUL<br>Valor Agropecuário: 485210.83<br>Radiação de Fogo (FRP): 196.5</div>`;
                 popup_0756fd143538bb2d35a8659fc39e9730.setContent(html_646e5f1495827953609ed0b10fe0149b);
             
         
@@ -441,15 +362,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_0ef39cd1ff1ffc613ea982fe53e6e35f = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_0ef39cd1ff1ffc613ea982fe53e6e35f = researchMapPin("blue");
         
     
         var popup_a9297d2b01dcffd414727bd906a4b8a3 = L.popup({
@@ -458,7 +371,7 @@
 
         
             
-                var html_8c8262923dbac491585118af02dfd45a = $(`<div id="html_8c8262923dbac491585118af02dfd45a" style="width: 100.0%; height: 100.0%;">ivinhema<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 394573.15<br>Radiação de Fogo (FRP): 150.6</div>`)[0];
+                var html_8c8262923dbac491585118af02dfd45a = `<div id="html_8c8262923dbac491585118af02dfd45a" style="width: 100.0%; height: 100.0%;">ivinhema<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 394573.15<br>Radiação de Fogo (FRP): 150.6</div>`;
                 popup_a9297d2b01dcffd414727bd906a4b8a3.setContent(html_8c8262923dbac491585118af02dfd45a);
             
         
@@ -489,15 +402,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_2f97e17cdd8d8a4455ed0d116884ba0e = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "orange",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_2f97e17cdd8d8a4455ed0d116884ba0e = researchMapPin("orange");
         
     
         var popup_0225faed9f01c87f648c743300705f1c = L.popup({
@@ -506,7 +411,7 @@
 
         
             
-                var html_5076024c9ced029bfde961f10895207d = $(`<div id="html_5076024c9ced029bfde961f10895207d" style="width: 100.0%; height: 100.0%;">balsas<br>Região: NORDESTE<br>Valor Agropecuário: 391791.91<br>Radiação de Fogo (FRP): 434.0</div>`)[0];
+                var html_5076024c9ced029bfde961f10895207d = `<div id="html_5076024c9ced029bfde961f10895207d" style="width: 100.0%; height: 100.0%;">balsas<br>Região: NORDESTE<br>Valor Agropecuário: 391791.91<br>Radiação de Fogo (FRP): 434.0</div>`;
                 popup_0225faed9f01c87f648c743300705f1c.setContent(html_5076024c9ced029bfde961f10895207d);
             
         
@@ -537,15 +442,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_8242f847ed0e58a99b41a6ba37346e8e = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_8242f847ed0e58a99b41a6ba37346e8e = researchMapPin("blue");
         
     
         var popup_3c636e8439c0c2ee405e89387aa472d1 = L.popup({
@@ -554,7 +451,7 @@
 
         
             
-                var html_0ae18c6878b12b370fc8bc36a3d39e33 = $(`<div id="html_0ae18c6878b12b370fc8bc36a3d39e33" style="width: 100.0%; height: 100.0%;">ipameri<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 368647.11<br>Radiação de Fogo (FRP): 148.0</div>`)[0];
+                var html_0ae18c6878b12b370fc8bc36a3d39e33 = `<div id="html_0ae18c6878b12b370fc8bc36a3d39e33" style="width: 100.0%; height: 100.0%;">ipameri<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 368647.11<br>Radiação de Fogo (FRP): 148.0</div>`;
                 popup_3c636e8439c0c2ee405e89387aa472d1.setContent(html_0ae18c6878b12b370fc8bc36a3d39e33);
             
         
@@ -585,15 +482,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_49f2dd267df616cc93f853c2565717ee = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_49f2dd267df616cc93f853c2565717ee = researchMapPin("blue");
         
     
         var popup_2b2e8bd2a6a43e8ca4fa7cd6622a0118 = L.popup({
@@ -602,7 +491,7 @@
 
         
             
-                var html_484585d1bcbcdcf2fbe4272f28affbfb = $(`<div id="html_484585d1bcbcdcf2fbe4272f28affbfb" style="width: 100.0%; height: 100.0%;">brasnorte<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 368294.31<br>Radiação de Fogo (FRP): 247.0</div>`)[0];
+                var html_484585d1bcbcdcf2fbe4272f28affbfb = `<div id="html_484585d1bcbcdcf2fbe4272f28affbfb" style="width: 100.0%; height: 100.0%;">brasnorte<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 368294.31<br>Radiação de Fogo (FRP): 247.0</div>`;
                 popup_2b2e8bd2a6a43e8ca4fa7cd6622a0118.setContent(html_484585d1bcbcdcf2fbe4272f28affbfb);
             
         
@@ -633,15 +522,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_966fbfda6dd5bc6168eebe5349711326 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "purple",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_966fbfda6dd5bc6168eebe5349711326 = researchMapPin("purple");
         
     
         var popup_fbd8992f8fc204646341878e119ea81b = L.popup({
@@ -650,7 +531,7 @@
 
         
             
-                var html_2c4785a2786acf115f40d6f909a2c335 = $(`<div id="html_2c4785a2786acf115f40d6f909a2c335" style="width: 100.0%; height: 100.0%;">campos novos<br>Região: SUL<br>Valor Agropecuário: 323005.06<br>Radiação de Fogo (FRP): 177.33</div>`)[0];
+                var html_2c4785a2786acf115f40d6f909a2c335 = `<div id="html_2c4785a2786acf115f40d6f909a2c335" style="width: 100.0%; height: 100.0%;">campos novos<br>Região: SUL<br>Valor Agropecuário: 323005.06<br>Radiação de Fogo (FRP): 177.33</div>`;
                 popup_fbd8992f8fc204646341878e119ea81b.setContent(html_2c4785a2786acf115f40d6f909a2c335);
             
         
@@ -681,15 +562,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_c27ae3e67d14cd12ca19d8396f295712 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "red",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_c27ae3e67d14cd12ca19d8396f295712 = researchMapPin("red");
         
     
         var popup_ca1647d68dc17587b03d82c8251220d9 = L.popup({
@@ -698,7 +571,7 @@
 
         
             
-                var html_b93cc6e6694f59239b37d5b9a7d67ceb = $(`<div id="html_b93cc6e6694f59239b37d5b9a7d67ceb" style="width: 100.0%; height: 100.0%;">sacramento<br>Região: SUDESTE<br>Valor Agropecuário: 313312.73<br>Radiação de Fogo (FRP): 146.0</div>`)[0];
+                var html_b93cc6e6694f59239b37d5b9a7d67ceb = `<div id="html_b93cc6e6694f59239b37d5b9a7d67ceb" style="width: 100.0%; height: 100.0%;">sacramento<br>Região: SUDESTE<br>Valor Agropecuário: 313312.73<br>Radiação de Fogo (FRP): 146.0</div>`;
                 popup_ca1647d68dc17587b03d82c8251220d9.setContent(html_b93cc6e6694f59239b37d5b9a7d67ceb);
             
         
@@ -729,15 +602,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_cc013017cc4ce84403c65b2718281801 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "green",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_cc013017cc4ce84403c65b2718281801 = researchMapPin("green");
         
     
         var popup_61cf5f47d269484165c5db9ea6356782 = L.popup({
@@ -746,7 +611,7 @@
 
         
             
-                var html_7dbb9226b20c159612c093e5ae4cac08 = $(`<div id="html_7dbb9226b20c159612c093e5ae4cac08" style="width: 100.0%; height: 100.0%;">bujaru<br>Região: NORTE<br>Valor Agropecuário: 300667.83<br>Radiação de Fogo (FRP): 168.0</div>`)[0];
+                var html_7dbb9226b20c159612c093e5ae4cac08 = `<div id="html_7dbb9226b20c159612c093e5ae4cac08" style="width: 100.0%; height: 100.0%;">bujaru<br>Região: NORTE<br>Valor Agropecuário: 300667.83<br>Radiação de Fogo (FRP): 168.0</div>`;
                 popup_61cf5f47d269484165c5db9ea6356782.setContent(html_7dbb9226b20c159612c093e5ae4cac08);
             
         
@@ -777,15 +642,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_aee100203066b07a8187f0380ccbceaa = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "green",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_aee100203066b07a8187f0380ccbceaa = researchMapPin("green");
         
     
         var popup_a84222f025ebe281d003fc50e323e119 = L.popup({
@@ -794,7 +651,7 @@
 
         
             
-                var html_7f8bb04ed04d54ff8809463e49994c02 = $(`<div id="html_7f8bb04ed04d54ff8809463e49994c02" style="width: 100.0%; height: 100.0%;">alenquer<br>Região: NORTE<br>Valor Agropecuário: 292652.11<br>Radiação de Fogo (FRP): 182.0</div>`)[0];
+                var html_7f8bb04ed04d54ff8809463e49994c02 = `<div id="html_7f8bb04ed04d54ff8809463e49994c02" style="width: 100.0%; height: 100.0%;">alenquer<br>Região: NORTE<br>Valor Agropecuário: 292652.11<br>Radiação de Fogo (FRP): 182.0</div>`;
                 popup_a84222f025ebe281d003fc50e323e119.setContent(html_7f8bb04ed04d54ff8809463e49994c02);
             
         
@@ -825,15 +682,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_969c77e7ddac9ae8793b43c8fc33b831 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "orange",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_969c77e7ddac9ae8793b43c8fc33b831 = researchMapPin("orange");
         
     
         var popup_be2c9cf7be2354534f2c0bb58d8c307b = L.popup({
@@ -842,7 +691,7 @@
 
         
             
-                var html_2d6d1ba4451c1a1c35fe984fac75dea4 = $(`<div id="html_2d6d1ba4451c1a1c35fe984fac75dea4" style="width: 100.0%; height: 100.0%;">limoeiro do norte<br>Região: NORDESTE<br>Valor Agropecuário: 277647.83<br>Radiação de Fogo (FRP): 162.0</div>`)[0];
+                var html_2d6d1ba4451c1a1c35fe984fac75dea4 = `<div id="html_2d6d1ba4451c1a1c35fe984fac75dea4" style="width: 100.0%; height: 100.0%;">limoeiro do norte<br>Região: NORDESTE<br>Valor Agropecuário: 277647.83<br>Radiação de Fogo (FRP): 162.0</div>`;
                 popup_be2c9cf7be2354534f2c0bb58d8c307b.setContent(html_2d6d1ba4451c1a1c35fe984fac75dea4);
             
         
@@ -873,15 +722,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_92721eea301cfab1a305e16dd96dac25 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_92721eea301cfab1a305e16dd96dac25 = researchMapPin("blue");
         
     
         var popup_bcb24e19b4a1ca04d96fddb4367ca1a6 = L.popup({
@@ -890,7 +731,7 @@
 
         
             
-                var html_5db169bbf87303d0bb2712255d7fbfa7 = $(`<div id="html_5db169bbf87303d0bb2712255d7fbfa7" style="width: 100.0%; height: 100.0%;">santo antônio do leste<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 267001.6<br>Radiação de Fogo (FRP): 301.5</div>`)[0];
+                var html_5db169bbf87303d0bb2712255d7fbfa7 = `<div id="html_5db169bbf87303d0bb2712255d7fbfa7" style="width: 100.0%; height: 100.0%;">santo antônio do leste<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 267001.6<br>Radiação de Fogo (FRP): 301.5</div>`;
                 popup_bcb24e19b4a1ca04d96fddb4367ca1a6.setContent(html_5db169bbf87303d0bb2712255d7fbfa7);
             
         
@@ -921,15 +762,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_bf2671735f89ee2929391ded3595b0e0 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "green",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_bf2671735f89ee2929391ded3595b0e0 = researchMapPin("green");
         
     
         var popup_bf332a75175c773117da1d039e628bbb = L.popup({
@@ -938,7 +771,7 @@
 
         
             
-                var html_730e713df1a9aa686ea4a2980d6c7593 = $(`<div id="html_730e713df1a9aa686ea4a2980d6c7593" style="width: 100.0%; height: 100.0%;">moju<br>Região: NORTE<br>Valor Agropecuário: 266460.39<br>Radiação de Fogo (FRP): 228.8</div>`)[0];
+                var html_730e713df1a9aa686ea4a2980d6c7593 = `<div id="html_730e713df1a9aa686ea4a2980d6c7593" style="width: 100.0%; height: 100.0%;">moju<br>Região: NORTE<br>Valor Agropecuário: 266460.39<br>Radiação de Fogo (FRP): 228.8</div>`;
                 popup_bf332a75175c773117da1d039e628bbb.setContent(html_730e713df1a9aa686ea4a2980d6c7593);
             
         
@@ -969,15 +802,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_73c6b3f4c1157113206852b4c3cf12f4 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_73c6b3f4c1157113206852b4c3cf12f4 = researchMapPin("blue");
         
     
         var popup_20297436fd5d51a08f3a5f1c2ea7f7c7 = L.popup({
@@ -986,7 +811,7 @@
 
         
             
-                var html_9864e68eb54ae4b4f233484b4599c4a2 = $(`<div id="html_9864e68eb54ae4b4f233484b4599c4a2" style="width: 100.0%; height: 100.0%;">santa helena de goiás<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 238094.48<br>Radiação de Fogo (FRP): 319.0</div>`)[0];
+                var html_9864e68eb54ae4b4f233484b4599c4a2 = `<div id="html_9864e68eb54ae4b4f233484b4599c4a2" style="width: 100.0%; height: 100.0%;">santa helena de goiás<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 238094.48<br>Radiação de Fogo (FRP): 319.0</div>`;
                 popup_20297436fd5d51a08f3a5f1c2ea7f7c7.setContent(html_9864e68eb54ae4b4f233484b4599c4a2);
             
         
@@ -1017,15 +842,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_7d4c0f5c7e24dfc5016f1f0f37bc8a10 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_7d4c0f5c7e24dfc5016f1f0f37bc8a10 = researchMapPin("blue");
         
     
         var popup_3118e8fa3b9a9f9cd410ccbb8dd7fee9 = L.popup({
@@ -1034,7 +851,7 @@
 
         
             
-                var html_1bf0e2e6f9e199393fc1e7c294e0eba4 = $(`<div id="html_1bf0e2e6f9e199393fc1e7c294e0eba4" style="width: 100.0%; height: 100.0%;">selvíria<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 230480.43<br>Radiação de Fogo (FRP): 194.0</div>`)[0];
+                var html_1bf0e2e6f9e199393fc1e7c294e0eba4 = `<div id="html_1bf0e2e6f9e199393fc1e7c294e0eba4" style="width: 100.0%; height: 100.0%;">selvíria<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 230480.43<br>Radiação de Fogo (FRP): 194.0</div>`;
                 popup_3118e8fa3b9a9f9cd410ccbb8dd7fee9.setContent(html_1bf0e2e6f9e199393fc1e7c294e0eba4);
             
         
@@ -1065,15 +882,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_fefa688d7f96d41242c97fd4af987eb8 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "purple",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_fefa688d7f96d41242c97fd4af987eb8 = researchMapPin("purple");
         
     
         var popup_402520a5cff9de1a39f31f763fd3b39c = L.popup({
@@ -1082,7 +891,7 @@
 
         
             
-                var html_eaaa678880b98de57d920581b4dd999e = $(`<div id="html_eaaa678880b98de57d920581b4dd999e" style="width: 100.0%; height: 100.0%;">venâncio aires<br>Região: SUL<br>Valor Agropecuário: 214997.67<br>Radiação de Fogo (FRP): 163.0</div>`)[0];
+                var html_eaaa678880b98de57d920581b4dd999e = `<div id="html_eaaa678880b98de57d920581b4dd999e" style="width: 100.0%; height: 100.0%;">venâncio aires<br>Região: SUL<br>Valor Agropecuário: 214997.67<br>Radiação de Fogo (FRP): 163.0</div>`;
                 popup_402520a5cff9de1a39f31f763fd3b39c.setContent(html_eaaa678880b98de57d920581b4dd999e);
             
         
@@ -1113,15 +922,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_013940b430ae676cf1e2f98d36b6b5e5 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_013940b430ae676cf1e2f98d36b6b5e5 = researchMapPin("blue");
         
     
         var popup_4cdea5dbb43e98ba8f7ad6e2d10bfc1a = L.popup({
@@ -1130,7 +931,7 @@
 
         
             
-                var html_01ff491d04c320b2f24adcda121e3931 = $(`<div id="html_01ff491d04c320b2f24adcda121e3931" style="width: 100.0%; height: 100.0%;">jaciara<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 214897.49<br>Radiação de Fogo (FRP): 156.87</div>`)[0];
+                var html_01ff491d04c320b2f24adcda121e3931 = `<div id="html_01ff491d04c320b2f24adcda121e3931" style="width: 100.0%; height: 100.0%;">jaciara<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 214897.49<br>Radiação de Fogo (FRP): 156.87</div>`;
                 popup_4cdea5dbb43e98ba8f7ad6e2d10bfc1a.setContent(html_01ff491d04c320b2f24adcda121e3931);
             
         
@@ -1161,15 +962,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_565187c7064ca90a743dddbab71f164b = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "purple",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_565187c7064ca90a743dddbab71f164b = researchMapPin("purple");
         
     
         var popup_d53e3089b2589613ef66b285fea4a48b = L.popup({
@@ -1178,7 +971,7 @@
 
         
             
-                var html_9514f709aabab8d8da8d0201a8fb0091 = $(`<div id="html_9514f709aabab8d8da8d0201a8fb0091" style="width: 100.0%; height: 100.0%;">abelardo luz<br>Região: SUL<br>Valor Agropecuário: 212531.45<br>Radiação de Fogo (FRP): 166.0</div>`)[0];
+                var html_9514f709aabab8d8da8d0201a8fb0091 = `<div id="html_9514f709aabab8d8da8d0201a8fb0091" style="width: 100.0%; height: 100.0%;">abelardo luz<br>Região: SUL<br>Valor Agropecuário: 212531.45<br>Radiação de Fogo (FRP): 166.0</div>`;
                 popup_d53e3089b2589613ef66b285fea4a48b.setContent(html_9514f709aabab8d8da8d0201a8fb0091);
             
         
@@ -1209,15 +1002,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_4ef6dee70d6dcb878cc7c6e44df08dc9 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_4ef6dee70d6dcb878cc7c6e44df08dc9 = researchMapPin("blue");
         
     
         var popup_5fd70f343489b5370a01274eb85c3631 = L.popup({
@@ -1226,7 +1011,7 @@
 
         
             
-                var html_6dd03ff0215cdd6e780708d63540aa48 = $(`<div id="html_6dd03ff0215cdd6e780708d63540aa48" style="width: 100.0%; height: 100.0%;">paraíso das águas<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 210844.6<br>Radiação de Fogo (FRP): 177.0</div>`)[0];
+                var html_6dd03ff0215cdd6e780708d63540aa48 = `<div id="html_6dd03ff0215cdd6e780708d63540aa48" style="width: 100.0%; height: 100.0%;">paraíso das águas<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 210844.6<br>Radiação de Fogo (FRP): 177.0</div>`;
                 popup_5fd70f343489b5370a01274eb85c3631.setContent(html_6dd03ff0215cdd6e780708d63540aa48);
             
         
@@ -1257,15 +1042,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_d6e5b72abd0bbddb46c050f5d1d859d5 = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "green",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_d6e5b72abd0bbddb46c050f5d1d859d5 = researchMapPin("green");
         
     
         var popup_122bd1ca2e1420c0e11a450c759fd533 = L.popup({
@@ -1274,7 +1051,7 @@
 
         
             
-                var html_7272b2ad7b2402435924675446bbb462 = $(`<div id="html_7272b2ad7b2402435924675446bbb462" style="width: 100.0%; height: 100.0%;">eirunepé<br>Região: NORTE<br>Valor Agropecuário: 208085.64<br>Radiação de Fogo (FRP): 223.0</div>`)[0];
+                var html_7272b2ad7b2402435924675446bbb462 = `<div id="html_7272b2ad7b2402435924675446bbb462" style="width: 100.0%; height: 100.0%;">eirunepé<br>Região: NORTE<br>Valor Agropecuário: 208085.64<br>Radiação de Fogo (FRP): 223.0</div>`;
                 popup_122bd1ca2e1420c0e11a450c759fd533.setContent(html_7272b2ad7b2402435924675446bbb462);
             
         
@@ -1305,15 +1082,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_5d7dab06629528d82cdf4ccd937fffbd = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_5d7dab06629528d82cdf4ccd937fffbd = researchMapPin("blue");
         
     
         var popup_fb7acd43b405973458596dcd8427fbf9 = L.popup({
@@ -1322,7 +1091,7 @@
 
         
             
-                var html_7256c260b909180f85145685cbee2296 = $(`<div id="html_7256c260b909180f85145685cbee2296" style="width: 100.0%; height: 100.0%;">nova crixás<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 192485.61<br>Radiação de Fogo (FRP): 150.0</div>`)[0];
+                var html_7256c260b909180f85145685cbee2296 = `<div id="html_7256c260b909180f85145685cbee2296" style="width: 100.0%; height: 100.0%;">nova crixás<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 192485.61<br>Radiação de Fogo (FRP): 150.0</div>`;
                 popup_fb7acd43b405973458596dcd8427fbf9.setContent(html_7256c260b909180f85145685cbee2296);
             
         
@@ -1353,15 +1122,7 @@
             ).addTo(map_2d733694aa6e35323e068f6c462f4dfa);
         
     
-            var icon_b9091e97ae1409fc1caac5b50129fa7e = L.AwesomeMarkers.icon(
-                {
-  "markerColor": "blue",
-  "iconColor": "white",
-  "icon": "info-sign",
-  "prefix": "glyphicon",
-  "extraClasses": "fa-rotate-0",
-}
-            );
+            var icon_b9091e97ae1409fc1caac5b50129fa7e = researchMapPin("blue");
         
     
         var popup_3ce7cf43e8d9af7fbd2fa6378009e4f9 = L.popup({
@@ -1370,7 +1131,7 @@
 
         
             
-                var html_47313d85afd372362480d017c4690b4f = $(`<div id="html_47313d85afd372362480d017c4690b4f" style="width: 100.0%; height: 100.0%;">são josé do xingu<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 173185.0<br>Radiação de Fogo (FRP): 174.0</div>`)[0];
+                var html_47313d85afd372362480d017c4690b4f = `<div id="html_47313d85afd372362480d017c4690b4f" style="width: 100.0%; height: 100.0%;">são josé do xingu<br>Região: CENTRO-OESTE<br>Valor Agropecuário: 173185.0<br>Radiação de Fogo (FRP): 174.0</div>`;
                 popup_3ce7cf43e8d9af7fbd2fa6378009e4f9.setContent(html_47313d85afd372362480d017c4690b4f);
             
         

@@ -17,6 +17,10 @@
   <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/project-carousel.css?v=20261201-recruiting">
+  <script src="../assets/project-carousel.js?v=20261201-gallery" defer></script>
+
+  <script src="../assets/case-navigation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,7 +40,26 @@
     <a class="back-link" href="../index.html#trend-lab">← Back to projects</a>
     <p class="eyebrow">Personal project · Trading automation</p>
     <h1>Trend Lab</h1>
-    <p class="case-lead">I built a trading bot and backtesting dashboard to replay historical crypto futures data and see how signals, execution costs, and risk limits affected simulated trades.</p>
+    <p class="case-lead">I built a crypto futures simulator and backtesting dashboard, then trained models to screen trading signals under simulated execution costs.</p>
+
+    <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
+      <h2 id="executive-heading">Executive summary</h2>
+      <p>I built a historical replay and dashboard to test how trading signals, risk limits, and execution costs changed simulated results.</p>
+      <ul role="list">
+        <li><strong>Research design</strong>The published study used 16,056 hourly candles and 24 scenarios across four evaluation periods, three risk settings, and two cost models.</li>
+        <li><strong>One measured outcome</strong>A January–September 2026 scenario risking 1% per trade ended 4.08% below its starting balance after modeled costs.</li>
+        <li><strong>Evaluation checks</strong>I tested for look-ahead bias and checked execution order and cost reconciliation. The study used simulated orders.</li>
+      </ul>
+    </section>
+
+    <nav class="case-toc" aria-labelledby="case-toc-title">
+      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
+      <a href="#simulation">How the simulator works</a>
+      <a href="#results">Backtest results</a>
+      <a href="#supervised-models">Supervised models</a>
+      <a href="#visuals">Project visuals</a>
+      <a href="#research-code">Code and reports</a>
+    </nav>
 
     <figure class="project-cover cover-trend-lab case-cover">
       <img src="../assets/images/covers/trend-lab.webp" alt="Illustrated Trend Lab workstation with a candlestick chart and a historical replay playhead." width="1200" height="800" decoding="async">
@@ -52,7 +75,7 @@
       <div><dt>Market data</dt><dd>ETH/USDT perpetual futures · December 2024 to September 2026</dd></div>
     </dl>
 
-    <section class="case-section">
+    <section class="case-section" id="simulation">
       <h2>From market data to simulated trades</h2>
       <p>I used public historical candles, mark prices, and funding records. The replay only feeds the strategy candles that have already closed at the selected time. A moving average crossover generates a signal, and the simulator models entry at the next candle’s open.</p>
       <div class="architecture" role="group" aria-label="Trading simulator workflow">
@@ -64,13 +87,59 @@
       <p>I wrote automated checks for look-ahead bias, execution order, minimum trade sizes, and how costs reconcile with the simulated account balance.</p>
     </section>
 
-    <section class="case-section">
+    <section class="case-section" id="results">
       <h2>What the backtests showed</h2>
       <p>The published study combined four evaluation periods, three levels of risk per trade, and two cost models. In the January to September 2026 window, one configuration that risked 1% per trade ended 4.08% below its starting balance after modeled costs.</p>
       <p>I kept that result alongside the other scenarios in the research archive. The simulator used historical data and simulated orders throughout the study.</p>
     </section>
 
-    <div class="actions">
+    <section class="case-section" id="supervised-models" aria-labelledby="supervised-models-heading">
+      <h2 id="supervised-models-heading">Screening signals with supervised models</h2>
+      <p>I trained classifiers to estimate whether an individual signal would have produced a positive simulated net outcome. The benchmark used 19,535 labeled signals, completed 777 model fits, and evaluated model-selected filters against unfiltered strategies over 21 later months.</p>
+      <p>With doubled simulated costs, the selected VWAP filters reduced the average monthly loss from R$30.79 to R$15.13. The market history had already been explored in earlier experiments. This result supports comparing filters under stress and leaves profitability unproven.</p>
+    </section>
+
+    <section class="case-section" id="visuals" aria-label="Project visuals">
+      <div class="demo-shot">
+        <div class="project-carousel" data-carousel aria-label="Trend Lab gallery">
+                <div class="carousel-slide" data-slide="How I designed the backtests">
+                  <div class="carousel-data" role="group" aria-label="How I designed the backtests">
+                    <strong>How I designed the backtests</strong>
+                    <p>24 historical simulations · 4 periods × 3 risk settings × 2 cost models</p>
+                    <dl class="carousel-data-bars">
+                      <div><dt>Evaluation periods</dt><dd><meter min="0" max="4" value="4" aria-hidden="true"></meter><b>4</b></dd></div>
+                      <div><dt>Risk settings</dt><dd><meter min="0" max="4" value="3" aria-hidden="true"></meter><b>3</b></dd></div>
+                      <div><dt>Cost models</dt><dd><meter min="0" max="4" value="2" aria-hidden="true"></meter><b>2</b></dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-slide="Simulated balance after costs" hidden>
+                  <div class="carousel-data" role="group" aria-label="Simulated balance after costs">
+                    <strong>One backtest finished 4.08% lower</strong>
+                    <p>Jan–Sep 2026 · 1% risk per trade · starting balance indexed to 100</p>
+                    <dl class="carousel-data-bars">
+                      <div><dt>Starting balance</dt><dd><meter min="0" max="100" value="100" aria-hidden="true"></meter><b>100</b></dd></div>
+                      <div><dt>After costs</dt><dd><meter min="0" max="100" value="95.92" aria-hidden="true"></meter><b>95.92</b></dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-slide="Backtest workflow" hidden>
+                  <div class="carousel-diagram">
+                    <strong>Backtest workflow</strong>
+                    <dl>
+                      <div><dt>Replay</dt><dd>Run strategies against historical futures data</dd></div>
+                      <div><dt>Compare</dt><dd>Review simulated orders, trading costs and risk limits</dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-slide="Trend Lab illustration" hidden>
+                  <img src="../assets/images/covers/trend-lab.webp" alt="Illustrated Trend Lab workstation with a candlestick chart and a historical replay playhead." width="1200" height="800" loading="lazy" decoding="async">
+                </div>
+              </div>
+      </div>
+    </section>
+
+    <div class="actions" id="research-code">
       <a class="button primary" href="https://github.com/marcosrampaso/trend-lab-relatorios">View code and research reports <span aria-hidden="true">↗</span></a>
       <a class="button" href="../index.html#work">More projects</a>
     </div>

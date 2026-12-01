@@ -1,0 +1,16 @@
+.research-map-pin {
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--pin-color);
+  box-shadow: 0 1px 3px #20352b66;
+  color: white;
+  font: 700 12px/1 system-ui, sans-serif;
+}
+
+.research-map-pin-blue { --pin-color: #176a9b; }
+.research-map-pin-green { --pin-color: #25794b; }
+.research-map-pin-orange { --pin-color: #ad510b; }
+.research-map-pin-purple { --pin-color: #77469b; }
+.research-map-pin-red { --pin-color: #a63732; }

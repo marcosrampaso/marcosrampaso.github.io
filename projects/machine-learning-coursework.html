@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Machine Learning Coursework | Marcos Bezner</title>
-  <meta name="description" content="Machine learning projects from UTFPR on Dota 2 match prediction, video game ratings, handwritten digit recognition, and iris classification.">
+  <meta name="description" content="Six UTFPR machine learning projects covering Dota 2, ESRB ratings, handwritten digits, iris species, water potability, and mushrooms.">
   <meta name="theme-color" content="#f7f6f1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Machine Learning Coursework | Marcos Bezner">
@@ -13,7 +13,9 @@
   <link rel="canonical" href="https://marcosrampaso.github.io/projects/machine-learning-coursework.html">
   <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
   <script src="../assets/theme.js"></script>
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261201-coursework-evidence">
+
+  <script src="../assets/case-navigation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,9 +32,30 @@
   </header>
 
   <main id="main" class="case-main">
-    <a class="back-link" href="../index.html#machine-learning-coursework">← Back to AI &amp; Data Science projects</a>
+    <a class="back-link" href="../index.html#machine-learning-coursework">← Back to projects</a>
     <h1>Machine Learning Coursework</h1>
-    <p class="case-lead">During my Computer Science degree at UTFPR, I tested how data preparation and model choice changed classification results across Dota 2 matches, game ratings, and handwritten digits.</p>
+    <p class="case-lead">Six classification projects from my Computer Science degree at UTFPR, with notebooks covering feature selection, preprocessing, and model evaluation.</p>
+
+    <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
+      <h2 id="executive-heading">Executive summary</h2>
+      <ul role="list">
+        <li><strong>Game age ratings</strong>Random forest reached 0.87 macro F1 across ten stratified folds on 1,895 games. Everyone 10+ was the hardest class in the notebook's holdout.</li>
+        <li><strong>Handwritten digits</strong>On ten stratified folds, SVM averaged 88% accuracy and KNN averaged 84% across 1,500 images.</li>
+        <li><strong>Feature choices</strong>A petal-width threshold for two iris species averaged 94.7% accuracy over 20 stratified test splits. The Dota 2 case shows a separate PCA analysis on the official UCI training data.</li>
+      </ul>
+    </section>
+
+    <nav class="case-toc" aria-labelledby="case-toc-title">
+      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
+      <a href="#academic-record-title">Academic record</a>
+      <a href="#dota2-title">Dota 2 match prediction</a>
+      <a href="#esrb-title">Game age ratings</a>
+      <a href="#digits-title">Digit recognition</a>
+      <a href="#iris-title">Iris classifier</a>
+      <a href="#water-title">Water potability</a>
+      <a href="#mushrooms-title">Mushroom classification</a>
+      <a href="#image-credits">Cover image credits</a>
+    </nav>
 
     <dl class="case-facts">
       <div><dt>University</dt><dd>Federal University of Technology – Paraná (UTFPR)</dd></div>
@@ -46,37 +69,127 @@
       <a class="project-link" href="../assets/documents/utfpr-course-completion-public.pdf">View course completion certificate (redacted PDF) <span aria-hidden="true">↗</span></a>
     </section>
 
-    <section class="case-section" aria-labelledby="dota2-title">
+    <section class="case-section course-study" aria-labelledby="dota2-title">
       <h2 id="dota2-title">Predicting Dota 2 match winners</h2>
-      <p>I used a 9,264-match course subset of the UCI Dota 2 dataset to study whether hero lineups and match settings could predict the winning team. I set up cross-validation for k-nearest neighbors, support vector machines, and random forests on the original features and on principal component analysis (PCA) projections with 2, 8, 16, 32, or 64 components.</p>
-      <p>I compared classification accuracy and runtime as the number of components increased. Rerunning the coursework requires the prepared course CSV and its evaluation helper.</p>
-      <p><a href="https://github.com/marcosrampaso/Machine-Learning/blob/main/colab/projetos/dota2-classificacao.ipynb">View the Dota 2 notebook <span aria-hidden="true">↗</span></a> · <a href="https://archive.ics.uci.edu/dataset/367/dota2+games+results">Original UCI dataset</a></p>
+      <p>The assignment describes a course subset of <strong>9,264 matches</strong>. The target was the winning team. Inputs described the hero draft and match settings, including game mode, game type, and server region.</p>
+      <p><strong>What I built.</strong> I set up stratified cross-validation to compare KNN, random forest, and SVM on the original features and with 2, 8, 16, 32, or 64 principal components. The experiment asked how much compression each model could use and how it affected accuracy and runtime.</p>
+      <div class="demo-gallery course-figures">
+        <figure class="demo-shot demo-shot-wide">
+          <a href="../assets/images/coursework/dota-pca-variance.webp" aria-label="Open full-size chart: Explained variance by PCA dimension"><img src="../assets/images/coursework/dota-pca-variance.webp" alt="Two, eight, sixteen, thirty-two, and sixty-four PCA components explain 2.5%, 6.7%, 11.9%, 22.2%, and 42.0% of training feature variance." width="960" height="520" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Explained variance by PCA dimension</strong>New analysis on the <strong>92,650 official UCI training matches</strong>. I one-hot encoded server, mode, and game type, dropped constant columns, and standardized the remaining 170 features before calculating PCA. Eight components retain <strong>6.7%</strong> of feature variance and 64 retain <strong>42.0%</strong>. The curve measures feature variance.</figcaption>
+        </figure>
+      </div>
+      <p><strong>What I can verify.</strong> The saved run stops at the missing course CSV, the evaluation helper is absent, and the SVM-with-PCA cell reads parameters left by the random forest loop. The 68% accuracy is recorded in the assignment notes and remains unverified. To retest it, I would fit encoding, scaling, and PCA inside each training fold and compare accuracy and runtime against a majority-class rule and a regularized logistic model on the official split. The UCI matches span a two-hour window, so a later patch would require new data.</p>
+      <p><a href="https://github.com/marcosrampaso/Machine-Learning/blob/main/colab/projetos/dota2-classificacao.ipynb">View the Dota 2 notebook <span aria-hidden="true">↗</span></a> · <a href="https://doi.org/10.24432/C5W593">UCI dataset by Stephen Tridgell</a></p>
     </section>
 
-    <section class="case-section" aria-labelledby="esrb-title">
+    <section class="case-section course-study" aria-labelledby="esrb-title">
       <h2 id="esrb-title">Video game age ratings</h2>
-      <p>I used content descriptors from 1,895 games to predict four ESRB rating categories. I compared decision trees, random forests, support vector machines, and k-nearest neighbors using stratified cross-validation and reviewed class-level errors.</p>
-      <p>The random forest reached a mean macro F1 of <strong>0.87</strong> across ten folds. In the notebook’s 379-game holdout experiment, Everyone 10+ had the lowest F1 for both the random forest and the decision tree.</p>
+      <p>I used content descriptors and a console indicator from <strong>1,895 games</strong> to predict four ESRB categories. I removed the title and rating from the feature matrix, projected the features into two dimensions to inspect overlap, and compared a decision tree, random forest, KNN, and SVM.</p>
+      <p><strong>Validation and result.</strong> In ten stratified outer folds with an inner parameter search, macro F1 averaged <strong>0.87 ± 0.02</strong> for random forest, <strong>0.86 ± 0.02</strong> for SVM, and <strong>0.82 ± 0.03</strong> for KNN. The reported spread is the standard deviation across folds. The decision tree routine used weighted F1. A separate exploratory split of 379 games produced class-level reports for the tree and forest.</p>
+      <div class="demo-gallery course-figures">
+        <figure class="demo-shot">
+          <a href="../assets/images/coursework/esrb-pca.webp" aria-label="Open full-size chart: Where the categories overlap"><img src="../assets/images/coursework/esrb-pca.webp" alt="PCA scatter plot with the four ESRB categories. The Everyone, Everyone 10+, and Teen groups overlap." width="546" height="414" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Where the categories overlap</strong>Original notebook figure. The first two principal components show overlap among <em>Everyone</em>, <em>Everyone 10+</em> and <em>Teen</em>. The projection was used for exploration.</figcaption>
+        </figure>
+        <figure class="demo-shot">
+          <a href="../assets/images/coursework/esrb-class-f1.webp" aria-label="Open full-size chart: Everyone 10+ was the hardest rating"><img src="../assets/images/coursework/esrb-class-f1.webp" alt="Class-level F1 for random forest and decision tree in the 379-game split. Everyone 10+ has the lowest F1 for both models." width="960" height="520" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Everyone 10+ was the hardest rating</strong>Chart from the saved class reports. Both models scored <strong>0.74 F1</strong> on Everyone 10+, compared with <strong>0.95–0.96</strong> on Everyone.</figcaption>
+        </figure>
+      </div>
+      <p><strong>What I would test next.</strong> The descriptors may come from the same process that assigns the official rating, and different editions of a game may cross folds. I would confirm which descriptors are available before rating, group games by title or franchise, and put scaling inside the inner search. A majority-class baseline would make the model comparison easier to interpret.</p>
       <p><a href="https://github.com/marcosrampaso/Machine-Learning/blob/main/colab/projetos/classificacao-indicativa-esrb.ipynb">View the ESRB notebook <span aria-hidden="true">↗</span></a></p>
     </section>
 
-    <section class="case-section" aria-labelledby="digits-title">
+    <section class="case-section course-study" aria-labelledby="digits-title">
       <h2 id="digits-title">Handwritten digit recognition</h2>
-      <p>I visualized 1,500 digit images with principal component analysis and tuned KNN and SVM classifiers using separate validation data within each training fold. On ten stratified folds, mean accuracy was <strong>88% for SVM</strong> and <strong>84% for KNN</strong>.</p>
+      <p>I used <strong>1,500 mini-MNIST images</strong> with 784 pixel values apiece to predict digits 0 through 9. I plotted a two-component PCA projection for exploration, then trained KNN and an RBF SVM on standardized pixels.</p>
+      <p><strong>Validation and result.</strong> In each of ten stratified outer folds, I fitted the scaler on the inner training data, used an inner validation split to choose <em>k</em> or the SVM parameters, and scored the final model on the outer test set. SVM averaged <strong>88% ± 2 percentage points</strong> and KNN <strong>84% ± 3 percentage points</strong> in accuracy. SVM ranged from 84% to 91% across those folds.</p>
+      <div class="demo-gallery course-figures">
+        <figure class="demo-shot">
+          <a href="../assets/images/coursework/digits-pca.webp" aria-label="Open full-size chart: What two principal components reveal"><img src="../assets/images/coursework/digits-pca.webp" alt="Scatter plot of 1,500 handwritten digits projected onto two principal components, with overlapping digit classes." width="592" height="432" loading="lazy" decoding="async"></a>
+          <figcaption><strong>What two principal components reveal</strong>Original notebook figure. Several digits overlap in the two-dimensional projection. The classifiers use the full pixel representation.</figcaption>
+        </figure>
+        <figure class="demo-shot">
+          <a href="../assets/images/coursework/digits-knn-validation.webp" aria-label="Open full-size chart: Choosing the number of neighbors"><img src="../assets/images/coursework/digits-knn-validation.webp" alt="KNN validation accuracy versus the number of neighbors. The peak occurs at k equals three." width="790" height="390" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Choosing the number of neighbors</strong>Original notebook figure from a single inner validation split. Three neighbors gave the highest validation accuracy, 79%, in that split. The ten-fold results summarize the separate evaluation.</figcaption>
+        </figure>
+      </div>
+      <p><strong>What I would test next.</strong> A preliminary cell selected <em>k</em> on its test set. I would keep the final fold-based comparison as the primary result and add a fixed independent test, a simple baseline, and a confusion matrix to find the digits the model mixes up.</p>
       <p><a href="https://github.com/marcosrampaso/Machine-Learning/blob/main/colab/projetos/reconhecimento-de-digitos.ipynb">View the digit recognition notebook <span aria-hidden="true">↗</span></a></p>
     </section>
 
-    <section class="case-section" aria-labelledby="iris-title">
+    <section class="case-section course-study" aria-labelledby="iris-title">
       <h2 id="iris-title">An interpretable classifier for iris species</h2>
-      <p>I used exploratory plots to choose petal width and implemented a threshold classifier for two iris species. Over 20 stratified train/test splits, fitting the threshold on each training set yielded mean test accuracy of <strong>94.7%</strong>.</p>
-      <p><a href="https://github.com/marcosrampaso/Machine-Learning/blob/main/Week%201/atividade1.ipynb">View the iris notebook <span aria-hidden="true">↗</span></a></p>
+      <p>I compared measurements on <strong>100 flowers</strong>, 50 each of <em>Iris versicolor</em> and <em>Iris virginica</em>. Histograms and scatter plots suggested petal width as a useful single feature. I implemented a classifier that assigns the species based on which side of a width threshold the sample falls.</p>
+      <p><strong>Validation and result.</strong> I searched 20 candidate thresholds on each training set and evaluated the selected threshold on the corresponding test set. Over <strong>20 stratified 80/20 splits</strong>, the mean accuracy was <strong>94.7%</strong>, with a standard deviation of 3.3 percentage points and a range of 85% to 100%. Predicting a single species would score 50% on these balanced splits.</p>
+      <div class="demo-gallery course-figures">
+        <figure class="demo-shot">
+          <a href="../assets/images/coursework/iris-petal-threshold.webp" aria-label="Open full-size chart: The decision boundary is visible"><img src="../assets/images/coursework/iris-petal-threshold.webp" alt="Petal length and width by iris species, with a horizontal line at 1.7 centimeters of width and some samples near the boundary." width="691" height="371" loading="lazy" decoding="async"></a>
+          <figcaption><strong>The decision boundary is visible</strong>Original exploratory plot with an illustrative boundary at 1.7 cm. The species overlap close to the line, where a width-only rule makes its mistakes.</figcaption>
+        </figure>
+        <figure class="demo-shot">
+          <a href="../assets/images/coursework/iris-test-splits.webp" aria-label="Open full-size chart: A new threshold for each split"><img src="../assets/images/coursework/iris-test-splits.webp" alt="Four plots showing iris training and test samples and the threshold fitted on each training split." width="1188" height="790" loading="lazy" decoding="async"></a>
+          <figcaption><strong>A new threshold for each split</strong>Four additional splits visualized in the notebook. Crosses mark test samples. These four seeds are separate from the 20 splits used to calculate the reported mean and range.</figcaption>
+        </figure>
+      </div>
+      <p><strong>What I would test next.</strong> I inspected the labeled dataset before selecting width. To evaluate the full procedure, I would select the measurement inside each training split or lock the rule before collecting an independent test set.</p>
+      <p><a href="https://github.com/marcosrampaso/Machine-Learning/blob/main/Week%201/atividade1.ipynb">View the iris notebook and saved results <span aria-hidden="true">↗</span></a></p>
     </section>
 
-    <p>The full collection also covers water potability and mushroom classification.</p>
-    <div class="actions">
+    <section class="case-section course-study" aria-labelledby="water-title">
+      <h2 id="water-title">Water potability classification</h2>
+      <p>I implemented Euclidean KNN from scratch to classify water samples as potable or non-potable. I inspected the distributions of pH, sulfate, and other chemical measurements, compared feature pairs, and then evaluated library KNN and RBF SVM settings.</p>
+      <p><strong>What the saved run showed.</strong> Its 30-fold KNN curve peaked at <strong>60.2% accuracy at <em>k</em> = 42</strong>. The saved SVM curve peaked at <strong>0.028 F1</strong> for the potable class. The published CSV has <strong>2,011 rows</strong> and a <strong>59.7%</strong> non-potable majority. That class share describes the public CSV and is a useful baseline for a fresh run.</p>
+      <div class="demo-gallery course-figures">
+        <figure class="demo-shot">
+          <a href="../assets/images/coursework/water-ph.webp" aria-label="Open full-size chart: pH alone shows substantial overlap"><img src="../assets/images/coursework/water-ph.webp" alt="Overlapping pH distributions for potable and non-potable water in the original notebook." width="490" height="290" loading="lazy" decoding="async"></a>
+          <figcaption><strong>pH alone shows substantial overlap</strong>Original notebook histogram. Both classes occupy much of the same pH range, which motivated comparing pairs of measurements.</figcaption>
+        </figure>
+        <figure class="demo-shot">
+          <a href="../assets/images/coursework/water-knn-cv.webp" aria-label="Open full-size chart: Accuracy changes with the number of neighbors"><img src="../assets/images/coursework/water-knn-cv.webp" alt="Cross-validation accuracy rises from about 57% to a maximum of 60.2% at 42 neighbors." width="790" height="390" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Accuracy changes with the number of neighbors</strong>Original 30-fold sweep. The saved curve peaks at approximately 60.2% for 42 neighbors.</figcaption>
+        </figure>
+        <figure class="demo-shot demo-shot-wide">
+          <a href="../assets/images/coursework/water-svm-f1.webp" aria-label="Open full-size chart: Checking the potable class directly"><img src="../assets/images/coursework/water-svm-f1.webp" alt="RBF SVM F1 for potable water remains near zero, with a maximum of 0.028 at C equals 100." width="590" height="390" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Checking the potable class directly</strong>Original SVM sweep. F1 stays near zero for the potable class across the tested regularization settings. Accuracy alone would obscure this result.</figcaption>
+        </figure>
+      </div>
+      <p><strong>What I would test next.</strong> The prose notes report another KNN score, and parts of the notebook depend on earlier session state. Some feature pairs were compared on a reused test split. I would rerun from the published CSV, fit selection and scaling inside the training folds, and report potable-class precision, recall, and F1 against a majority rule.</p>
+      <p><a href="https://github.com/marcosrampaso/Machine-Learning/blob/main/Week%202/Atividade02-revisao-colab.ipynb">View the water potability notebook <span aria-hidden="true">↗</span></a> · <a href="https://github.com/marcosrampaso/Machine-Learning/blob/main/Week%202/water_potability_nonans.csv">View the published CSV <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section class="case-section course-study" aria-labelledby="mushrooms-title">
+      <h2 id="mushrooms-title">Mushroom classification</h2>
+      <p>I used <strong>1,000 labeled examples</strong> to compare KNN and SVM for distinguishing edible and poisonous mushrooms in a course dataset. I dropped the stalk-root field after identifying missing entries, then one-hot encoded the remaining <strong>21 attributes into 108 columns</strong>.</p>
+      <p><strong>Validation and result.</strong> I used ten stratified outer folds with an inner grid search over KNN neighbors and SVM parameters. Using the poisonous class as positive, mean F1 was <strong>0.96 ± 0.01</strong> for KNN and <strong>0.95 ± 0.03</strong> for SVM.</p>
+      <div class="demo-gallery course-figures">
+        <figure class="demo-shot demo-shot-wide">
+          <a href="../assets/images/coursework/mushrooms-f1.webp" aria-label="Open full-size chart: The models had similar mean F1"><img src="../assets/images/coursework/mushrooms-f1.webp" alt="KNN mean F1 0.96 with fold standard deviation 0.01. SVM mean F1 0.95 with fold standard deviation 0.03." width="960" height="520" loading="lazy" decoding="async"></a>
+          <figcaption><strong>The models had similar mean F1</strong>Chart from the saved notebook outputs. The points show mean F1 for the poisonous class. The bars describe fold-to-fold variation, so their overlap alone cannot establish equivalence.</figcaption>
+        </figure>
+      </div>
+      <p><strong>What I would test next.</strong> The encoder learned the category vocabulary before splitting the data. I would recover the course CSV, move encoding and scaling into the pipeline, and report a majority-class baseline and the number of poisonous samples classified as edible.</p>
+      <p><a href="https://github.com/marcosrampaso/Machine-Learning/blob/main/colab/projetos/classificacao-de-cogumelos.ipynb">View the mushroom notebook <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <div class="actions" id="notebook-collection">
       <a class="button primary" href="https://github.com/marcosrampaso/Machine-Learning">View the notebooks on GitHub <span aria-hidden="true">↗</span></a>
       <a class="button" href="../index.html#work">More projects</a>
     </div>
+
+    <details class="image-credits" id="image-credits" open>
+      <summary>Cover image credits</summary>
+      <p>Images from Wikimedia Commons, converted to WebP. Photos are resized and may be cropped in the project cards.</p>
+      <ul>
+        <li>Dota 2 tournament photo by YJ. <a href="https://commons.wikimedia.org/wiki/File:The_International_Dota_2_video_game_tournament.jpg">Original</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+        <li>Game controllers by Ted Mielczarek. <a href="https://commons.wikimedia.org/wiki/File:Game_Controllers.jpg">Original</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+        <li>MNIST digit grid by Matheus Espala. <a href="https://commons.wikimedia.org/wiki/File:Mnist.png">Original</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></li>
+        <li>Iris versicolor photo by Nichole Ouellette. <a href="https://commons.wikimedia.org/wiki/File:Iris_versicolor.jpg">Original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+        <li>Water quality testing by the United States Environmental Protection Agency. <a href="https://commons.wikimedia.org/wiki/File:EPA_water_quality_testing_in_Flint.jpg">Original and public domain statement</a></li>
+        <li>Agaricus bisporus photo by Dennis Myts. <a href="https://commons.wikimedia.org/wiki/File:Agaricus_bisporus_mushroom.jpg">Original and public domain statement</a></li>
+      </ul>
+    </details>
   </main>
 
   <footer class="site-footer">
