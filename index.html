@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f7f6f1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Marcos Bezner | Data Science &amp; Software Engineering">
-  <meta property="og:description" content="Explore repeat purchase on Olist, wildfire modeling with an SVM, and the VPN Broker I built at Mottu.">
+  <meta property="og:description" content="See how I prioritized late delivery risk on Olist, built category review into Meu Dinheiro, and shipped the VPN Broker at Mottu.">
   <meta property="og:url" content="https://marcosrampaso.github.io/">
   <meta property="og:image" content="https://marcosrampaso.github.io/assets/images/portfolio-cover.jpg">
   <meta property="og:image:alt" content="Laptop displaying an illustrative backend development workspace">
@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://marcosrampaso.github.io/">
   <link rel="icon" type="image/png" href="assets/images/favicon-32x32.png">
   <script src="assets/theme.js"></script>
-  <link rel="stylesheet" href="assets/site.css?v=20261201-ml-covers">
+  <link rel="stylesheet" href="assets/site.css?v=20261201-recruiter-evidence">
   <link rel="stylesheet" href="assets/project-carousel.css?v=20261201-recruiting">
   <link rel="stylesheet" href="assets/broker-impact.css">
   <script src="assets/project-filters.js?v=20261201-recruiting" defer></script>
@@ -39,12 +39,16 @@
     <div class="wrap">
       <section class="hero" aria-labelledby="intro-title">
         <div class="hero-copy">
-          <p class="eyebrow hero-location">São Paulo, Brazil</p>
           <h1 id="intro-title">Applied AI for <em>marketplaces and operations</em>.</h1>
+          <p class="hero-profile">São Paulo, SP · Computer Science, UTFPR · Dec 2025 · English C2</p>
           <p class="intro">I build machine learning projects and ship automation at Mottu. I measure how both change the work people do.</p>
           <div class="actions">
             <a class="button primary" href="projects/brazilian_ecommerce.html" data-project="olist">Explore the Olist case <span aria-hidden="true">↗</span></a>
             <a class="button" href="#work" data-topic="all">All projects <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-profile-links">
+            <a href="assets/documents/marcos-bezner-curriculo.pdf" lang="pt-BR" download>Currículo (PDF)</a>
+            <a href="https://www.linkedin.com/in/marcos-bezner/">LinkedIn</a>
           </div>
         </div>
         <figure class="hero-portrait">
@@ -53,7 +57,7 @@
       </section>
 
       <nav class="impact-band" aria-label="Selected project results">
-        <a href="projects/brazilian_ecommerce.html#delivery-workflow" data-project="olist"><strong>31 vs 23</strong><span>Late deliveries flagged in 260 reviews · checkpoint vs. route rule, historical replay</span></a>
+        <a href="projects/brazilian_ecommerce.html#delivery-workflow" data-project="olist"><strong>31 vs 23</strong><span>Late deliveries flagged · 260 reviews per policy · July 2018 replay</span></a>
         <a href="projects/meu-dinheiro.html#categorization-demo" data-project="meu-dinheiro"><strong>Local kNN</strong><span>Review and correct category suggestions · Meu Dinheiro</span></a>
         <a href="projects/vpn-broker.html#production" data-project="vpn-broker"><strong>46</strong><span>Automations supported · VPN Broker</span></a>
       </nav>
@@ -77,22 +81,29 @@
             <div class="project-grid">
               <article class="project project-summary" id="olist">
                 <div class="project-body">
-                  <p class="project-label">Personal project</p>
-                  <h4>Olist marketplace analytics</h4>
-                  <div class="project-card-results">
-                    <div class="cover-stat"><strong>31 vs 23</strong><span>Recorded late deliveries flagged by the checkpoint and the route rule</span></div>
-                    <div class="cover-stat"><strong>260</strong><span>Reviews per policy at the 5% daily limit</span></div>
-                  </div>
-                  <p>I built a carrier checkpoint to prioritize delivery risk and designed a pilot to measure customer ratings, cost savings, and 90-day repeat purchase.</p>
+                  <p class="project-label">Olist · Marketplace analytics</p>
+                  <h4>How I prioritized orders at risk of late delivery</h4>
+                  <p>I built a carrier checkpoint for Olist and designed a pilot to measure how many delays the team could prevent and what each intervention would cost.</p>
                 </div>
-                <figure class="project-cover">
-                  <div class="project-preview">
-                    <img class="project-preview-image" src="assets/images/olist/logistics-routes.png" alt="Map of delivery routes from São Paulo, highlighting 1,117 late deliveries to Rio de Janeiro in the Olist dataset." width="1440" height="900" loading="lazy" decoding="async">
+                <figure class="olist-evidence" aria-labelledby="featured-olist-evidence">
+                  <figcaption id="featured-olist-evidence">
+                    <strong>Recorded late deliveries flagged</strong>
+                    <span>July 2018 replay · 260 reviews per policy · 5% daily limit</span>
+                  </figcaption>
+                  <div class="olist-evidence-row">
+                    <span>Carrier checkpoint</span><meter min="0" max="40" value="31" aria-hidden="true"></meter><strong>31</strong>
+                  </div>
+                  <div class="olist-evidence-row olist-evidence-baseline">
+                    <span>Historical route rule</span><meter min="0" max="40" value="23" aria-hidden="true"></meter><strong>23</strong>
                   </div>
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li class="topic-tag" data-topic="data-science">Data analysis</li><li>Python</li><li>scikit-learn</li></ul>
-                  <a class="project-link" href="projects/brazilian_ecommerce.html">Read the case study <span aria-hidden="true">↗</span></a>
+                  <div class="project-card-actions">
+                    <a class="project-link" href="projects/brazilian_ecommerce.html">Read the case study <span aria-hidden="true">↗</span></a>
+                    <a href="projects/brazilian_ecommerce.html#delivery-impact" data-project="olist">Try the simulator</a>
+                    <a href="https://github.com/marcosrampaso/olist-customer-retention">View code</a>
+                  </div>
                 </div>
               </article>
 
@@ -100,19 +111,16 @@
                 <div class="project-body">
                   <p class="project-label">Personal application</p>
                   <h4>Meu Dinheiro</h4>
-                  <div class="project-card-results">
-                    <div class="cover-stat"><strong>4</strong><span>File import formats · PDF, CSV, OFX, XLSX</span></div>
-                  </div>
-                  <p>I built a local finance app that reconciles statements and suggests categories with a local k-nearest-neighbor classifier and optional ChatGPT integration.</p>
+                  <p>I built a local classifier that suggests categories for imported purchases. The demo shows how I correct a food purchase it labeled as transport and verify the saved category.</p>
                 </div>
-                <figure class="project-cover cover-meu-dinheiro">
+                <figure class="project-cover cover-meu-dinheiro category-review-cover">
                   <div class="project-preview">
-                    <img class="project-preview-image" src="assets/images/meu-dinheiro/finance-dashboard.png" alt="Fictional monthly income and expenses, card invoices, and spending by category." width="3420" height="2214" loading="lazy" decoding="async">
+                    <img class="project-preview-image" src="assets/images/meu-dinheiro/category-review-demo.jpg" alt="Category review in Meu Dinheiro, with an editable suggestion for a fictional gas-station purchase." width="1280" height="780" loading="lazy" decoding="async">
                   </div>
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="backend-platform">Backend &amp; platform</li><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>Python</li></ul>
-                  <a class="project-link" href="projects/meu-dinheiro.html">Read the case study <span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href="projects/meu-dinheiro.html#categorization-demo">See how a suggestion is corrected <span aria-hidden="true">↗</span></a>
                 </div>
               </article>
 
@@ -122,9 +130,9 @@
                   <h4>VPN Broker</h4>
                   <div class="project-card-results">
                     <div class="cover-stat"><strong>7.1% → 0.6%</strong><span>VPN failures in Mexico · baseline to November 2026</span></div>
-                    <div class="cover-stat"><strong>46</strong><span>Automations supported · 35 in Brazil, 11 in Mexico</span></div>
+                    <div class="cover-stat"><strong>46</strong><span>Automations supported in a 15-day snapshot · 35 in Brazil, 11 in Mexico</span></div>
                   </div>
-                  <p>I designed and built a shared API and .NET SDK that provision VPN access on demand for automation jobs and an HTTP proxy.</p>
+                  <p>I built a shared API and .NET SDK for on-demand VPN access, took it from a Mexico pilot to six production deployments, and set up monitoring for adoption and connection reliability.</p>
                 </div>
                 <figure class="project-cover cover-vpn-broker">
                   <div class="project-preview">

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Olist Marketplace Analytics | Marcos Bezner</title>
+  <title>Olist Delivery Risk | Marcos Bezner</title>
   <meta name="description" content="An Olist data science case study on carrier handoff, delivery-risk triage, and the potential impact of early intervention.">
   <meta name="theme-color" content="#f7f6f1">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Olist Marketplace Analytics | Marcos Bezner">
-  <meta property="og:description" content="I added an early carrier checkpoint and estimated how many delivery delays a fixed daily review budget could prevent.">
+  <meta property="og:title" content="Olist Delivery Risk | Marcos Bezner">
+  <meta property="og:description" content="July 2018 replay: the carrier checkpoint flagged 31 recorded late deliveries versus 23 with the route rule. Each policy reviewed 260 orders.">
   <meta property="og:url" content="https://marcosrampaso.github.io/projects/brazilian_ecommerce.html">
-  <meta property="og:image" content="https://marcosrampaso.github.io/assets/images/olist/logistics-routes.png">
-  <meta property="og:image:alt" content="Map of delivery routes from São Paulo, highlighting 1,117 late deliveries to Rio de Janeiro in the Olist dataset">
+  <meta property="og:image" content="https://marcosrampaso.github.io/assets/images/olist/checkpoint-cover.png">
+  <meta property="og:image:alt" content="31 recorded late deliveries flagged by the checkpoint and 23 by the route rule, with 260 reviews per policy in July 2018">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://marcosrampaso.github.io/projects/brazilian_ecommerce.html">
   <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
@@ -19,7 +19,7 @@
   <script src="../assets/olist-data.js" defer></script>
   <script src="../assets/olist-demo.js" defer></script>
   <script src="../assets/olist-charts.js" defer></script>
-  <link rel="stylesheet" href="../assets/site.css?v=20261201-ml-covers">
+  <link rel="stylesheet" href="../assets/site.css?v=20261201-recruiter-evidence">
   <link rel="stylesheet" href="../assets/olist-case.css">
   <link rel="stylesheet" href="../assets/olist-charts.css">
   <link rel="stylesheet" href="../assets/olist-impact.css">
@@ -43,14 +43,36 @@
   <main id="main" class="case-main">
     <a class="back-link" href="../index.html#work">← Back to projects</a>
     <p class="eyebrow">Personal project · Marketplace analytics</p>
-    <h1 id="top">Olist marketplace analytics</h1>
+    <h1 id="top">How I prioritized orders at risk of late delivery</h1>
     <nav class="olist-quick-links" aria-label="Case shortcuts">
       <a href="#delivery-workflow">Results</a>
-      <a href="#delivery-impact">Simulator</a>
+      <a href="#delivery-impact">Try the simulator</a>
       <a href="#insights">Recommendations</a>
-      <a href="#reproduce">Code and results</a>
+      <a href="https://github.com/marcosrampaso/olist-customer-retention">View code</a>
     </nav>
     <p class="case-lead">I built and tested delivery-risk and demand models, then analyzed reviews and repeat purchases using a public dataset of 99,441 Brazilian marketplace orders.</p>
+
+    <figure class="olist-evidence" aria-labelledby="olist-hero-evidence">
+      <figcaption id="olist-hero-evidence">
+        <strong>Recorded late deliveries flagged</strong>
+        <span>July 2018 replay · 260 reviews per policy · 5% daily limit</span>
+      </figcaption>
+      <div class="olist-evidence-row">
+        <span>Carrier checkpoint</span><meter min="0" max="40" value="31" aria-hidden="true"></meter><strong>31</strong>
+      </div>
+      <div class="olist-evidence-row olist-evidence-baseline">
+        <span>Historical route rule</span><meter min="0" max="40" value="23" aria-hidden="true"></meter><strong>23</strong>
+      </div>
+    </figure>
+
+    <section class="case-section" id="resumo-pt-br" lang="pt-BR" aria-labelledby="resumo-pt-br-title">
+      <h2 id="resumo-pt-br-title">Como priorizei pedidos com risco de atraso</h2>
+      <p>Criei um modelo que usa o tempo restante até a entrega e o registro de repasse à transportadora para priorizar pedidos em aberto. No teste histórico de julho de 2018, o modelo sinalizou <strong>31 entregas que acabaram atrasando</strong>, frente a 23 da regra por rota, com <strong>260 revisões por política</strong> e um limite diário de 5%. Um piloto mediria quantos atrasos a operação consegue evitar e a que custo.</p>
+      <div class="olist-quick-links">
+        <a href="#delivery-impact">Testar o simulador</a>
+        <a href="https://github.com/marcosrampaso/olist-customer-retention">Ver código</a>
+      </div>
+    </section>
 
     <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
       <h2 id="executive-heading">Executive summary</h2>
@@ -73,14 +95,6 @@
         </div>
       </details>
     </nav>
-
-    <figure class="project-cover case-cover">
-      <img class="logistics-cover" src="../assets/images/olist/logistics-routes.png" alt="Map of selected delivery routes from São Paulo, highlighting 1,117 late deliveries to Rio de Janeiro between February 2017 and June 2018." width="1440" height="900" decoding="async">
-      <figcaption class="cover-metrics">
-        <div class="cover-stat"><strong>5,451</strong><span>Eligible orders in the July 2018 test</span></div>
-        <div class="cover-stat"><strong>31 vs 23</strong><span>Recorded late deliveries flagged at 260 reviews per policy</span></div>
-      </figcaption>
-    </figure>
 
     <dl class="case-facts">
       <div><dt>My contribution</dt><dd>Designed the carrier checkpoint, engineered time-aware features, and tested review capacity and potential impact.</dd></div>
@@ -144,13 +158,14 @@
 
     <section class="case-section" id="delivery-workflow" aria-labelledby="delivery-workflow-heading">
       <h2 id="delivery-workflow-heading">Adding a carrier checkpoint</h2>
-      <p><strong>At the 5% review limit, the checkpoint flagged 31 recorded late arrivals and the route rule flagged 23, with 260 reviews per policy.</strong> The chart below gives a second comparison at 10% capacity, using all missed deadlines.</p>
+      <p><strong>In the July 2018 replay, the checkpoint flagged 31 recorded late arrivals and the route rule flagged 23, with 260 reviews per policy at the 5% daily limit.</strong> The replay covers one month. A prospective pilot would measure how many delays the team could prevent and the cost per delay prevented.</p>
       <p>I kept the approval-time score and evaluated a second score during a daily 8 a.m. scan. Orders entered the queue at the first scan at least 48 hours after approval, while still undelivered and with at least 24 hours left before the deadline. The new model uses the time left and any handoff event recorded by that scan.</p>
       <p>In July 2018, <strong>7.1%</strong> of orders without a confirmed handoff at the scan missed the deadline, versus <strong>3.3%</strong> with a confirmed handoff. Models for the updated queue used only orders whose deadlines had passed before July. All policies shared the same 5,451 eligible July orders and the same daily review limit.</p>
+      <h3>Additional comparison at the 10% daily limit</h3>
       <div class="demo-gallery">
         <figure class="demo-shot demo-shot-wide" data-olist-chart="checkpoint-queue">
           <a href="../assets/images/olist/checkpoint-queue.png" aria-label="Open full-size chart of the July review queue"><img src="../assets/images/olist/checkpoint-queue.png" alt="With 530 reviews each, the route rule flagged 55 missed deadlines, the original model 54, the retrained approval-feature model 61, and the carrier checkpoint 74." width="1200" height="608" loading="lazy" decoding="async"></a>
-          <figcaption><strong>July replay with up to 10% of eligible orders reviewed each day</strong>The checkpoint flagged 74 missed deadlines, compared with 61 from retraining on approval data alone, 55 from the historical route rule, and 54 from the original model.</figcaption>
+          <figcaption><strong>All missed delivery deadlines flagged · 530 reviews per policy</strong>The checkpoint flagged 74 missed deadlines, compared with 61 from retraining on approval data alone, 55 from the historical route rule, and 54 from the original model.</figcaption>
         </figure>
       </div>
       <p>Among orders with a recorded late arrival, the checkpoint flagged 42, versus 26 from the original model and 33 from the route rule. The week-block 95% interval for the gain over the original model ranged from −3 to +40 flagged late arrivals. The holdout covers one month, so the size of that gain remains uncertain.</p>
@@ -335,6 +350,10 @@
           <h3>Investigate the São Paulo → Rio de Janeiro route</h3>
           <p>It led comparable single-seller routes by late-order count, with <strong>1,117 of 7,143 deliveries late (15.6%)</strong>. Audit the timing of handoffs and carrier transit by seller and carrier to find where delays accumulate.</p>
           <p class="olist-opportunity-measure"><strong>Measure</strong> Share of late deliveries and 90th-percentile transit time on the route.</p>
+          <figure class="demo-shot">
+            <img src="../assets/images/olist/logistics-routes.png" alt="Map of selected delivery routes from São Paulo, highlighting 1,117 late deliveries to Rio de Janeiro between February 2017 and June 2018." width="1440" height="900" loading="lazy" decoding="async">
+            <figcaption>Single-seller deliveries grouped by origin and destination state.</figcaption>
+          </figure>
         </li>
         <li>
           <h3>Use the forecast to plan staffing</h3>
@@ -361,7 +380,7 @@
         <a class="button primary" href="https://github.com/marcosrampaso/olist-customer-retention">Project repository <span aria-hidden="true">↗</span></a>
         <a class="button" href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist dataset on Kaggle <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="gallery-note">Charts based on the Brazilian E-Commerce Public Dataset by Olist. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The cover shows schematic connections between states using <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html">IBGE boundaries</a>.</p>
+      <p class="gallery-note">Charts based on the Brazilian E-Commerce Public Dataset by Olist. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The route map shows schematic connections between states using <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html">IBGE boundaries</a>.</p>
     </section>
   </main>
 

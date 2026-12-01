@@ -1,0 +1,46 @@
+split,date,description,amount_brl,expected_category,merchant_rule,local_suggestion,local_source,scenario
+history,2026-10-01,Mercado Aurora Exemplo,76,Mercado,,,,
+history,2026-10-02,Mercado Aurora Exemplo,104,Mercado,,,,
+history,2026-10-03,Mercado Aurora Exemplo,122,Mercado,,,,
+history,2026-10-04,Posto Horizonte Exemplo Centro,31,Alimentação,,,,
+history,2026-10-05,Posto Horizonte Exemplo Centro,38,Alimentação,,,,
+history,2026-10-06,Posto Horizonte Exemplo Centro,151,Transporte,,,,
+history,2026-10-07,Posto Horizonte Exemplo Centro,162,Transporte,,,,
+history,2026-10-08,Posto Horizonte Exemplo Centro,180,Transporte,,,,
+history,2026-10-09,Farmacia Lirio Exemplo,39,Saúde,,,,
+history,2026-10-10,Farmacia Lirio Exemplo,52,Saúde,,,,
+history,2026-10-11,Farmacia Lirio Exemplo,63,Saúde,,,,
+history,2026-10-12,Cafeteria Nuvem Exemplo,23,Alimentação,,,,
+history,2026-10-13,Cafeteria Nuvem Exemplo,28,Alimentação,,,,
+history,2026-10-14,Cafeteria Nuvem Exemplo,42,Alimentação,,,,
+history,2026-10-15,Papelaria Farol Exemplo,36,Educação,,,,
+history,2026-10-16,Papelaria Farol Exemplo,44,Educação,,,,
+history,2026-10-17,Papelaria Farol Exemplo,73,Educação,,,,
+history,2026-10-18,Emporio Neblina Exemplo,41,Mercado,,,,
+history,2026-10-19,Emporio Neblina Exemplo,44,Alimentação,,,,
+history,2026-10-20,Emporio Neblina Exemplo,47,Mercado,,,,
+history,2026-10-21,Emporio Neblina Exemplo,50,Alimentação,,,,
+holdout,2026-11-01,Mercado Aurora Exemplo,111,Mercado,Mercado,Mercado,learned,repeat merchant
+holdout,2026-11-02,Mercado Aurora Exemplo Filial,115,Mercado,,Mercado,knn,description variant
+holdout,2026-11-03,Mercado Aurora Exemplo BRA,80,Mercado,,Mercado,knn,description variant
+holdout,2026-11-04,Mercado Aurora Exemplo,109,Casa,Mercado,Mercado,learned,different fund purpose at known merchant
+holdout,2026-11-05,Posto Horizonte Exemplo Centro,159,Transporte,Transporte,Transporte,knn,fuel
+holdout,2026-11-06,Posto Horizonte Exemplo Centro,35,Alimentação,Transporte,Alimentação,knn,small food purchase
+holdout,2026-11-07,Posto Horizonte Exemplo Centro BRA,34,Alimentação,,Alimentação,knn,food with description variant
+holdout,2026-11-08,Posto Horizonte Exemplo Centro BRA,163,Alimentação,,Transporte,knn,food for a group at fuel-like price
+holdout,2026-11-09,Posto Horizonte Exemplo Centro,84,Alimentação,Transporte,,,between price groups
+holdout,2026-11-10,Farmacia Lirio Exemplo,56,Saúde,Saúde,Saúde,learned,repeat merchant
+holdout,2026-11-11,Farmacia Lirio Exemplo Unidade,48,Saúde,,Saúde,knn,description variant
+holdout,2026-11-12,Farmacia Lirio Exemplo,420,Saúde,Saúde,,,higher amount
+holdout,2026-11-13,Cafeteria Nuvem Exemplo,26,Alimentação,Alimentação,Alimentação,learned,repeat merchant
+holdout,2026-11-14,Cafeteria Nuvem Exemplo Quiosque,30,Alimentação,,Alimentação,knn,description variant
+holdout,2026-11-15,Cafeteria Nuvem Exemplo,29,Presentes,Alimentação,Alimentação,learned,gift card at known merchant
+holdout,2026-11-16,Papelaria Farol Exemplo,45,Educação,Educação,Educação,learned,repeat merchant
+holdout,2026-11-17,Papelaria Farol Exemplo Campus,42,Educação,,Educação,knn,description variant
+holdout,2026-11-18,Emporio Neblina Exemplo,46,Alimentação,,,,mixed training labels and similar amounts
+holdout,2026-11-19,Emporio Neblina Exemplo,49,Mercado,,,,mixed training labels and similar amounts
+holdout,2026-11-20,Livraria Vale Exemplo,56,Educação,,,,unseen merchant
+holdout,2026-11-21,Pet Shop Vento Exemplo,39,Pets,,,,unseen merchant
+holdout,2026-11-22,Estacionamento Cedro Exemplo,27,Transporte,,,,unseen merchant
+holdout,2026-11-23,PIX,35,Alimentação,,,,generic text
+holdout,2026-11-24,Cartao compra,42,Mercado,,,,generic text

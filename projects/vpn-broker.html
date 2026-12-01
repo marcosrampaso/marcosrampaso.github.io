@@ -97,7 +97,7 @@
       <a href="#architecture">Architecture</a>
       <a href="#lease-flow">How a lease works</a>
       <a href="#production">Production snapshot</a>
-      <a href="#rollout">Rollout and measurement</a>
+      <a href="#rollout">From pilot to production</a>
       <a href="#presentation">Presentation</a>
     </nav>
 
@@ -167,9 +167,9 @@
     </section>
 
     <section class="case-section" id="rollout">
-      <h2>Rollout and measurement</h2>
-      <p>After a pilot in Mexico, the broker reached six production Kubernetes deployments of the automation system, with VPN access in Brazil, Mexico, and the United States. An earlier 30-day window recorded about 66,500 lease requests.</p>
-      <p>I set up Datadog monitoring for lease requests and fallback behavior to track adoption and connection reliability.</p>
+      <h2>From pilot to production</h2>
+      <p>I took the VPN Broker from a pilot in Mexico to six production Kubernetes deployments of the automation system, with VPN access in Brazil, Mexico, and the United States. A 15-day snapshot recorded 46 automation workflows using the service.</p>
+      <p>I tracked lease requests and fallback behavior in Datadog to monitor adoption and connection reliability. For an AI feature, I would follow the same rollout practice and add checks for suggestion quality, coverage, and how often people correct the output.</p>
       <p>The chart compares the 2026 pre-rollout baselines with the production snapshot measured on November 25. The reductions are relative to each baseline. Mexico counts VPN failures in robot results. Brazil counts automation errors from all causes in Datadog, with November 3–4 excluded due to an automation registration-error spike. Brazil’s error rate had already started falling before rollout.</p>
     </section>
 

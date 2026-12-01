@@ -221,19 +221,36 @@ li + li {
   text-transform: uppercase;
 }
 
-.hero-location {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 8px;
+.hero-profile {
+  max-width: 58ch;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 550;
+  line-height: 1.45;
 }
 
-.hero-location::before {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  content: "";
+.hero-profile-links,
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: .86rem;
+}
+
+.hero-profile-links {
+  margin-top: 8px;
+}
+
+.project-card-actions a:not(.project-link),
+.hero-profile-links a {
+  padding-block: 4px;
+}
+
+.project-card-actions a:not(.project-link) {
+  position: relative;
+  z-index: 2;
 }
 
 .hero h1 {
@@ -697,6 +714,95 @@ li + li {
   object-fit: contain;
 }
 
+.category-review-cover .project-preview {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2;
+}
+
+.category-review-cover .project-preview-image {
+  position: absolute;
+  inset: -114% auto auto -79%;
+  width: 188%;
+  max-width: none;
+  aspect-ratio: auto;
+}
+
+.olist-evidence {
+  display: grid;
+  gap: 11px;
+  margin: 18px 0 24px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--soft);
+}
+
+.project-summary .olist-evidence {
+  margin: auto 0 0;
+  border-width: 1px 0;
+  border-radius: 0;
+}
+
+.olist-evidence figcaption {
+  display: grid;
+  gap: 2px;
+}
+
+.olist-evidence figcaption span {
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.38;
+}
+
+.olist-evidence-row {
+  display: grid;
+  grid-template-columns: 9.6em minmax(0, 1fr) 2ch;
+  align-items: center;
+  gap: 9px;
+  font-size: .8rem;
+  line-height: 1.25;
+}
+
+.olist-evidence-row strong {
+  color: var(--text);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.olist-evidence-row meter {
+  appearance: none;
+  width: 100%;
+  height: 11px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.olist-evidence-row meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.olist-evidence-row meter::-webkit-meter-optimum-value {
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.olist-evidence-row meter::-moz-meter-bar {
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.olist-evidence-baseline meter::-webkit-meter-optimum-value {
+  background: var(--muted);
+}
+
+.olist-evidence-baseline meter::-moz-meter-bar {
+  background: var(--muted);
+}
+
 .cover-vpn-broker .project-preview {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -846,11 +952,6 @@ li + li {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 7px;
-}
-
-.case-cover .logistics-cover {
-  height: auto;
-  aspect-ratio: 8 / 5;
 }
 
 .experience-list {
@@ -1528,10 +1629,6 @@ iframecaption {
 
   .hero {
     padding-block: 15px 12px;
-  }
-
-  .hero-location {
-    display: none;
   }
 
   .hero-portrait {
