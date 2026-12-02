@@ -38,43 +38,275 @@
   text-decoration: underline;
 }
 
-.olist-contents {
-  display: block;
-  padding-block: 4px;
+html:has(.olist-page) {
+  --olist-index-top: 72px;
+  --olist-menu-height: 50px;
 }
 
-.olist-contents summary {
-  min-height: 44px;
-  align-content: center;
+.case-main.olist-page {
+  display: grid;
+  width: min(1232px, calc(100% - 64px));
+  grid-template-columns: minmax(190px, 224px) minmax(0, 880px);
+  grid-template-areas: "index intro" "index article";
+  justify-content: center;
+  column-gap: clamp(22px, 4vw, 54px);
+}
+
+.olist-page-intro {
+  grid-area: intro;
+}
+
+.olist-article {
+  grid-area: article;
+  min-width: 0;
+}
+
+.olist-index {
+  position: sticky;
+  z-index: 2;
+  top: calc(var(--olist-index-top) + 14px);
+  align-self: start;
+  grid-area: index;
+  max-height: calc(100dvh - var(--olist-index-top) - 28px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.olist-index summary,
+.olist-catalog summary {
+  padding: 11px 14px;
+  color: var(--text);
+  font-weight: 700;
   cursor: pointer;
 }
 
-.olist-contents-grid {
+.olist-index-links {
+  padding: 0 8px 12px;
+}
+
+.olist-index-group {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.olist-index-group h2 {
+  margin: 0;
+  padding: 4px 7px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+.olist-index-group a {
+  display: block;
+  padding: 5px 7px;
+  border-radius: 4px;
+  color: var(--text);
+  font-size: .82rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.olist-index-group a:hover,
+.olist-index-group a[aria-current="location"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.olist-index-group a:focus-visible {
+  outline-offset: 1px;
+}
+
+.olist-demo-panel,
+.olist-catalog {
+  margin-block: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.olist-demo-panel {
+  padding: clamp(14px, 3vw, 24px);
+}
+
+.olist-demo-panel > h3 {
+  margin-bottom: 6px;
+}
+
+.olist-demo-controls {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding-block: 6px 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
 }
 
-.olist-contents-grid h2 {
-  margin: 0 0 4px;
-  font-size: .92rem;
-  letter-spacing: -.02em;
+.olist-demo-controls[hidden],
+.olist-catalog [hidden],
+.olist-recommendation-list[hidden] {
+  display: none;
 }
 
-.olist-contents-grid a {
-  display: flex;
-  min-height: 32px;
-  align-items: center;
+.olist-demo-controls label,
+.olist-catalog label {
+  display: grid;
+  gap: 5px;
+  color: var(--text);
+  font-size: .88rem;
+  font-weight: 650;
 }
 
-@media (max-width: 620px) {
-  .olist-contents-grid {
-    grid-template-columns: minmax(0, 1fr);
+.olist-demo-controls select,
+.olist-catalog input {
+  width: 100%;
+  min-width: 0;
+}
+
+.olist-catalog input {
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.olist-catalog input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.olist-demo-feedback {
+  margin: 12px 0 7px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.olist-demo-feedback:empty {
+  display: none;
+}
+
+.olist-recommendation-list {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding-inline-start: 2rem;
+}
+
+.olist-recommendation-list > li {
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: var(--soft);
+}
+
+.olist-recommendation-list > li::marker {
+  color: var(--accent);
+  font-size: .88rem;
+  font-weight: 750;
+}
+
+.olist-recommendation-list span,
+.olist-catalog-list span {
+  display: block;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.olist-catalog > :not(summary) {
+  margin: 0 14px 14px;
+}
+
+.olist-catalog-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.olist-catalog-list li {
+  padding: 5px 9px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+.olist-catalog-list button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.olist-benchmark th {
+  white-space: normal;
+}
+
+.olist-steps {
+  display: grid;
+  gap: 11px;
+  padding-inline-start: 1.6rem;
+}
+
+.olist-retention-evidence .olist-evidence-row {
+  grid-template-columns: minmax(6.25em, .45fr) minmax(0, 1fr) max-content;
+}
+
+.olist-retention-evidence small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.olist-decision {
+  margin-top: 19px;
+  padding: 13px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.olist-decision p {
+  margin: 4px 0 0;
+}
+
+@media (max-width: 1050px) {
+  html:has(.olist-page) {
+    scroll-padding-top: calc(max(var(--olist-index-top), 92px) + var(--olist-menu-height) + 12px);
   }
 
-  .olist-contents-grid a {
-    min-height: 44px;
+  .case-main.olist-page {
+    width: min(880px, calc(100% - 36px));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "index" "article";
+  }
+
+  .olist-index {
+    top: var(--olist-index-top);
+    max-height: min(65dvh, calc(100dvh - var(--olist-index-top) - 12px));
+  }
+
+  .olist-index-group a {
+    padding: 10px 7px;
+    font-size: .88rem;
+  }
+
+}
+
+@media (max-width: 540px) {
+  .olist-demo-controls,
+  .olist-catalog-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

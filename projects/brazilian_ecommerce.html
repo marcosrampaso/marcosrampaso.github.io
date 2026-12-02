@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Olist Delivery Risk | Marcos Bezner</title>
-  <meta name="description" content="An Olist data science case study on carrier handoff, delivery-risk triage, and the potential impact of early intervention.">
+  <title>Olist | Delivery, retention and recommendations | Marcos Bezner</title>
+  <meta name="description" content="I used public Olist orders to prioritize delivery delays, build a category recommender, and design a test for recovering late-delivery customers.">
   <meta name="theme-color" content="#f7f6f1">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Olist Delivery Risk | Marcos Bezner">
-  <meta property="og:description" content="July 2018 replay: the carrier checkpoint flagged 31 recorded late deliveries versus 23 with the route rule. Each policy reviewed 260 orders.">
+  <meta property="og:title" content="Olist | Delivery, retention and recommendations | Marcos Bezner">
+  <meta property="og:description" content="My Olist recommender found a match for 68 of 103 customers who returned. I also tested delivery triage and designed a pilot for late-delivery benefits.">
   <meta property="og:url" content="https://marcosrampaso.github.io/projects/brazilian_ecommerce.html">
   <meta property="og:image" content="https://marcosrampaso.github.io/assets/images/olist/checkpoint-cover.png">
   <meta property="og:image:alt" content="31 recorded late deliveries flagged by the checkpoint and 23 by the route rule, with 260 reviews per policy in July 2018">
@@ -19,8 +19,10 @@
   <script src="../assets/olist-data.js" defer></script>
   <script src="../assets/olist-demo.js" defer></script>
   <script src="../assets/olist-charts.js" defer></script>
+  <script src="../assets/data/olist-category-catalog.js?v=20261202-retention" defer></script>
+  <script src="../assets/olist-retention.js?v=20261202-retention" defer></script>
   <link rel="stylesheet" href="../assets/site.css?v=20261201-recruiter-evidence">
-  <link rel="stylesheet" href="../assets/olist-case.css">
+  <link rel="stylesheet" href="../assets/olist-case.css?v=20261202-retention">
   <link rel="stylesheet" href="../assets/olist-charts.css">
   <link rel="stylesheet" href="../assets/olist-impact.css">
 
@@ -40,17 +42,64 @@
     </div>
   </header>
 
-  <main id="main" class="case-main">
-    <a class="back-link" href="../index.html#work">← Back to projects</a>
-    <p class="eyebrow">Personal project · Marketplace analytics</p>
-    <h1 id="top">How I prioritized orders at risk of late delivery</h1>
-    <nav class="olist-quick-links" aria-label="Case shortcuts">
-      <a href="#delivery-workflow">Results</a>
-      <a href="#delivery-impact">Try the simulator</a>
-      <a href="#insights">Recommendations</a>
-      <a href="https://github.com/marcosrampaso/olist-customer-retention">View code</a>
+  <main id="main" class="case-main olist-page">
+    <header class="olist-page-intro">
+      <a class="back-link" href="../index.html#work">← Back to projects</a>
+      <p class="eyebrow">Personal project · Marketplace analytics</p>
+      <h1 id="top">How I studied delivery and repeat purchases at Olist</h1>
+      <nav class="olist-quick-links" aria-label="Case shortcuts">
+        <a href="#recommendation-demo">Try the recommender</a>
+        <a href="#late-delivery-benefits">See the benefit pilot</a>
+        <a href="#delivery-impact">Delivery simulator</a>
+        <a href="https://github.com/marcosrampaso/olist-customer-retention">View code</a>
+      </nav>
+      <p class="case-lead">I used 99,441 public orders to ask three questions. Which deliveries should the team review first? What might a customer buy next? Could a benefit bring someone back after a late delivery?</p>
+    </header>
+
+    <nav class="olist-index" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <div class="olist-index-links">
+          <div class="olist-index-group">
+            <h2>Start here</h2>
+            <a href="#resumo-pt-br" lang="pt-BR">Resumo em português</a>
+            <a href="#executive-summary">Executive summary</a>
+            <a href="#insights">What to test first</a>
+          </div>
+          <div class="olist-index-group">
+            <h2>Customers</h2>
+            <a href="#recommendation-demo">Try the recommender</a>
+            <a href="#category-catalog">Browse the catalog</a>
+            <a href="#recommendation-method">How the ranking works</a>
+            <a href="#late-delivery-benefits">Benefits after a late order</a>
+            <a href="#benefit-pilot">How to run the pilot</a>
+            <a href="#eda">Who came back</a>
+            <a href="#feature-engineering">What the model knew</a>
+            <a href="#modeling">Repeat-purchase models</a>
+            <a href="#outreach-demo">Outreach shortlist</a>
+          </div>
+          <div class="olist-index-group">
+            <h2>Delivery</h2>
+            <a href="#delivery-workflow">Carrier checkpoint</a>
+            <a href="#delivery-impact">Impact simulator</a>
+            <a href="#delivery-risk">Risk at order approval</a>
+          </div>
+          <div class="olist-index-group">
+            <h2>More analysis</h2>
+            <a href="#olist-analyses">All models</a>
+            <a href="#review-analysis">Review themes</a>
+            <a href="#experience-clustering">Customer groups</a>
+            <a href="#order-forecast">Demand forecast</a>
+            <a href="#delivery-performance">Delivery performance</a>
+            <a href="#category-quality">Product quality</a>
+            <a href="#marketplace-features">Features by stage</a>
+            <a href="#reproduce">Code and data</a>
+          </div>
+        </div>
+      </details>
     </nav>
-    <p class="case-lead">I built and tested delivery-risk and demand models, then analyzed reviews and repeat purchases using a public dataset of 99,441 Brazilian marketplace orders.</p>
+
+    <article class="olist-article">
 
     <figure class="olist-evidence" aria-labelledby="olist-hero-evidence">
       <figcaption id="olist-hero-evidence">
@@ -66,41 +115,117 @@
     </figure>
 
     <section class="case-section" id="resumo-pt-br" lang="pt-BR" aria-labelledby="resumo-pt-br-title">
-      <h2 id="resumo-pt-br-title">Como priorizei pedidos com risco de atraso</h2>
-      <p>Criei um modelo que usa o tempo restante até a entrega e o registro de repasse à transportadora para priorizar pedidos em aberto. No teste histórico de julho de 2018, o modelo sinalizou <strong>31 entregas que acabaram atrasando</strong>, frente a 23 da regra por rota, com <strong>260 revisões por política</strong> e um limite diário de 5%. Um piloto mediria quantos atrasos a operação consegue evitar e a que custo.</p>
+      <h2 id="resumo-pt-br-title">O que eu faria com esses dados</h2>
+      <p><strong>Começaria pela categoria da primeira compra.</strong> A regra sugeriu pelo menos uma categoria comprada depois por <strong>68 de 103 clientes</strong> que voltaram. A Random Forest empatou em acertos. A lista de populares acertou 44.</p>
+      <p><strong>Testaria um benefício depois do atraso.</strong> Em 90 dias, voltaram <strong>1,09%</strong> dos clientes que receberam no prazo e <strong>0,69%</strong> dos que receberam atrasado. Um piloto com sorteio ajudaria a saber se um cupom ou crédito de frete traz recompra suficiente para pagar o benefício.</p>
+      <p><strong>Tentaria evitar o atraso antes disso.</strong> Em julho de 2018, meu modelo sinalizou 31 entregas que acabaram atrasando. A regra por rota sinalizou 23, com 260 revisões para cada método.</p>
       <div class="olist-quick-links">
-        <a href="#delivery-impact">Testar o simulador</a>
-        <a href="https://github.com/marcosrampaso/olist-customer-retention">Ver código</a>
+        <a href="#recommendation-demo">Testar recomendações</a>
+        <a href="#late-delivery-benefits">Ver piloto de benefícios</a>
+        <a href="#delivery-impact">Simular prevenção</a>
       </div>
     </section>
 
     <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
       <h2 id="executive-heading">Executive summary</h2>
-      <p id="summary"><strong>Test whether earlier delivery triage improves customer ratings and pays for itself.</strong> In the July 2018 replay, the carrier checkpoint flagged 31 deliveries that later arrived late, compared with 23 for a historical route rule. Both reviewed 260 orders at the 5% daily limit.</p>
+      <p id="summary">In the July 2018 replay, my carrier checkpoint flagged 31 deliveries that later arrived late, compared with 23 for the route rule, with 260 reviews per method. I also tested what to recommend after a first order and where to try a retention offer.</p>
       <ul role="list">
-        <li><strong>Customer ratings</strong><span>64.2% of rated late deliveries received 1–2 stars, versus 9.5% of rated on-time deliveries. On-time orders still made up about two-thirds of low ratings.</span></li>
-        <li><strong>Financial scenario</strong><span>At 25% prevention and R$100 per avoided delay, the 5% checkpoint estimates two more delays avoided and R$200 in savings before added costs.</span></li>
-        <li><strong>Repeat purchase</strong><span>1.09% of on-time buyers returned within 90 days, versus 0.69% of late buyers. The model found 16 repeat buyers versus 15 for the segment rule in 1,118 slots.</span></li>
-        <li><strong>Demand planning</strong><span>Next-day forecast error fell from 36.5 to 25.6 orders per day, about 30% below the best simple baseline.</span></li>
+        <li><strong>Recommend the first category</strong><span>The rule matched 68 of 103 returning buyers, against 44 for popularity alone. Random Forest also matched 68.</span></li>
+        <li><strong>Test a benefit after a delay</strong><span>Repeat purchase within 90 days was 1.09% after an on-time first delivery and 0.69% after a late one.</span></li>
+        <li><strong>Keep the delivery review budget fixed</strong><span>At 25% prevention and R$100 per avoided delay, the model projects two more delays avoided and R$200 in savings before added costs.</span></li>
+        <li><strong>Use order forecasts to plan staffing</strong><span>Next-day forecast error fell from 36.5 to 25.6 orders per day in the 61-day test.</span></li>
       </ul>
     </section>
 
-    <nav class="case-toc olist-contents" aria-labelledby="case-toc-title">
-      <details>
-        <summary class="case-toc-title" id="case-toc-title">Detailed contents</summary>
-        <div class="olist-contents-grid">
-          <div><h2>Delivery</h2><a href="#delivery-workflow">Carrier checkpoint</a><a href="#delivery-impact">Impact simulator</a><a href="#delivery-risk">Original delivery-risk model</a></div>
-          <div><h2>Customers and demand</h2><a href="#eda">Repeat-purchase patterns</a><a href="#feature-engineering">Prediction setup</a><a href="#modeling">Model comparison</a><a href="#outreach-demo">Try a shortlist</a><a href="#marketplace">Marketplace questions</a></div>
-          <div><h2>Decisions and methods</h2><a href="#insights">Ranked business opportunities</a><a href="#olist-analyses">Models and analyses</a><a href="#reproduce">Reproduce the analysis</a></div>
-        </div>
-      </details>
-    </nav>
-
     <dl class="case-facts">
-      <div><dt>My contribution</dt><dd>Designed the carrier checkpoint, engineered time-aware features, and tested review capacity and potential impact.</dd></div>
+      <div><dt>My contribution</dt><dd>I built the delivery ranking and the category recommender, then compared both with simpler rules using later orders.</dd></div>
       <div><dt>Tools</dt><dd>Python, pandas, scikit-learn, and Matplotlib</dd></div>
       <div><dt>Data</dt><dd>Public Olist marketplace orders from Brazil</dd></div>
     </dl>
+
+    <section class="case-section" id="recommendations" aria-labelledby="recommendations-heading">
+      <h2 id="recommendations-heading">What should we recommend after a first order?</h2>
+      <p>I tested four ways to suggest a next purchase. The simplest one put the first order’s main category at the top, then filled the other spots with popular categories. It found a match for <strong>68 of the 103 customers who came back</strong>, compared with 44 for popularity alone.</p>
+
+      <div class="olist-demo-panel" id="recommendation-demo">
+        <h3>Try the recommender</h3>
+        <p>Pick the category of a first purchase. Switch to the popularity list to see what changes.</p>
+        <form class="olist-demo-controls" id="olist-recommendation-form" hidden>
+          <label>First purchase category
+            <select class="case-select" id="olist-first-category" aria-controls="olist-recommendation-list"></select>
+          </label>
+          <label>How to rank
+            <select class="case-select" id="olist-recommendation-method" aria-controls="olist-recommendation-list">
+              <option value="personalized">First category, then popularity</option>
+              <option value="popular">Popularity only</option>
+            </select>
+          </label>
+        </form>
+        <p class="olist-demo-feedback" id="olist-recommendation-status" role="status"></p>
+        <ol id="olist-recommendation-list" class="olist-recommendation-list" hidden></ol>
+        <noscript><p>With JavaScript enabled, you can choose a category and compare the two lists. The benchmark below is always available.</p></noscript>
+      </div>
+
+      <details class="olist-catalog" id="category-catalog">
+        <summary>Browse the category catalog</summary>
+        <p>These categories come from deliveries recorded before the test. The catalog shows historical activity and distinct products. Live stock, product titles, and current prices were outside the dataset.</p>
+        <div id="olist-catalog-browser" hidden>
+          <label for="olist-catalog-search">Search categories</label>
+          <input id="olist-catalog-search" type="search" autocomplete="off" placeholder="e.g. Pet supplies">
+          <p id="olist-catalog-status" class="olist-demo-feedback" role="status"></p>
+          <ul id="olist-catalog-list" class="olist-catalog-list"></ul>
+          <button class="button" id="olist-catalog-more" type="button">Show more categories</button>
+        </div>
+      </details>
+
+      <h3 id="recommendation-method">How the ranking works</h3>
+      <ol class="olist-steps">
+        <li><strong>Read the first order.</strong> If a basket has several categories, the most expensive item supplies the starting category.</li>
+        <li><strong>Put that category first.</strong> It appeared again in 54 of the 103 next orders in the test.</li>
+        <li><strong>Fill the remaining spots.</strong> Count orders delivered in each category during the 90 days before the March 2018 split and use that order of popularity. In a live store, the category page would show products in stock.</li>
+      </ol>
+      <details class="olist-catalog">
+        <summary>See how all four methods scored</summary>
+        <div class="sample-table" tabindex="0" role="region" aria-label="Recommendation benchmark">
+          <table class="olist-benchmark">
+            <thead><tr><th scope="col">Method</th><th scope="col">At least one match in top 5</th><th scope="col">NDCG@5</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Popularity</th><td>44/103</td><td>0.252</td></tr>
+              <tr><th scope="row">Category affinity</th><td>61/103</td><td>0.515</td></tr>
+              <tr><th scope="row">Random Forest</th><td>68/103</td><td>0.585</td></tr>
+              <tr><th scope="row">First category, then popularity</th><td><strong>68/103</strong></td><td><strong>0.590</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>NDCG gives more credit when a category from the next order appears higher in the list. The two leading methods tied on matches. The simple rule’s small edge in ordering was uncertain, so I chose it for the demo because it is easier to explain and run.</p>
+        <p>I kept orders and outcomes from the test period out of fitting and popularity counts. Of 11,188 customers in the holdout, 103 made a qualifying purchase within 90 days. The ranking was evaluated on those 103. A live test would measure whether more customers return after seeing the list.</p>
+      </details>
+    </section>
+
+    <section class="case-section" id="late-delivery-benefits" aria-labelledby="late-delivery-benefits-heading">
+      <h2 id="late-delivery-benefits-heading">Would a benefit bring late-delivery customers back?</h2>
+      <p>When the first order arrived on time, <strong>1.09%</strong> of customers bought again within 90 days. After a late delivery, <strong>0.69%</strong> came back. That gap of about <strong>0.40 percentage points</strong> makes late first deliveries a group worth testing.</p>
+      <figure class="olist-evidence olist-retention-evidence" aria-labelledby="olist-retention-caption">
+        <figcaption id="olist-retention-caption"><strong>Repeat purchase within 90 days</strong><span>61,435 first-time buyers with a complete follow-up window</span></figcaption>
+        <div class="olist-evidence-row">
+          <span>On time <small>625 of 57,093</small></span><meter min="0" max="1.3" value="1.0947" aria-hidden="true"></meter><strong>1.09%</strong>
+        </div>
+        <div class="olist-evidence-row olist-evidence-baseline">
+          <span>Late <small>30 of 4,342</small></span><meter min="0" max="1.3" value="0.6909" aria-hidden="true"></meter><strong>0.69%</strong>
+        </div>
+      </figure>
+
+      <h3 id="benefit-pilot">How I’d run the pilot</h3>
+      <ol class="olist-steps">
+        <li><strong>Start when a late first order is marked delivered.</strong> Acknowledge the delay and give everyone the usual way to get help. Keep any existing refunds and remedies in place.</li>
+        <li><strong>Randomly assign eligible customers.</strong> One group receives the same follow-up without an extra benefit. The other receives a coupon or shipping credit for a future order. Keep message timing and wording comparable so the test isolates the offer.</li>
+        <li><strong>Measure everyone assigned.</strong> Compare how many buy again within 90 days, whether or not they redeem the offer. Count discounts, shipping subsidies, and support costs when comparing margin between groups.</li>
+      </ol>
+      <aside class="olist-decision">
+        <strong>When to expand the offer</strong>
+        <p>Look for a credible increase in repeat purchases and positive incremental margin. The historical gap helps pick who to include. The pilot tells you whether the benefit earns back what you spend on it.</p>
+      </aside>
+    </section>
 
     <section class="case-section" id="olist-analyses" aria-labelledby="olist-analyses-heading">
       <h2 id="olist-analyses-heading">Models and analyses</h2>
@@ -320,7 +445,7 @@
         </figure>
       </div>
 
-      <h3>Where could delivery operations improve?</h3>
+      <h3 id="delivery-performance">Where could delivery operations improve?</h3>
       <p>Among rated orders, 64.2% of late deliveries received 1 or 2 stars, compared with 9.5% of deliveries that met the promise. Median carrier transit was 27.4 days for late orders and 7.1 for on-time orders with valid stage timestamps. São Paulo → Rio de Janeiro led single-seller routes in late-order count, with 1,117 late out of 7,143 (15.6%), making it a starting point for a carrier investigation.</p>
       <div class="demo-gallery">
         <figure class="demo-shot demo-shot-wide" data-olist-chart="delivery-and-ratings">
@@ -329,10 +454,10 @@
         </figure>
       </div>
 
-      <h3>Which categories drew low ratings even when delivery was on time?</h3>
+      <h3 id="category-quality">Which categories drew low ratings even when delivery was on time?</h3>
       <p>Among on-time orders with a single known product category and at least 200 ratings per category, office furniture had the highest share of 1–2-star ratings, at 17.7% of 1,042 ratings. Audio followed at 14.6% of 253. These order ratings are a starting point for investigating product, packaging, or fulfillment problems.</p>
 
-      <h3>Which features matter, and when are they available?</h3>
+      <h3 id="marketplace-features">Which features matter, and when are they available?</h3>
       <p>Item counts, distinct seller counts, item value, and freight share capture order complexity at purchase. Promised lead time and the state-to-state route add delivery context. Actual delivery time belongs in post-delivery analysis. Review text is available only after the customer responds. For demand forecasting I used lagged daily counts, rolling averages ending the day before the forecast, and weekday.</p>
     </section>
 
@@ -366,22 +491,29 @@
           <p class="olist-opportunity-measure"><strong>Measure</strong> Share of 1–2 star ratings and return rate by category.</p>
         </li>
         <li>
-          <h3>Test retention outreach at a small scale</h3>
-          <p>Only <strong>1.12% of observed buyers</strong> repurchased within 90 days. The modeled shortlist found 16 eventual repeat buyers versus 15 for the simpler segment rule. Start with a randomized offer test using the segment rule.</p>
-          <p class="olist-opportunity-measure"><strong>Measure</strong> Incremental repeat purchases and contribution margin after campaign costs.</p>
+          <h3>Try a benefit after a late first delivery</h3>
+          <p>The 90-day repeat rate was <strong>0.69%</strong> after a late first delivery and <strong>1.09%</strong> after an on-time delivery. Test an offer against the normal follow-up before making it a standing policy.</p>
+          <p class="olist-opportunity-measure"><strong>Measure</strong> Incremental repeat purchases and margin after benefits and support costs.</p>
+          <a href="#benefit-pilot">See how I’d run the pilot</a>
+        </li>
+        <li>
+          <h3>Try recommendations that start with the first order</h3>
+          <p>The category rule matched 68 returning buyers in the top five, up from 44 with popularity alone. A live test can tell us whether customers come back more often when they see the list.</p>
+          <a href="#recommendation-demo">Try the recommender</a>
         </li>
       </ol>
     </section>
 
     <section class="case-section" id="reproduce" aria-labelledby="reproduce-heading">
       <h2 id="reproduce-heading">Reproduce the analysis</h2>
-      <p>Start with the public Olist CSVs. The project README documents how to replay the approval and carrier queues, regenerate the impact scenarios, and reproduce the retention and marketplace analyses.</p>
+      <p>Start with the public Olist CSVs. The project README shows how to replay the delivery queues, rebuild the category catalog, and rerun the retention and recommendation tests.</p>
       <div class="actions">
         <a class="button primary" href="https://github.com/marcosrampaso/olist-customer-retention">Project repository <span aria-hidden="true">↗</span></a>
         <a class="button" href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist dataset on Kaggle <span aria-hidden="true">↗</span></a>
       </div>
       <p class="gallery-note">Charts based on the Brazilian E-Commerce Public Dataset by Olist. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The route map shows schematic connections between states using <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais/15774-malhas.html">IBGE boundaries</a>.</p>
     </section>
+    </article>
   </main>
 
   <footer class="site-footer">
