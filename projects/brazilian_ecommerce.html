@@ -82,6 +82,7 @@
             <h2>Delivery</h2>
             <a href="#delivery-workflow">Carrier checkpoint</a>
             <a href="#delivery-impact">Impact simulator</a>
+            <a href="#rating-impact">Effect on ratings</a>
             <a href="#delivery-risk">Risk at order approval</a>
           </div>
           <div class="olist-index-group">
@@ -358,6 +359,10 @@
       <p class="notice" id="impact-status"><output id="delivery-impact-result" for="delivery-capacity delivery-prevention" aria-live="polite">In 260 reviews at the 5% daily limit, the checkpoint is estimated to prevent 7.75 late deliveries, versus 5.75 with the route rule. The estimates assume a 25% prevention rate.</output></p>
       <p>At a 5% limit, the checkpoint flagged 31 recorded late arrivals and the route rule flagged 23, with 260 reviews each. At a 10% limit, the checkpoint flagged 42 and the rule flagged 33, with 530 reviews each. The 5% queue is a lower-workload starting point for a pilot.</p>
       <p>Estimated delays prevented equal the flagged late arrivals multiplied by the assumed prevention rate. Expected net value subtracts review and model costs from the value of those avoided delays. The dataset has no intervention or review cost records, so the results are scenarios for a prospective pilot.</p>
+      <h3 id="rating-impact">Potential effect on customer ratings</h3>
+      <p>At the 5% review limit, 256 of the 260 orders in the model’s July queue had a customer rating. The 30 rated orders among the 31 flagged late arrivals averaged 2.67 stars. Before July, the 74,200 rated orders that arrived on time averaged 4.28 stars.</p>
+      <p>In the 25% prevention scenario, I assumed the orders brought back on time would receive the historical on-time average and kept the other ratings fixed. Across the 256 rated orders, the projected mean rose from <strong>3.945 to 3.992 stars</strong>, a gain of about <strong>0.05 stars</strong>. The estimated gains at 10% and 40% prevention were 0.02 and 0.08 stars, respectively.</p>
+      <p>The route rule also projected a 0.05-star gain at 25% prevention. It flagged fewer rated delays, but those orders had lower scores. The replay gives each queue its own starting average. A randomized pilot can measure whether intervening improves ratings and how the policies compare.</p>
     </section>
 
     <section class="case-section" id="delivery-risk" aria-labelledby="delivery-risk-heading">

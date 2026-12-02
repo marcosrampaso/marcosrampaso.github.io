@@ -330,27 +330,32 @@ li + li {
 .impact-band {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
   margin: 0;
-  border-block: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--line);
 }
 
 .impact-band > a {
   display: block;
-  padding: 13px 18px 14px;
-  border-inline-end: 1px solid var(--line);
+  min-width: 0;
+  padding: 14px 17px 15px;
+  background: var(--panel);
   text-decoration: none;
 }
 
 .impact-band > a:hover {
-  background: var(--panel);
+  background: var(--soft);
 }
 
 .impact-band > a:hover > span {
   text-decoration: underline;
 }
 
-.impact-band > a:last-child {
-  border-inline-end: 0;
+.impact-band > a:focus-visible {
+  outline-offset: -3px;
 }
 
 .impact-band strong {
@@ -364,9 +369,19 @@ li + li {
 
 .impact-band span {
   display: block;
-  margin-top: 5px;
+  margin-top: 6px;
+  color: var(--text);
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.impact-band small {
+  display: block;
+  margin-top: 4px;
   color: var(--muted);
-  font-size: .93rem;
+  font-size: .8rem;
+  line-height: 1.4;
 }
 
 .section {
@@ -1567,8 +1582,12 @@ iframecaption {
     margin-top: 10px;
   }
 
+  .impact-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .impact-band > a {
-    padding: 10px 6px 11px;
+    padding: 10px 10px 11px;
   }
 
   .impact-band strong {
@@ -1576,8 +1595,11 @@ iframecaption {
   }
 
   .impact-band span {
-    font-size: .71rem;
-    line-height: 1.25;
+    font-size: .8rem;
+  }
+
+  .impact-band small {
+    font-size: .75rem;
   }
 
   .section-heading {

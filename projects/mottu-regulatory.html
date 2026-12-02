@@ -97,6 +97,7 @@
     <section class="case-section" id="contribution">
       <h2>What I built</h2>
       <p>I build and maintain workflows for first-plate applications, document reissue, and national ID (CURP) validation. That work includes vehicle registry checks, integration with internal APIs, and automated generation of payment files.</p>
+      <p>I also helped design, build, and maintain <a href="rpa-core-job.html">RPA Core Job</a>, the shared runtime for XAML-driven automations across Kubernetes worker pods. My work included implementing most of its Pub/Sub events, instrumenting telemetry, and containerizing the workers.</p>
       <p>I added a format check for payment references and reviewed the results with BigQuery.</p>
       <p>For document reissue, I built an idempotent migration with dry-run validation and moved 635 cases from Pipefy to Mottu’s internal workflow. I integrated DHL tracking, automated eligible approvals using license plate OCR, and redesigned how requests reach the robots.</p>
       <p>I integrated Angular 16 micro-frontends into the internal admin with single-spa. Operators could track cases through Kanban, open the relevant approval or vehicle page, and confirm receipt at the branch. I also added shipment badges and improved how dynamic forms handle validation and display API errors.</p>
@@ -123,6 +124,7 @@
         <div><dt>Robot time per reissue request</dt><dd><strong>33 → 13 minutes</strong> · after the August redesign</dd></div>
       </dl>
       <p>In the reissue workflow I redesigned, average robot submissions per request fell from <strong>2.54 to 1.02</strong>, a reduction of about <strong>60%</strong>. Across the operation, automated review, batch recovery, and payment recovery unblocked <strong>498 cases</strong> without manual handling. The invoice workflow retrieved <strong>4,929 electronic tax invoices</strong> from June through November.</p>
+      <p>The new workflow logged <strong>438 reissue requests</strong> in the 30 days through November 21, 2026. Applying both averages to those same requests gives about <strong>1,113 robot submissions with the old workflow and 447 with the redesign</strong>.</p>
       <p>The September review also estimated that avoiding 78,000 repeat lookups of already-issued plates freed about 1,950 hours of robot time.</p>
       <p class="notice">The backlog and time-to-plate figures are team-wide outcomes from the September operational review. Production volumes below come from BigQuery and Datadog as of December 1, 2026.</p>
     </section>

@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://marcosrampaso.github.io/">
   <link rel="icon" type="image/png" href="assets/images/favicon-32x32.png">
   <script src="assets/theme.js"></script>
-  <link rel="stylesheet" href="assets/site.css?v=20261202-featured-cases">
+  <link rel="stylesheet" href="assets/site.css?v=20261202-results-band">
   <link rel="stylesheet" href="assets/project-carousel.css?v=20261201-recruiting">
   <link rel="stylesheet" href="assets/broker-impact.css">
   <script src="assets/project-filters.js?v=20261201-recruiting" defer></script>
@@ -56,10 +56,37 @@
         </figure>
       </section>
 
-      <nav class="impact-band" aria-label="Selected project results">
-        <a href="projects/brazilian_ecommerce.html#delivery-workflow" data-project="olist"><strong>31 vs 23</strong><span>Olist · Late deliveries flagged with 260 reviews per method</span></a>
-        <a href="projects/trend-lab.html#reinforcement-learning" data-project="trend-lab"><strong>MaskablePPO</strong><span>Trend Lab · Trading policy tested on reserved data</span></a>
-        <a href="projects/vpn-broker.html#production" data-project="vpn-broker"><strong>46</strong><span>Automations supported · VPN Broker</span></a>
+      <nav class="impact-band" id="project-results" aria-label="Selected project results">
+        <a href="projects/brazilian_ecommerce.html#rating-impact" data-project="olist">
+          <strong>+0.05 stars</strong>
+          <span>Olist · Estimated gain in customer ratings</span>
+          <small>My model flagged 31 delays. Preventing a quarter could raise the average across 256 rated orders in the review queue.</small>
+        </a>
+        <a href="projects/mottu-regulatory.html#impact" data-project="mottu-regulatory">
+          <strong>−60%</strong>
+          <span>Mottu · Fewer robot submissions per reissue</span>
+          <small>For 438 requests in 30 days, an estimated 447 robot submissions with my redesign vs. 1,113 with the old workflow.</small>
+        </a>
+        <a href="projects/vpn-broker.html#mexico-vpn-failures" data-project="vpn-broker">
+          <strong>−92%</strong>
+          <span>VPN Broker · Fewer VPN failures in Mexico</span>
+          <small>40 failures logged in 6,859 runs after rollout, vs. about 487 expected at the old failure rate.</small>
+        </a>
+        <a href="projects/rpa-core-job.html#production-scale" data-project="rpa-core-job">
+          <strong>331,717</strong>
+          <span>RPA Core Job · Estimated automation runs</span>
+          <small>3,686 runs per day over 90 days across Brazil and Mexico. I built Pub/Sub events, telemetry, and containers.</small>
+        </a>
+        <a href="projects/wildfire.html#modeling" data-project="wildfire">
+          <strong>188</strong>
+          <span>Wildfire thesis · Recorded fire cases identified</span>
+          <small>My model used rainfall, dry days, biome and fire-risk data to identify all 188 cases in the Central-West Q4 2024 test.</small>
+        </a>
+        <a href="projects/invoice-extraction.html#contribution" data-project="invoice-extraction">
+          <strong>68</strong>
+          <span>Coamo · PDF invoices processed</span>
+          <small>I built the API that converted invoices collected from Coamo's branches into structured data.</small>
+        </a>
       </nav>
 
       <section class="section work-section" id="work" aria-labelledby="work-title">
@@ -208,6 +235,36 @@
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="backend-platform">Backend &amp; platform</li><li>C#/.NET</li><li>RPA</li></ul>
                   <a class="project-link" href="projects/mottu-regulatory.html">Read the case study <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+
+              <article class="project project-summary" id="rpa-core-job">
+                <div class="project-body">
+                  <p class="project-label">Mottu · Automation infrastructure</p>
+                  <h4>RPA Core Job</h4>
+                  <div class="project-card-results" role="group" aria-label="RPA execution volume, September 3 to December 1, 2026">
+                    <div class="cover-stat"><strong>331,717</strong><span>Estimated runs in 90 days · Brazil and Mexico</span></div>
+                    <div class="cover-stat"><strong>3,686</strong><span>Average runs per calendar day</span></div>
+                  </div>
+                  <p>I helped design, build, and maintain the XAML automation runtime. I implemented most of its Pub/Sub events, instrumented telemetry, and containerized the .NET workers for Kubernetes.</p>
+                </div>
+                <figure class="project-cover" aria-labelledby="rpa-card-volume">
+                  <div class="project-preview">
+                    <div class="carousel-data">
+                      <strong id="rpa-card-volume">Average daily worker activity</strong>
+                      <p>Recorded runs per day · three 30-day windows in 2026</p>
+                      <dl class="carousel-data-bars">
+                        <div><dt>Sep 3–Oct 2</dt><dd><meter min="0" max="5000" value="3362" aria-hidden="true"></meter><b>3,362</b></dd></div>
+                        <div><dt>Oct 3–Nov 1</dt><dd><meter min="0" max="5000" value="3288" aria-hidden="true"></meter><b>3,288</b></dd></div>
+                        <div><dt>Nov 2–Dec 1</dt><dd><meter min="0" max="5000" value="4407" aria-hidden="true"></meter><b>4,407</b></dd></div>
+                      </dl>
+                      <p>Telemetry coverage changed in mid-November. Log counts can include retries.</p>
+                    </div>
+                  </div>
+                </figure>
+                <div class="project-summary-footer">
+                  <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="backend-platform">Backend &amp; platform</li><li>.NET</li><li>XAML</li><li>Kubernetes</li></ul>
+                  <a class="project-link" href="projects/rpa-core-job.html" aria-label="Read the RPA Core Job case study">Read the case study <span aria-hidden="true">↗</span></a>
                 </div>
               </article>
 

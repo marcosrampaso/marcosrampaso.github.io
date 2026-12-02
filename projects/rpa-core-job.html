@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RPA Core Job | Marcos Bezner</title>
+  <meta name="description" content="My work on Pub/Sub events, telemetry, and containerization for Mottu's XAML automation runtime. Production telemetry estimated 331,717 runs in 90 days.">
+  <meta name="theme-color" content="#f7f6f1">
+  <link rel="canonical" href="https://marcosrampaso.github.io/projects/rpa-core-job.html">
+  <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/project-carousel.css?v=20261201-recruiting">
+  <script src="../assets/case-navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Marcos Bezner<span>.</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html#work">Projects</a>
+        <a class="nav-about" href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" hidden><span aria-hidden="true"></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-main">
+    <a class="back-link" href="../index.html#rpa-core-job">← Back to projects</a>
+    <p class="eyebrow">Mottu · Automation infrastructure</p>
+    <h1>RPA Core Job</h1>
+    <p class="case-lead"><strong>I helped design, build, and maintain RPA Core Job as part of the engineering team.</strong> The runtime executes XAML-defined workflows in Kubernetes, so different automations can share the same execution engine.</p>
+
+    <div class="project-card-results" role="group" aria-label="Production execution metrics for Brazil and Mexico">
+      <div class="cover-stat"><strong>331,717</strong><span>Estimated runs · Sep 3–Dec 1, 2026</span></div>
+      <div class="cover-stat"><strong>3,686</strong><span>Average runs per calendar day · 90 days</span></div>
+      <div class="cover-stat"><strong>7,056</strong><span>Peak recorded runs in one day · Nov 12</span></div>
+      <div class="cover-stat"><strong>16</strong><span>Automation families observed in a Nov 16–Dec 1 trace sample</span></div>
+    </div>
+
+    <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
+      <h2 id="executive-heading">Executive summary</h2>
+      <ul role="list">
+        <li><strong>Workflow definitions</strong>Each XAML definition describes a sequence of actions. The calling service supplies a workflow key and the data needed for that run.</li>
+        <li><strong>Execution in Kubernetes</strong>Worker pools consume queued requests. Each run executes in a worker pod, and separate pods can process other runs concurrently.</li>
+        <li><strong>Runtime capabilities</strong>Workflows can use browser automation, CAPTCHA resolution, VPN access, and file handling when the task requires them.</li>
+      </ul>
+    </section>
+
+    <nav class="case-toc" aria-labelledby="case-toc-title">
+      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
+      <a href="#execution">How a workflow runs</a>
+      <a href="#runtime">What workflows can do</a>
+      <a href="#contribution">My contribution</a>
+      <a href="#production-scale">Production measurement</a>
+    </nav>
+
+    <section class="case-section" id="execution" aria-labelledby="execution-title">
+      <h2 id="execution-title">From request to result</h2>
+      <div class="architecture" role="group" aria-label="RPA workflow execution">
+        <div class="workflow-node"><strong>Queue the request</strong>A calling service publishes the workflow key and inputs through Pub/Sub.</div>
+        <div class="workflow-node"><strong>Load the XAML</strong>A worker in the assigned pool loads the stored definition and applies the run inputs.</div>
+        <div class="workflow-node"><strong>Execute in a pod</strong>The .NET runtime runs the actions defined by the XAML, using the browser and other runtime capabilities as needed.</div>
+        <div class="workflow-node"><strong>Return the result</strong>The runtime publishes success or failure and makes any output files available to the calling service.</div>
+      </div>
+      <p>Keeping workflow definitions separate from the runtime lets the team update an automation by publishing a new XAML version without redeploying the worker for a definition-only change.</p>
+    </section>
+
+    <section class="case-section" id="runtime" aria-labelledby="runtime-title">
+      <h2 id="runtime-title">Shared capabilities for different automations</h2>
+      <ul>
+        <li><strong>Browser actions.</strong> Workflows can navigate pages, fill forms, read results, capture screenshots, and download files.</li>
+        <li><strong>CAPTCHA resolution.</strong> The runtime supports handling CAPTCHA challenges during browser workflows that encounter them.</li>
+        <li><strong>VPN access.</strong> Workflows that require a specific network route can use an on-demand VPN connection through the <a href="vpn-broker.html">VPN Broker</a>.</li>
+      </ul>
+    </section>
+
+    <section class="case-section" id="contribution" aria-labelledby="contribution-title">
+      <h2 id="contribution-title">My contribution</h2>
+      <ul>
+        <li><strong>Pub/Sub events.</strong> I implemented most of the runtime's Pub/Sub events. The event flow lets calling services send workflow requests and receive execution outcomes.</li>
+        <li><strong>Telemetry.</strong> I instrumented the runtime to track execution volume and give the team data for troubleshooting failures.</li>
+        <li><strong>Containerization.</strong> I containerized the .NET workers and their browser dependencies for deployment on Kubernetes.</li>
+      </ul>
+      <p>I also built and maintained workflows that use the runtime for <a href="mottu-regulatory.html">motorcycle registration and other fleet operations</a>.</p>
+    </section>
+
+    <section class="case-section" id="production-scale" aria-labelledby="scale-title">
+      <h2 id="scale-title">How production volume was measured</h2>
+      <figure class="demo-shot" aria-labelledby="rpa-volume-title">
+        <div class="carousel-data">
+          <strong id="rpa-volume-title">Average daily worker activity</strong>
+          <p>Recorded runs per day in Brazil and Mexico · three 30-day windows in 2026</p>
+          <dl class="carousel-data-bars">
+            <div><dt>Sep 3–Oct 2</dt><dd><meter min="0" max="5000" value="3362" aria-hidden="true"></meter><b>3,362</b></dd></div>
+            <div><dt>Oct 3–Nov 1</dt><dd><meter min="0" max="5000" value="3288" aria-hidden="true"></meter><b>3,288</b></dd></div>
+            <div><dt>Nov 2–Dec 1</dt><dd><meter min="0" max="5000" value="4407" aria-hidden="true"></meter><b>4,407</b></dd></div>
+          </dl>
+        </div>
+      </figure>
+      <p>The estimate combines Datadog execution metrics with Loki logs and sampled APM traces where coverage changed after November 12. Logs can include repeated attempts, and sampled traces can miss runs. The headline figures describe recorded worker activity. The count of automation families comes from the separate November 16–December 1 trace sample.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Marcos Bezner · São Paulo, Brazil</p>
+      <nav class="footer-links" aria-label="Social links">
+        <a href="mailto:marcosbezner@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/marcosbezner/">LinkedIn</a>
+        <a href="https://github.com/marcosrampaso">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
