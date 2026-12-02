@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f7f6f1">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Marcos Bezner | Data Science &amp; Software Engineering">
-  <meta property="og:description" content="See how I prioritized late delivery risk on Olist, built category review into Meu Dinheiro, and shipped the VPN Broker at Mottu.">
+  <meta property="og:description" content="See how I ranked delivery risk with Olist data, evaluated an AI trading policy in Trend Lab, and shipped the VPN Broker at Mottu.">
   <meta property="og:url" content="https://marcosrampaso.github.io/">
   <meta property="og:image" content="https://marcosrampaso.github.io/assets/images/portfolio-cover.jpg">
   <meta property="og:image:alt" content="Laptop displaying an illustrative backend development workspace">
@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://marcosrampaso.github.io/">
   <link rel="icon" type="image/png" href="assets/images/favicon-32x32.png">
   <script src="assets/theme.js"></script>
-  <link rel="stylesheet" href="assets/site.css?v=20261201-recruiter-evidence">
+  <link rel="stylesheet" href="assets/site.css?v=20261202-featured-cases">
   <link rel="stylesheet" href="assets/project-carousel.css?v=20261201-recruiting">
   <link rel="stylesheet" href="assets/broker-impact.css">
   <script src="assets/project-filters.js?v=20261201-recruiting" defer></script>
@@ -57,8 +57,8 @@
       </section>
 
       <nav class="impact-band" aria-label="Selected project results">
-        <a href="projects/brazilian_ecommerce.html#delivery-workflow" data-project="olist"><strong>31 vs 23</strong><span>Late deliveries flagged · 260 reviews per policy · July 2018 replay</span></a>
-        <a href="projects/meu-dinheiro.html#categorization-demo" data-project="meu-dinheiro"><strong>Local kNN</strong><span>Review and correct category suggestions · Meu Dinheiro</span></a>
+        <a href="projects/brazilian_ecommerce.html#delivery-workflow" data-project="olist"><strong>31 vs 23</strong><span>Olist · Late deliveries flagged with 260 reviews per method</span></a>
+        <a href="projects/trend-lab.html#reinforcement-learning" data-project="trend-lab"><strong>MaskablePPO</strong><span>Trend Lab · Trading policy tested on reserved data</span></a>
         <a href="projects/vpn-broker.html#production" data-project="vpn-broker"><strong>46</strong><span>Automations supported · VPN Broker</span></a>
       </nav>
 
@@ -82,19 +82,19 @@
               <article class="project project-summary" id="olist">
                 <div class="project-body">
                   <p class="project-label">Olist · Marketplace analytics</p>
-                  <h4>How I prioritized orders at risk of late delivery</h4>
-                  <p>I built a carrier checkpoint for Olist and designed a pilot to measure how many delays the team could prevent and what each intervention would cost.</p>
+                  <h4>Which orders should a marketplace review first?</h4>
+                  <p>When the team can review only 5% of orders a day, I rank open orders using the promised date and whether the carrier has received each shipment.</p>
                 </div>
                 <figure class="olist-evidence" aria-labelledby="featured-olist-evidence">
                   <figcaption id="featured-olist-evidence">
-                    <strong>Recorded late deliveries flagged</strong>
-                    <span>July 2018 replay · 260 reviews per policy · 5% daily limit</span>
+                    <strong>Orders flagged that later arrived late</strong>
+                    <span>July 2018 replay · 260 reviews per method</span>
                   </figcaption>
                   <div class="olist-evidence-row">
-                    <span>Carrier checkpoint</span><meter min="0" max="40" value="31" aria-hidden="true"></meter><strong>31</strong>
+                    <span>My risk model</span><meter min="0" max="40" value="31" aria-hidden="true"></meter><strong>31</strong>
                   </div>
                   <div class="olist-evidence-row olist-evidence-baseline">
-                    <span>Historical route rule</span><meter min="0" max="40" value="23" aria-hidden="true"></meter><strong>23</strong>
+                    <span>Rule by route</span><meter min="0" max="40" value="23" aria-hidden="true"></meter><strong>23</strong>
                   </div>
                 </figure>
                 <div class="project-summary-footer">
@@ -107,20 +107,35 @@
                 </div>
               </article>
 
-              <article class="project project-summary" id="meu-dinheiro">
+              <article class="project project-summary" id="trend-lab">
                 <div class="project-body">
-                  <p class="project-label">Personal application</p>
-                  <h4>Meu Dinheiro</h4>
-                  <p>I built a local classifier that suggests categories for imported purchases. The demo shows how I correct a food purchase it labeled as transport and verify the saved category.</p>
+                  <p class="project-label">Trend Lab · Reinforcement learning</p>
+                  <h4>Would a trading agent hold up on a later test?</h4>
+                  <p>I built a futures simulator and trained a MaskablePPO agent that could choose only actions valid for its current position. I selected its weights before opening a later month of data.</p>
                 </div>
-                <figure class="project-cover cover-meu-dinheiro category-review-cover">
-                  <div class="project-preview">
-                    <img class="project-preview-image" src="assets/images/meu-dinheiro/category-review-demo.jpg" alt="Category review in Meu Dinheiro, with an editable suggestion for a fictional gas-station purchase." width="1280" height="780" loading="lazy" decoding="async">
+                <figure class="trend-result" aria-labelledby="featured-trend-result">
+                  <figcaption id="featured-trend-result">
+                    <strong>Simulated profit and loss after trading costs</strong>
+                    <span>Same frozen MaskablePPO policy · R$1,000 starting balance per period</span>
+                  </figcaption>
+                  <dl class="trend-result-periods">
+                    <div>
+                      <dt>Reserved test <small>Sep 2026 · 13 positions</small></dt>
+                      <dd class="trend-result-loss">−R$102.65</dd>
+                    </div>
+                    <div>
+                      <dt>Model selection <small>Oct–Dec 2024 · 55 positions</small></dt>
+                      <dd class="trend-result-gain">+R$319.77</dd>
+                    </div>
+                  </dl>
+                  <div class="trend-result-axis" aria-hidden="true">
+                    <meter class="trend-result-loss" min="0" max="400" value="102.65"></meter>
+                    <meter class="trend-result-gain" min="0" max="400" value="319.77"></meter>
                   </div>
                 </figure>
                 <div class="project-summary-footer">
-                  <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="backend-platform">Backend &amp; platform</li><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>Python</li></ul>
-                  <a class="project-link" href="projects/meu-dinheiro.html#categorization-demo">See how a suggestion is corrected <span aria-hidden="true">↗</span></a>
+                  <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="data-science">Data analysis</li><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>MaskablePPO</li></ul>
+                  <a class="project-link" href="projects/trend-lab.html#reinforcement-learning">See how I tested the agent <span aria-hidden="true">↗</span></a>
                 </div>
               </article>
 
@@ -243,22 +258,20 @@
                 </div>
               </article>
 
-              <article class="project project-summary" id="trend-lab">
+              <article class="project project-summary" id="meu-dinheiro">
                 <div class="project-body">
-                  <p class="project-label">Personal project · Trading simulation</p>
-                  <h4>Trend Lab</h4>
-                  <div class="project-card-results">
-                    <div class="cover-stat"><strong>19,535</strong><span>Labeled signals in the supervised benchmark</span></div>
-                    <div class="cover-stat"><strong>777</strong><span>Model fits completed in the benchmark</span></div>
-                  </div>
-                  <p>I built a crypto futures simulator and trained models to screen trading signals under simulated execution costs.</p>
+                  <p class="project-label">Personal application</p>
+                  <h4>Meu Dinheiro</h4>
+                  <p>I built a local finance app that imports statements, flags duplicates, and brings accounts, card bills, and spending into a monthly dashboard.</p>
                 </div>
-                <figure class="project-cover cover-trend-lab">
-                  <img src="assets/images/covers/trend-lab.webp" alt="Illustrated trading workstation with a candlestick chart and a replay timeline" width="1200" height="800" loading="lazy" decoding="async">
+                <figure class="project-cover cover-meu-dinheiro">
+                  <div class="project-preview">
+                    <img class="project-preview-image" src="assets/images/meu-dinheiro/finance-dashboard.png" alt="Meu Dinheiro dashboard with fictional monthly finances, card bills, and expenses by category." width="3420" height="2214" loading="lazy" decoding="async">
+                  </div>
                 </figure>
                 <div class="project-summary-footer">
-                  <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="data-science">Data analysis</li><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>Backtesting</li></ul>
-                  <a class="project-link" href="projects/trend-lab.html">Read the case study <span aria-hidden="true">↗</span></a>
+                  <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="backend-platform">Backend &amp; platform</li><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>Python</li></ul>
+                  <a class="project-link" href="projects/meu-dinheiro.html">See the finance app <span aria-hidden="true">↗</span></a>
                 </div>
               </article>
             </div>

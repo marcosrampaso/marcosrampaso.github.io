@@ -714,21 +714,8 @@ li + li {
   object-fit: contain;
 }
 
-.category-review-cover .project-preview {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 2;
-}
-
-.category-review-cover .project-preview-image {
-  position: absolute;
-  inset: -114% auto auto -79%;
-  width: 188%;
-  max-width: none;
-  aspect-ratio: auto;
-}
-
-.olist-evidence {
+.olist-evidence,
+.trend-result {
   display: grid;
   gap: 11px;
   margin: 18px 0 24px;
@@ -738,18 +725,21 @@ li + li {
   background: var(--soft);
 }
 
-.project-summary .olist-evidence {
+.project-summary .olist-evidence,
+.project-summary .trend-result {
   margin: auto 0 0;
   border-width: 1px 0;
   border-radius: 0;
 }
 
-.olist-evidence figcaption {
+.olist-evidence figcaption,
+.trend-result figcaption {
   display: grid;
   gap: 2px;
 }
 
-.olist-evidence figcaption span {
+.olist-evidence figcaption span,
+.trend-result figcaption span {
   color: var(--muted);
   font-size: .82rem;
   line-height: 1.38;
@@ -801,6 +791,85 @@ li + li {
 
 .olist-evidence-baseline meter::-moz-meter-bar {
   background: var(--muted);
+}
+
+.trend-result {
+  --gain: var(--accent);
+  --loss: #974429;
+}
+
+:root[data-theme="dark"] .trend-result {
+  --loss: #ffb297;
+}
+
+.trend-result-periods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.trend-result-periods > div {
+  min-width: 0;
+}
+
+.trend-result-periods dt {
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.trend-result-periods small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .73rem;
+  font-weight: 400;
+}
+
+.trend-result-periods dd {
+  margin: 5px 0 0;
+  font-size: clamp(1.15rem, 2.8vw, 1.7rem);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-result-gain {
+  color: var(--gain);
+}
+
+.trend-result-loss {
+  color: var(--loss);
+}
+
+.trend-result-axis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.trend-result-axis meter {
+  appearance: none;
+  width: 100%;
+  height: 9px;
+  border: 0;
+  background: var(--line);
+}
+
+.trend-result-axis .trend-result-loss {
+  transform: scaleX(-1);
+}
+
+.trend-result-axis meter::-webkit-meter-bar {
+  border: 0;
+  background: var(--line);
+}
+
+.trend-result-axis meter::-webkit-meter-optimum-value {
+  background: currentColor;
+}
+
+.trend-result-axis meter::-moz-meter-bar {
+  background: currentColor;
 }
 
 .cover-vpn-broker .project-preview {

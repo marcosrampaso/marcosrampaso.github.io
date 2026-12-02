@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trend Lab trading bot | Marcos Bezner</title>
-  <meta name="description" content="A trading bot and historical simulator for testing crypto futures strategies with market replay, modeled execution costs, and risk limits.">
+  <title>Trend Lab | Evaluating an RL agent | Marcos Bezner</title>
+  <meta name="description" content="A futures simulator and reinforcement learning study using MaskablePPO, modeled execution costs, and a chronological test.">
   <meta name="theme-color" content="#f7f6f1">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Trend Lab trading bot | Marcos Bezner">
-  <meta property="og:description" content="How I built a simulator to replay crypto futures data and compare strategies across 24 historical backtest scenarios.">
+  <meta property="og:title" content="Trend Lab | Evaluating an RL agent | Marcos Bezner">
+  <meta property="og:description" content="I built a futures simulator and tested a MaskablePPO agent after freezing its weights. The reserved month exposed how poorly the selected policy generalized.">
   <meta property="og:url" content="https://marcosrampaso.github.io/projects/trend-lab.html">
   <meta property="og:image" content="https://marcosrampaso.github.io/assets/images/covers/trend-lab.webp">
   <meta property="og:image:alt" content="Illustrated Trend Lab workstation showing a candlestick replay and backtest dataset metrics">
@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://marcosrampaso.github.io/projects/trend-lab.html">
   <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
   <script src="../assets/theme.js"></script>
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=20261202-featured-cases">
   <link rel="stylesheet" href="../assets/project-carousel.css?v=20261201-recruiting">
   <script src="../assets/project-carousel.js?v=20261201-gallery" defer></script>
 
@@ -38,22 +38,23 @@
 
   <main id="main" class="case-main">
     <a class="back-link" href="../index.html#trend-lab">← Back to projects</a>
-    <p class="eyebrow">Personal project · Trading automation</p>
+    <p class="eyebrow">Personal project · Reinforcement learning</p>
     <h1>Trend Lab</h1>
-    <p class="case-lead">I built a crypto futures simulator and backtesting dashboard, then trained models to screen trading signals under simulated execution costs.</p>
+    <p class="case-lead">I built a crypto futures simulator to test trading policies under modeled fees, slippage, and funding. To evaluate reinforcement learning, I trained a MaskablePPO agent and froze its weights before testing on a later month.</p>
 
     <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
       <h2 id="executive-heading">Executive summary</h2>
-      <p>I built a historical replay and dashboard to test how trading signals, risk limits, and execution costs changed simulated results.</p>
+      <p>I tested whether a policy selected on one historical period would still perform on a later period. The selected agent earned R$319.77 in its development simulation and lost R$102.65 in the reserved month under the stress-cost scenario.</p>
       <ul role="list">
-        <li><strong>Research design</strong>The published study used 16,056 hourly candles and 24 scenarios across four evaluation periods, three risk settings, and two cost models.</li>
-        <li><strong>One measured outcome</strong>A January–September 2026 scenario risking 1% per trade ended 4.08% below its starting balance after modeled costs.</li>
-        <li><strong>Evaluation checks</strong>I tested for look-ahead bias and checked execution order and cost reconciliation. The study used simulated orders.</li>
+        <li><strong>Valid actions</strong>The simulator masks impossible choices at each step. An agent without an open position cannot close or reduce one.</li>
+        <li><strong>Frozen test</strong>I selected the agent by its development score and checked that its policy weights were identical before and after the reserved test.</li>
+        <li><strong>Decision</strong>The agent hit its loss limit after 13 simulated positions in September 2026. I kept the policy in research.</li>
       </ul>
     </section>
 
     <nav class="case-toc" aria-labelledby="case-toc-title">
       <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
+      <a href="#reinforcement-learning">MaskablePPO evaluation</a>
       <a href="#simulation">How the simulator works</a>
       <a href="#results">Backtest results</a>
       <a href="#supervised-models">Supervised models</a>
@@ -71,9 +72,40 @@
 
     <dl class="case-facts">
       <div><dt>Role</dt><dd>Designed and built the simulator, dashboard, and research tools</dd></div>
-      <div><dt>Stack</dt><dd>JavaScript, Node.js, Lightweight Charts</dd></div>
-      <div><dt>Market data</dt><dd>ETH/USDT perpetual futures · December 2024 to September 2026</dd></div>
+      <div><dt>Stack</dt><dd>Python, SB3-Contrib, Node.js, Lightweight Charts</dd></div>
+      <div><dt>Market data</dt><dd>ETH/USDT and 1000PEPE/USDT perpetual futures · separate studies</dd></div>
     </dl>
+
+    <section class="case-section" id="reinforcement-learning" aria-labelledby="reinforcement-learning-heading">
+      <h2 id="reinforcement-learning-heading">Putting a reinforcement learning policy to the test</h2>
+      <p>I used Maskable Proximal Policy Optimization (MaskablePPO) to learn how to manage a position. I restricted the action set during training and evaluation. For example, the policy can wait or enter when flat, and it can only reduce an open position when the remaining quantity meets the simulator's order rules.</p>
+      <figure class="trend-result" aria-labelledby="trend-policy-comparison">
+        <figcaption id="trend-policy-comparison">
+          <strong>Simulated profit and loss after trading costs</strong>
+          <span>Same frozen MaskablePPO policy · R$1,000 starting balance per period</span>
+        </figcaption>
+        <dl class="trend-result-periods">
+          <div>
+            <dt>Reserved test <small>Sep 2026 · 13 positions</small></dt>
+            <dd class="trend-result-loss">−R$102.65</dd>
+          </div>
+          <div>
+            <dt>Model selection <small>Oct–Dec 2024 · 55 positions</small></dt>
+            <dd class="trend-result-gain">+R$319.77</dd>
+          </div>
+        </dl>
+        <div class="trend-result-axis" aria-hidden="true">
+          <meter class="trend-result-loss" min="0" max="400" value="102.65"></meter>
+          <meter class="trend-result-gain" min="0" max="400" value="319.77"></meter>
+        </div>
+      </figure>
+      <p>I selected the agent using the October–December 2024 replay of 1000PEPE/USDT futures. The score penalized drawdown, and both periods used the same stress-cost assumptions. I froze its weights before the September 2026 replay and checked that the parameters stayed identical during evaluation. Each window started at R$1,000. In the reserved month, the account hit its loss limit after 13 simulated positions, with zero winners. The base-cost scenario also lost R$101.44.</p>
+      <p>October–December 2024 was the only positive quarter among six retrospective diagnostics for the frozen policy. The reserved test added one month of evidence. I kept the model in research and retained independent chronological testing and drawdown alongside return as evaluation criteria.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/marcosrampaso/trend-lab-relatorios/blob/35f7bb3036730e5dd5609dc2afb067c0a4ad3747/app/PEPE-V3-FINAL-E-V4.md">Read the study protocol and results <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://github.com/marcosrampaso/trend-lab-relatorios/blob/35f7bb3036730e5dd5609dc2afb067c0a4ad3747/reports/pepe-v3-final-v1/result-stress.json">View the test data <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
     <section class="case-section" id="simulation">
       <h2>From market data to simulated trades</h2>
