@@ -20,7 +20,8 @@
   <link rel="stylesheet" href="../assets/project-carousel.css?v=20261201-recruiting">
   <script src="../assets/project-carousel.js?v=20261201-gallery" defer></script>
 
-  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
+  <script src="../assets/case-navigation.js?v=20261203-case-index" defer></script>
+  <link rel="stylesheet" href="../assets/case-index.css?v=20261203">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,12 +37,39 @@
     </div>
   </header>
 
-  <main id="main" class="case-main">
-    <a class="back-link" href="../index.html#trend-lab">← Back to projects</a>
+  <main id="main" class="case-main case-layout">
+    <header class="case-intro">
+      <a class="back-link" href="../index.html#trend-lab">← Back to projects</a>
     <p class="eyebrow">Personal project · Reinforcement learning</p>
     <h1>Trend Lab</h1>
     <p class="case-lead">I built a crypto futures simulator to test trading policies under modeled fees, slippage, and funding. To evaluate reinforcement learning, I trained a MaskablePPO agent and froze its weights before testing on a later month.</p>
+    </header>
 
+    <nav class="case-index" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <div class="case-index-links">
+          <div class="case-index-group">
+            <h2>Start here</h2>
+            <a href="#executive-summary">Executive summary</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Experiments</h2>
+            <a href="#reinforcement-learning">MaskablePPO evaluation</a>
+            <a href="#simulation">How the simulator works</a>
+            <a href="#results">Backtest results</a>
+            <a href="#supervised-models">Supervised models</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Visuals and code</h2>
+            <a href="#visuals">Project visuals</a>
+            <a href="#research-code">Code and reports</a>
+          </div>
+        </div>
+      </details>
+    </nav>
+
+    <div class="case-article">
     <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
       <h2 id="executive-heading">Executive summary</h2>
       <p>I tested whether a policy selected on one historical period would still perform on a later period. The selected agent earned R$319.77 in its development simulation and lost R$102.65 in the reserved month under the stress-cost scenario.</p>
@@ -52,15 +80,7 @@
       </ul>
     </section>
 
-    <nav class="case-toc" aria-labelledby="case-toc-title">
-      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
-      <a href="#reinforcement-learning">MaskablePPO evaluation</a>
-      <a href="#simulation">How the simulator works</a>
-      <a href="#results">Backtest results</a>
-      <a href="#supervised-models">Supervised models</a>
-      <a href="#visuals">Project visuals</a>
-      <a href="#research-code">Code and reports</a>
-    </nav>
+
 
     <figure class="project-cover cover-trend-lab case-cover">
       <img src="../assets/images/covers/trend-lab.webp" alt="Illustrated Trend Lab workstation with a candlestick chart and a historical replay playhead." width="1200" height="800" decoding="async">
@@ -174,6 +194,8 @@
     <div class="actions" id="research-code">
       <a class="button primary" href="https://github.com/marcosrampaso/trend-lab-relatorios">View code and research reports <span aria-hidden="true">↗</span></a>
       <a class="button" href="../index.html#work">More projects</a>
+    </div>
+
     </div>
   </main>
 

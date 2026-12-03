@@ -1,0 +1,105 @@
+html:has(.case-layout) {
+  --case-index-top: 72px;
+  --case-menu-height: 50px;
+}
+
+.case-main.case-layout,
+.layout > .container.case-layout {
+  display: grid;
+  width: min(1232px, calc(100% - 64px));
+  grid-template-columns: minmax(190px, 224px) minmax(0, 880px);
+  grid-template-areas: "index intro" "index article";
+  justify-content: center;
+  column-gap: clamp(22px, 4vw, 54px);
+}
+
+.case-intro {
+  grid-area: intro;
+}
+
+.case-article {
+  grid-area: article;
+  min-width: 0;
+}
+
+.case-index {
+  position: sticky;
+  z-index: 2;
+  top: calc(var(--case-index-top) + 14px);
+  align-self: start;
+  grid-area: index;
+  max-height: calc(100dvh - var(--case-index-top) - 28px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.case-index summary {
+  padding: 11px 14px;
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.case-index-links {
+  padding: 0 8px 12px;
+}
+
+.case-index-group {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.case-index-group h2 {
+  margin: 0;
+  padding: 4px 7px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+.case-index-group a {
+  display: block;
+  padding: 5px 7px;
+  border-radius: 4px;
+  color: var(--text);
+  font-size: .82rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.case-index-group a:hover,
+.case-index-group a[aria-current="location"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.case-index-group a:focus-visible {
+  outline-offset: 1px;
+}
+
+@media (max-width: 1050px) {
+  html:has(.case-layout) {
+    scroll-padding-top: calc(max(var(--case-index-top), var(--anchor-offset, 92px)) + var(--case-menu-height) + 12px);
+  }
+
+  .case-main.case-layout,
+  .layout > .container.case-layout {
+    width: min(880px, calc(100% - 36px));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "index" "article";
+  }
+
+  .case-index {
+    top: var(--case-index-top);
+    max-height: min(65dvh, calc(100dvh - var(--case-index-top) - 12px));
+  }
+
+  .case-index-group a {
+    padding: 10px 7px;
+    font-size: .88rem;
+  }
+
+}

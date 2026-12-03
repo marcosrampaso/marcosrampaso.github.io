@@ -15,7 +15,8 @@
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/market-basket-case.css">
-  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
+  <script src="../assets/case-navigation.js?v=20261203-case-index" defer></script>
+  <link rel="stylesheet" href="../assets/case-index.css?v=20261203">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,20 +32,38 @@
     </div>
   </header>
 
-  <main id="main" class="case-main basket-case">
-    <header class="basket-intro">
+  <main id="main" class="case-main case-layout basket-case">
+    <header class="basket-intro case-intro">
       <a class="back-link" href="../index.html#market-basket-analysis">Back to projects</a>
       <p class="eyebrow">Personal project · Retail data mining</p>
       <h1>Market Basket Analysis</h1>
       <p class="case-lead">Can products that shoppers already buy together help recommend a second item? I mined 19,773 baskets, checked the rules on later purchases, and compared them with a popularity baseline.</p>
     </header>
 
-    <nav class="case-toc" aria-label="On this page">
-      <a href="#method">Data and decisions</a>
-      <a href="#evaluation">Offline evaluation</a>
-      <a href="#revenue">Simulated revenue</a>
-      <a href="#source-title">Notebook and data</a>
+    <nav class="case-index" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <div class="case-index-links">
+          <div class="case-index-group">
+            <h2>Start here</h2>
+            <a href="#executive-summary">Executive summary</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Analysis</h2>
+            <a href="#method">Data and decisions</a>
+            <a href="#evaluation">Offline evaluation</a>
+            <a href="#revenue">Simulated revenue</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Reproduce</h2>
+            <a href="#source-title">Notebook and data</a>
+          </div>
+        </div>
+      </details>
     </nav>
+
+    <div class="case-article">
+
 
     <section class="case-executive" id="executive-summary" aria-labelledby="basket-summary-title">
       <h2 id="basket-summary-title">Executive summary</h2>
@@ -144,6 +163,8 @@
         <a class="button" href="https://archive.ics.uci.edu/dataset/352/online+retail">View the dataset source</a>
       </div>
     </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">

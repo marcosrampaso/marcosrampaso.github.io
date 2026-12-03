@@ -15,7 +15,8 @@
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css?v=20261201-coursework-evidence">
 
-  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
+  <script src="../assets/case-navigation.js?v=20261203-case-index" defer></script>
+  <link rel="stylesheet" href="../assets/case-index.css?v=20261203">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,11 +32,43 @@
     </div>
   </header>
 
-  <main id="main" class="case-main">
-    <a class="back-link" href="../index.html#machine-learning-coursework">← Back to projects</a>
+  <main id="main" class="case-main case-layout">
+    <header class="case-intro">
+      <a class="back-link" href="../index.html#machine-learning-coursework">← Back to projects</a>
     <h1>Machine Learning Coursework</h1>
     <p class="case-lead">Six classification projects from my Computer Science degree at UTFPR, with notebooks covering feature selection, preprocessing, and model evaluation.</p>
+    </header>
 
+    <nav class="case-index" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <div class="case-index-links">
+          <div class="case-index-group">
+            <h2>Start here</h2>
+            <a href="#executive-summary">Executive summary</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Academic record</h2>
+            <a href="#academic-record-title">Academic record</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Course projects</h2>
+            <a href="#dota2-title">Dota 2 match prediction</a>
+            <a href="#esrb-title">Game age ratings</a>
+            <a href="#digits-title">Digit recognition</a>
+            <a href="#iris-title">Iris classifier</a>
+            <a href="#water-title">Water potability</a>
+            <a href="#mushrooms-title">Mushroom classification</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Credits</h2>
+            <a href="#image-credits">Cover image credits</a>
+          </div>
+        </div>
+      </details>
+    </nav>
+
+    <div class="case-article">
     <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
       <h2 id="executive-heading">Executive summary</h2>
       <ul role="list">
@@ -45,17 +78,7 @@
       </ul>
     </section>
 
-    <nav class="case-toc" aria-labelledby="case-toc-title">
-      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
-      <a href="#academic-record-title">Academic record</a>
-      <a href="#dota2-title">Dota 2 match prediction</a>
-      <a href="#esrb-title">Game age ratings</a>
-      <a href="#digits-title">Digit recognition</a>
-      <a href="#iris-title">Iris classifier</a>
-      <a href="#water-title">Water potability</a>
-      <a href="#mushrooms-title">Mushroom classification</a>
-      <a href="#image-credits">Cover image credits</a>
-    </nav>
+
 
     <dl class="case-facts">
       <div><dt>University</dt><dd>Federal University of Technology – Paraná (UTFPR)</dd></div>
@@ -190,6 +213,8 @@
         <li>Agaricus bisporus photo by Dennis Myts. <a href="https://commons.wikimedia.org/wiki/File:Agaricus_bisporus_mushroom.jpg">Original and public domain statement</a></li>
       </ul>
     </details>
+
+    </div>
   </main>
 
   <footer class="site-footer">

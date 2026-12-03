@@ -10,7 +10,8 @@
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
 
-  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
+  <script src="../assets/case-navigation.js?v=20261203-case-index" defer></script>
+  <link rel="stylesheet" href="../assets/case-index.css?v=20261203">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,12 +27,38 @@
     </div>
   </header>
 
-  <main id="main" class="case-main">
-    <a class="back-link" href="../index.html#distributed-game-rooms">← Back to projects</a>
+  <main id="main" class="case-main case-layout">
+    <header class="case-intro">
+      <a class="back-link" href="../index.html#distributed-game-rooms">← Back to projects</a>
     <p class="eyebrow">UTFPR · Distributed systems coursework</p>
     <h1>Batalha Naval</h1>
     <p class="case-lead">I built a distributed Battleship prototype with a Python terminal client and coordinator, and a multithreaded C server that hosts rooms for two players.</p>
+    </header>
 
+    <nav class="case-index" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <div class="case-index-links">
+          <div class="case-index-group">
+            <h2>Start here</h2>
+            <a href="#executive-summary">Executive summary</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Game and architecture</h2>
+            <a href="#gameplay">Gameplay</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#lifecycle">Room lifecycle</a>
+            <a href="#concurrency">Concurrency</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Source</h2>
+            <a href="#source">Source and protocol</a>
+          </div>
+        </div>
+      </details>
+    </nav>
+
+    <div class="case-article">
     <figure class="project-cover case-cover cover-batalha-naval">
       <img src="../assets/images/covers/batalha-naval.webp" alt="Illustration of two Battleship boards with ships and hit and miss markers" width="1440" height="811" decoding="async">
       <figcaption class="cover-metrics">
@@ -50,14 +77,7 @@
       </ul>
     </section>
 
-    <nav class="case-toc" aria-labelledby="case-toc-title">
-      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
-      <a href="#gameplay">Gameplay</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#lifecycle">Room lifecycle</a>
-      <a href="#concurrency">Concurrency</a>
-      <a href="#source">Source and protocol</a>
-    </nav>
+
 
     <section class="case-section" id="gameplay" aria-labelledby="gameplay-title">
       <h2 id="gameplay-title">The game</h2>
@@ -97,6 +117,8 @@
       <p>The coursework repository documents the message format and how the coordinator, processing server, and client communicate.</p>
       <a class="button primary" href="https://github.com/marcosrampaso/Sistemas-Distribuidos/tree/main/Servidor_Hospedagem_Jogos">View the original Batalha Naval project <span aria-hidden="true">↗</span></a>
     </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">

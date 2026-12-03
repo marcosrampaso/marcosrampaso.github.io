@@ -12,7 +12,8 @@
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
 
-  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
+  <script src="../assets/case-navigation.js?v=20261203-case-index" defer></script>
+  <link rel="stylesheet" href="../assets/case-index.css?v=20261203">
 </head>
 
 <body><a class="skip-link" href="#main">Skip to content</a>
@@ -21,10 +22,40 @@
 <nav class="nav" aria-label="Main navigation"><a href="../index.html#project-results">Projects</a><a class="nav-about" href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" hidden><span aria-hidden="true"></span></button></nav>
 </div></header>
   <main id="main" class="layout">
-    <div class="container"><a href="../index.html#work" class="back-link">← Back to projects</a>
+    <div class="container case-layout">
+    <header class="case-intro">
+      <a href="../index.html#work" class="back-link">← Back to projects</a>
       <h1 id="top">Wildfire Prediction in Brazil's Central-West Region</h1>
       <p class="case-lead">For my Computer Science thesis at UTFPR, I tested whether biome information improved wildfire classification.</p>
+    </header>
 
+    <nav class="case-index" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <div class="case-index-links">
+          <div class="case-index-group">
+            <h2>Start here</h2>
+            <a href="#executive-summary">Executive summary</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Research and data</h2>
+            <a href="#summary">Research scope</a>
+            <a href="#eda">Exploratory analysis</a>
+            <a href="#selecting-region">Region selection</a>
+            <a href="#climate">Climate data</a>
+            <a href="#central-west">Central-West analysis</a>
+            <a href="#Defining-negative-samples">Negative samples</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Model and conclusions</h2>
+            <a href="#modeling">SVM evaluation</a>
+            <a href="#conclusion">Conclusion</a>
+          </div>
+        </div>
+      </details>
+    </nav>
+
+    <div class="case-article">
       <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
         <h2 id="executive-heading">Executive summary</h2>
         <p>For my UTFPR thesis, I combined fire records and climate data and compared three support vector machine configurations for Brazil’s Central-West region.</p>
@@ -35,17 +66,7 @@
         </ul>
       </section>
 
-      <nav class="case-toc" aria-labelledby="case-toc-title">
-        <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
-        <a href="#summary">Research scope</a>
-        <a href="#eda">Exploratory analysis</a>
-        <a href="#selecting-region">Region selection</a>
-        <a href="#climate">Climate data</a>
-        <a href="#central-west">Central-West analysis</a>
-        <a href="#Defining-negative-samples">Negative samples</a>
-        <a href="#modeling">SVM evaluation</a>
-        <a href="#conclusion">Conclusion</a>
-      </nav>
+
       <div class="actions">
         <a class="button primary" href="https://raw.githubusercontent.com/marcosrampaso/spatial-wildfire-prediction/main/docs/previsao-incendios-centro-oeste-tcc.pdf" download>Download thesis (PDF, Portuguese)</a>
         <a class="button" href="https://github.com/marcosrampaso/spatial-wildfire-prediction">View source code <span aria-hidden="true">↗</span></a>
@@ -525,7 +546,9 @@
         <h2 id="conclusion">Conclusion</h2>
         <p>The thesis showed how climate and wildfire records could be joined and evaluated in a chronological test. The notebook included a fire-risk indicator from the test quarter. To evaluate operational forecasting, I would rerun the experiment using only features available before an alert and hold out municipalities to test geographic generalization.</p>
       </section>
+
     </div>
+  </div>
   </main>
   <!-- Footer -->
   <footer class="site-footer"><div class="wrap footer-inner"><p>Marcos Bezner · São Paulo, Brazil</p><nav class="footer-links" aria-label="Social links"><a href="mailto:marcosbezner@gmail.com">Email</a><a href="https://www.linkedin.com/in/marcos-bezner/">LinkedIn</a><a href="https://github.com/marcosrampaso">GitHub</a></nav></div></footer>

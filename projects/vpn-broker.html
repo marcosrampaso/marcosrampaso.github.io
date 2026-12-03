@@ -59,7 +59,8 @@
     }
   </style>
 
-  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
+  <script src="../assets/case-navigation.js?v=20261203-case-index" defer></script>
+  <link rel="stylesheet" href="../assets/case-index.css?v=20261203">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -75,12 +76,39 @@
     </div>
   </header>
 
-  <main id="main" class="case-main">
-    <a class="back-link" href="../index.html#work">← Back to projects</a>
+  <main id="main" class="case-main case-layout">
+    <header class="case-intro">
+      <a class="back-link" href="../index.html#work">← Back to projects</a>
     <p class="eyebrow">Mottu · Platform engineering</p>
     <h1>VPN Broker</h1>
     <p class="case-lead"><strong>I designed and built the VPN Broker</strong> to provision time-limited VPN access for automation jobs and a shared HTTP proxy. I implemented the .NET API, client SDK, and automated OpenVPN health checks.</p>
+    </header>
 
+    <nav class="case-index" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <div class="case-index-links">
+          <div class="case-index-group">
+            <h2>Start here</h2>
+            <a href="#executive-summary">Executive summary</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Platform and results</h2>
+            <a href="#broker-impact-title">Before and after</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#lease-flow">How a lease works</a>
+            <a href="#production">Production snapshot</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Rollout and presentation</h2>
+            <a href="#rollout">From pilot to production</a>
+            <a href="#presentation">Presentation</a>
+          </div>
+        </div>
+      </details>
+    </nav>
+
+    <div class="case-article">
     <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
       <h2 id="executive-heading">Executive summary</h2>
       <p>I built an on-demand VPN service for automation jobs and a shared HTTP proxy, centralizing access provisioning and connection health checks.</p>
@@ -91,15 +119,7 @@
       </ul>
     </section>
 
-    <nav class="case-toc" aria-labelledby="case-toc-title">
-      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
-      <a href="#broker-impact-title">Before and after</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#lease-flow">How a lease works</a>
-      <a href="#production">Production snapshot</a>
-      <a href="#rollout">From pilot to production</a>
-      <a href="#presentation">Presentation</a>
-    </nav>
+
 
     <figure class="project-cover case-cover" id="impact">
       <div class="broker-impact" role="group" aria-labelledby="broker-impact-title">
@@ -191,6 +211,8 @@
     <div class="actions">
       <a class="button primary" href="mottu-regulatory.html">Read about regulatory automation <span aria-hidden="true">↗</span></a>
       <a class="button" href="../index.html#work">More projects</a>
+    </div>
+
     </div>
   </main>
 

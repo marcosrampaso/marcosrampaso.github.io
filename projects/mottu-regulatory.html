@@ -44,7 +44,8 @@
     }
   </style>
 
-  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
+  <script src="../assets/case-navigation.js?v=20261203-case-index" defer></script>
+  <link rel="stylesheet" href="../assets/case-index.css?v=20261203">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,12 +61,39 @@
     </div>
   </header>
 
-  <main id="main" class="case-main">
-    <a class="back-link" href="../index.html#work">← Back to projects</a>
+  <main id="main" class="case-main case-layout">
+    <header class="case-intro">
+      <a class="back-link" href="../index.html#work">← Back to projects</a>
     <p class="eyebrow">Mottu Mexico · Regulatory operations</p>
     <h1>Automating Motorcycle Registration at Scale</h1>
     <p class="case-lead"><strong>I’m the primary engineer responsible for automating the steps that let Mottu’s motorcycles operate legally in Mexico.</strong> I build the .NET services, browser automations, and operator tools for first-plate applications, government payments, and document reissue.</p>
+    </header>
 
+    <nav class="case-index" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <div class="case-index-links">
+          <div class="case-index-group">
+            <h2>Start here</h2>
+            <a href="#executive-summary">Executive summary</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Engineering and results</h2>
+            <a href="#contribution">My contribution</a>
+            <a href="#automations">Production automations</a>
+            <a href="#impact">Measured impact</a>
+            <a href="#payments">Registration volume</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Delivery and monitoring</h2>
+            <a href="#visuals">Project visuals</a>
+            <a href="#monitoring">Monitoring</a>
+          </div>
+        </div>
+      </details>
+    </nav>
+
+    <div class="case-article">
     <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
       <h2 id="executive-heading">Executive summary</h2>
       <p>I led the engineering work that automated first registration, government payments, and document reissue for Mottu motorcycles in Mexico.</p>
@@ -76,15 +104,7 @@
       </ul>
     </section>
 
-    <nav class="case-toc" aria-labelledby="case-toc-title">
-      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
-      <a href="#contribution">My contribution</a>
-      <a href="#automations">Production automations</a>
-      <a href="#impact">Measured impact</a>
-      <a href="#payments">Registration volume</a>
-      <a href="#visuals">Project visuals</a>
-      <a href="#monitoring">Monitoring</a>
-    </nav>
+
 
     <figure class="project-cover cover-mottu-regulatory case-cover">
       <img src="../assets/images/covers/mottu-regulatory-v2.webp" alt="Illustration of a Mexican motorcycle fleet operations center with registration documents and license plates." width="1360" height="766" decoding="async">
@@ -200,6 +220,8 @@
     <div class="actions">
       <a class="button primary" href="vpn-broker.html">Read about the VPN Broker <span aria-hidden="true">↗</span></a>
       <a class="button" href="../index.html#work">More projects</a>
+    </div>
+
     </div>
   </main>
 

@@ -1,64 +1,10 @@
 (() => {
-  const nav = document.querySelector('.olist-index');
-  const contents = nav.querySelector('details');
-  const compact = matchMedia('(max-width: 1050px)');
-  const root = document.documentElement;
-  const summary = contents.querySelector('summary');
-  const header = document.querySelector('.site-header');
-  const links = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({
-    link,
-    section: document.getElementById(link.hash.slice(1)),
-  }));
-  let current;
-  let frame;
-
-  function markSection() {
-    frame = undefined;
-    const offset = header.offsetHeight + (compact.matches ? summary.offsetHeight : 0) + 36;
-    const currentSection = links.reduce((nearest, item) => {
-      // Legacy sections sometimes appear earlier than their sidebar group.
-      if (!item.section.getClientRects().length) return nearest;
-      const y = item.section.getBoundingClientRect().top;
-      return y <= offset && (!nearest || y > nearest.y) ? {link: item.link, y} : nearest;
-    }, null);
-    if (current === currentSection?.link) return;
-    current?.removeAttribute('aria-current');
-    current = currentSection?.link;
-    current?.setAttribute('aria-current', 'location');
-  }
-
-  function scheduleHighlight() {
-    if (frame === undefined) frame = requestAnimationFrame(markSection);
-  }
-
-  function sizeIndex() {
-    root.style.setProperty('--olist-index-top', `${header.offsetHeight}px`);
-    root.style.setProperty('--olist-menu-height', `${summary.offsetHeight + 2}px`);
-    scheduleHighlight();
-  }
-
-  function syncLayout() {
-    contents.open = !compact.matches;
-    sizeIndex();
-  }
-
   const catalogSection = document.getElementById('category-catalog');
   function revealCatalogAnchor() {
     if (location.hash === '#category-catalog') catalogSection.open = true;
-    scheduleHighlight();
   }
 
-  nav.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (compact.matches) contents.open = false;
-    if (link.hash === '#category-catalog') catalogSection.open = true;
-  });
-  compact.addEventListener('change', syncLayout);
-  new ResizeObserver(sizeIndex).observe(header);
-  window.addEventListener('scroll', scheduleHighlight, {passive: true});
   window.addEventListener('hashchange', revealCatalogAnchor);
-  syncLayout();
   revealCatalogAnchor();
 
   if (typeof olistCategoryCatalog === 'undefined') return;

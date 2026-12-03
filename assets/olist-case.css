@@ -38,86 +38,11 @@
   text-decoration: underline;
 }
 
-html:has(.olist-page) {
-  --olist-index-top: 72px;
-  --olist-menu-height: 50px;
-}
-
-.case-main.olist-page {
-  display: grid;
-  width: min(1232px, calc(100% - 64px));
-  grid-template-columns: minmax(190px, 224px) minmax(0, 880px);
-  grid-template-areas: "index intro" "index article";
-  justify-content: center;
-  column-gap: clamp(22px, 4vw, 54px);
-}
-
-.olist-page-intro {
-  grid-area: intro;
-}
-
-.olist-article {
-  grid-area: article;
-  min-width: 0;
-}
-
-.olist-index {
-  position: sticky;
-  z-index: 2;
-  top: calc(var(--olist-index-top) + 14px);
-  align-self: start;
-  grid-area: index;
-  max-height: calc(100dvh - var(--olist-index-top) - 28px);
-  overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-}
-
-.olist-index summary,
 .olist-catalog summary {
   padding: 11px 14px;
   color: var(--text);
   font-weight: 700;
   cursor: pointer;
-}
-
-.olist-index-links {
-  padding: 0 8px 12px;
-}
-
-.olist-index-group {
-  padding: 8px 0;
-  border-top: 1px solid var(--line);
-}
-
-.olist-index-group h2 {
-  margin: 0;
-  padding: 4px 7px;
-  color: var(--muted);
-  font-size: .78rem;
-  font-weight: 750;
-  letter-spacing: 0;
-}
-
-.olist-index-group a {
-  display: block;
-  padding: 5px 7px;
-  border-radius: 4px;
-  color: var(--text);
-  font-size: .82rem;
-  line-height: 1.35;
-  text-decoration: none;
-}
-
-.olist-index-group a:hover,
-.olist-index-group a[aria-current="location"] {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.olist-index-group a:focus-visible {
-  outline-offset: 1px;
 }
 
 .olist-demo-panel,
@@ -278,29 +203,6 @@ html:has(.olist-page) {
 
 .olist-decision p {
   margin: 4px 0 0;
-}
-
-@media (max-width: 1050px) {
-  html:has(.olist-page) {
-    scroll-padding-top: calc(max(var(--olist-index-top), 92px) + var(--olist-menu-height) + 12px);
-  }
-
-  .case-main.olist-page {
-    width: min(880px, calc(100% - 36px));
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "intro" "index" "article";
-  }
-
-  .olist-index {
-    top: var(--olist-index-top);
-    max-height: min(65dvh, calc(100dvh - var(--olist-index-top) - 12px));
-  }
-
-  .olist-index-group a {
-    padding: 10px 7px;
-    font-size: .88rem;
-  }
-
 }
 
 @media (max-width: 540px) {

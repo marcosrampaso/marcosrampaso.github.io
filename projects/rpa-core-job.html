@@ -11,7 +11,8 @@
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../assets/project-carousel.css?v=20261201-recruiting">
-  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
+  <script src="../assets/case-navigation.js?v=20261203-case-index" defer></script>
+  <link rel="stylesheet" href="../assets/case-index.css?v=20261203">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -27,12 +28,37 @@
     </div>
   </header>
 
-  <main id="main" class="case-main">
-    <a class="back-link" href="../index.html#rpa-core-job">← Back to projects</a>
+  <main id="main" class="case-main case-layout">
+    <header class="case-intro">
+      <a class="back-link" href="../index.html#rpa-core-job">← Back to projects</a>
     <p class="eyebrow">Mottu · Automation infrastructure</p>
     <h1>RPA Core Job</h1>
     <p class="case-lead"><strong>I helped design, build, and maintain RPA Core Job as part of the engineering team.</strong> The runtime executes XAML-defined workflows in Kubernetes, so different automations can share the same execution engine.</p>
+    </header>
 
+    <nav class="case-index" aria-label="On this page">
+      <details open>
+        <summary>On this page</summary>
+        <div class="case-index-links">
+          <div class="case-index-group">
+            <h2>Start here</h2>
+            <a href="#executive-summary">Executive summary</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Automation runtime</h2>
+            <a href="#execution">How a workflow runs</a>
+            <a href="#runtime">What workflows can do</a>
+            <a href="#contribution">My contribution</a>
+          </div>
+          <div class="case-index-group">
+            <h2>Production results</h2>
+            <a href="#production-scale">Production measurement</a>
+          </div>
+        </div>
+      </details>
+    </nav>
+
+    <div class="case-article">
     <div class="project-card-results" role="group" aria-label="Production execution metrics for Brazil and Mexico">
       <div class="cover-stat"><strong>331,717</strong><span>Estimated runs · Sep 3–Dec 1, 2026</span></div>
       <div class="cover-stat"><strong>3,686</strong><span>Average runs per calendar day · 90 days</span></div>
@@ -49,13 +75,7 @@
       </ul>
     </section>
 
-    <nav class="case-toc" aria-labelledby="case-toc-title">
-      <h2 class="case-toc-title" id="case-toc-title">Contents</h2>
-      <a href="#execution">How a workflow runs</a>
-      <a href="#runtime">What workflows can do</a>
-      <a href="#contribution">My contribution</a>
-      <a href="#production-scale">Production measurement</a>
-    </nav>
+
 
     <section class="case-section" id="execution" aria-labelledby="execution-title">
       <h2 id="execution-title">From request to result</h2>
@@ -102,6 +122,8 @@
       </figure>
       <p>The estimate combines Datadog execution metrics with Loki logs and sampled APM traces where coverage changed after November 12. Logs can include repeated attempts, and sampled traces can miss runs. The headline figures describe recorded worker activity. The count of automation families comes from the separate November 16–December 1 trace sample.</p>
     </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">

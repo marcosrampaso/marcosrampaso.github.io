@@ -20,13 +20,14 @@
   <script src="../assets/olist-demo.js" defer></script>
   <script src="../assets/olist-charts.js" defer></script>
   <script src="../assets/data/olist-category-catalog.js?v=20261202-retention" defer></script>
-  <script src="../assets/olist-retention.js?v=20261202-retention" defer></script>
+  <script src="../assets/olist-retention.js?v=20261203-case-index" defer></script>
   <link rel="stylesheet" href="../assets/site.css?v=20261202-results-ui">
-  <link rel="stylesheet" href="../assets/olist-case.css?v=20261202-retention">
+  <link rel="stylesheet" href="../assets/olist-case.css?v=20261203-case-index">
   <link rel="stylesheet" href="../assets/olist-charts.css">
   <link rel="stylesheet" href="../assets/olist-impact.css">
 
-  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
+  <script src="../assets/case-navigation.js?v=20261203-case-index" defer></script>
+  <link rel="stylesheet" href="../assets/case-index.css?v=20261203">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -42,8 +43,8 @@
     </div>
   </header>
 
-  <main id="main" class="case-main olist-page">
-    <header class="olist-page-intro">
+  <main id="main" class="case-main olist-page case-layout">
+    <header class="case-intro">
       <a class="back-link" href="../index.html#work">← Back to projects</a>
       <p class="eyebrow">Personal project · Marketplace analytics</p>
       <h1 id="top">How I studied delivery and repeat purchases at Olist</h1>
@@ -56,28 +57,28 @@
       <p class="case-lead">I used 99,441 public orders to ask three questions. Which deliveries should the team review first? What might a customer buy next? Could a benefit bring someone back after a late delivery?</p>
     </header>
 
-    <nav class="olist-index" aria-label="On this page">
+    <nav class="case-index" aria-label="On this page">
       <details open>
         <summary>On this page</summary>
-        <div class="olist-index-links">
-          <div class="olist-index-group">
+        <div class="case-index-links">
+          <div class="case-index-group">
             <h2>Start here</h2>
             <a href="#resumo-pt-br" lang="pt-BR">Resumo em português</a>
             <a href="#executive-summary">Executive summary</a>
           </div>
-          <div class="olist-index-group">
+          <div class="case-index-group">
             <h2>Customers</h2>
             <a href="#recommendation-demo">Try the recommender</a>
             <a href="#late-delivery-benefits">Benefits after a late order</a>
             <a href="#eda">Who came back</a>
           </div>
-          <div class="olist-index-group">
+          <div class="case-index-group">
             <h2>Delivery</h2>
             <a href="#olist-hero-evidence">Delays flagged in the July replay</a>
             <a href="#delivery-workflow">Carrier checkpoint</a>
             <a href="#delivery-impact">Impact simulator</a>
           </div>
-          <div class="olist-index-group">
+          <div class="case-index-group">
             <h2>More analysis</h2>
             <a href="#olist-analyses">All models</a>
             <a href="#reproduce">Code and data</a>
@@ -86,7 +87,7 @@
       </details>
     </nav>
 
-    <article class="olist-article">
+    <article class="case-article">
 
     <figure class="olist-evidence" aria-labelledby="olist-hero-evidence">
       <figcaption id="olist-hero-evidence">
