@@ -317,16 +317,28 @@
 
               <article class="project project-summary" id="market-basket-analysis">
                 <div class="project-body">
-                  <p class="project-label">Personal project · Retail data mining</p>
-                  <h4>Market Basket Analysis</h4>
-                  <p>I mined product associations from 19,773 baskets. In a retrospective test, using rules when available raised the hit rate from 9.19% to 10.07% compared with popularity alone.</p>
+                  <p class="project-label">UCI Online Retail · Basket analysis</p>
+                  <h4>What should a shopper buy next?</h4>
+                  <p>I mined product pairs from 19,773 baskets, checked whether the rules held in later orders, and tested whether they improved on recommending the most popular product.</p>
                 </div>
-                <figure class="project-cover">
-                  <img src="assets/images/covers/market-basket-analysis.webp" alt="Offline recommendation hit rates of 9.19% for popularity and 10.07% for rules with a popularity fallback." width="960" height="540" loading="lazy" decoding="async">
+                <figure class="olist-evidence" aria-labelledby="basket-card-evidence">
+                  <figcaption id="basket-card-evidence">
+                    <strong>Recommendations that matched a hidden item</strong>
+                    <span>6,139 later baskets · one suggestion per basket</span>
+                  </figcaption>
+                  <div class="olist-evidence-row">
+                    <span>Rules + popularity</span><meter min="0" max="700" value="618" aria-hidden="true"></meter><strong>618</strong>
+                  </div>
+                  <div class="olist-evidence-row olist-evidence-baseline">
+                    <span>Popularity alone</span><meter min="0" max="700" value="564" aria-hidden="true"></meter><strong>564</strong>
+                  </div>
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li class="topic-tag" data-topic="data-science">Data analysis</li><li>Association rules</li><li>Python</li></ul>
-                  <a class="project-link" href="projects/market-basket-analysis.html">See the evaluation and notebook</a>
+                  <div class="project-card-actions">
+                    <a class="project-link" href="projects/market-basket-analysis.html">Read the case study</a>
+                    <a href="projects/market-basket-analysis.html#revenue" data-project="market-basket-analysis">Revenue scenarios</a>
+                  </div>
                 </div>
               </article>
 

@@ -1,0 +1,219 @@
+.basket-case .basket-intro .case-lead {
+  margin-bottom: 0;
+}
+
+.basket-case .olist-evidence {
+  margin: 18px 0;
+}
+
+.basket-case .olist-evidence-row {
+  grid-template-columns: minmax(0, 1fr) minmax(20%, 1.5fr) max-content;
+}
+
+.basket-method {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 22px;
+  color: var(--muted);
+}
+
+.basket-method li {
+  margin: 0;
+  padding-left: 6px;
+}
+
+.basket-method strong {
+  color: var(--text);
+}
+
+.basket-revenue {
+  margin: 22px 0 28px;
+  padding: clamp(16px, 3.6vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.basket-revenue-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.basket-revenue-head strong,
+.basket-revenue-head span {
+  display: block;
+}
+
+.basket-revenue-head strong {
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.basket-revenue-head span,
+.basket-revenue-note,
+.basket-revenue-legend,
+.basket-revenue-rows small {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.basket-revenue-highlight {
+  padding: 9px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent-soft);
+}
+
+.basket-revenue-highlight strong {
+  color: var(--accent);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+}
+
+.basket-revenue-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-bottom: 14px;
+}
+
+.basket-revenue-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.basket-estimate-key {
+  width: 23px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.basket-range-key {
+  position: relative;
+  width: 23px;
+  height: 2px;
+  background: var(--text);
+}
+
+.basket-range-key::before,
+.basket-range-key::after,
+.basket-revenue-range::before,
+.basket-revenue-range::after {
+  position: absolute;
+  top: 50%;
+  width: 1px;
+  height: 8px;
+  background: var(--text);
+  content: "";
+  transform: translateY(-50%);
+}
+
+.basket-range-key::before,
+.basket-revenue-range::before { left: 0; }
+.basket-range-key::after,
+.basket-revenue-range::after { right: 0; }
+
+.basket-revenue-rows {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.basket-revenue-rows li {
+  margin: 0;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.basket-revenue-rows .basket-revenue-featured {
+  background: var(--accent-soft);
+}
+
+.basket-revenue-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.basket-revenue-label strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.basket-revenue-track {
+  position: relative;
+  height: 24px;
+  margin-top: 7px;
+  border-right: 1px solid var(--line);
+  background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 3));
+}
+
+.basket-revenue-bar,
+.basket-revenue-range {
+  position: absolute;
+  display: block;
+}
+
+.basket-revenue-bar {
+  top: 1px;
+  left: 0;
+  width: calc(var(--estimate) * 100% / 6000);
+  height: 9px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.basket-revenue-range {
+  top: 18px;
+  left: calc(var(--low) * 100% / 6000);
+  width: calc((var(--high) - var(--low)) * 100% / 6000);
+  height: 2px;
+  background: var(--text);
+}
+
+.basket-revenue-axis {
+  position: relative;
+  height: 1.25em;
+  margin: 0 10px;
+  color: var(--muted);
+  font: .8rem var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.basket-revenue-axis span {
+  position: absolute;
+}
+
+.basket-revenue-axis span:first-child { left: 0; }
+
+.basket-revenue-axis span:nth-child(2) {
+  left: calc(100% / 3);
+  transform: translateX(-50%);
+}
+
+.basket-revenue-axis span:nth-child(3) {
+  left: calc(200% / 3);
+  transform: translateX(-50%);
+}
+
+.basket-revenue-axis span:last-child { right: 0; }
+
+.basket-revenue-note {
+  margin: 14px 0 0;
+}

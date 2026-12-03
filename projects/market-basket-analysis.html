@@ -14,6 +14,7 @@
   <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/market-basket-case.css">
   <script src="../assets/case-navigation.js" defer></script>
 </head>
 <body>
@@ -30,36 +31,114 @@
     </div>
   </header>
 
-  <main id="main" class="case-main">
-    <a class="back-link" href="../index.html?topic=ai-ml#market-basket-analysis">Back to projects</a>
-    <p class="eyebrow">Personal project · Retail data mining</p>
-    <h1>Market Basket Analysis</h1>
-    <p class="case-lead">I mined product pairs from the UCI Online Retail dataset and tested whether association rules could recover a hidden item from a later basket more often than a popularity baseline.</p>
+  <main id="main" class="case-main basket-case">
+    <header class="basket-intro">
+      <a class="back-link" href="../index.html?topic=ai-ml#market-basket-analysis">Back to projects</a>
+      <p class="eyebrow">Personal project · Retail data mining</p>
+      <h1>Market Basket Analysis</h1>
+      <p class="case-lead">Can products that shoppers already buy together help recommend a second item? I mined 19,773 baskets, checked the rules on later purchases, and compared them with a popularity baseline.</p>
+    </header>
 
-    <figure class="project-cover case-cover">
-      <img src="../assets/images/covers/market-basket-analysis.webp" alt="On 6,139 later baskets, the rule recommender with a popularity fallback matched a hidden item in 10.07% of cases, compared with 9.19% for popularity alone." width="960" height="540" decoding="async">
-    </figure>
+    <nav class="case-toc" aria-label="On this page">
+      <a href="#method">Data and decisions</a>
+      <a href="#evaluation">Offline evaluation</a>
+      <a href="#revenue">Simulated revenue</a>
+      <a href="#source-title">Notebook and data</a>
+    </nav>
 
-    <section class="case-section" aria-labelledby="rules-title">
-      <h2 id="rules-title">From order lines to product rules</h2>
-      <p>I cleaned 541,909 transaction lines into 19,773 baskets, counting each product once per invoice. I found 8,061 pairs present in at least 100 baskets. I used support to measure reach, confidence to preserve the direction of each rule, and lift to account for product popularity.</p>
-      <p>I selected ten rules using purchases through August 2011 and evaluated them from September through November. Nine still met the original thresholds. This was a retrospective time split in a dataset I had already explored.</p>
+    <section class="case-executive" id="executive-summary" aria-labelledby="basket-summary-title">
+      <h2 id="basket-summary-title">Executive summary</h2>
+      <ul role="list">
+        <li><strong>8,061 frequent pairs</strong>Each appeared in at least 100 baskets.</li>
+        <li><strong>54 additional offline hits</strong>Rules with a popularity fallback matched 618 baskets, versus 564 for popularity alone.</li>
+        <li><strong>£1,325 in the £25 scenario</strong>Illustrative revenue for 3,841 shoppers in a simulated A/B test.</li>
+      </ul>
     </section>
 
-    <section class="case-section" aria-labelledby="evaluation-title">
-      <h2 id="evaluation-title">Offline recommendation test</h2>
-      <p>I revealed one product from each of 6,139 later baskets and asked each strategy to suggest one of the hidden items. Rules were available for 141 baskets (2.3%). On those same baskets, the association-rule hit rate was 44.68%, versus 6.38% for popularity. Using popularity as a fallback on the remaining baskets recovered 618 hidden items overall, compared with 564 for popularity alone.</p>
+    <section class="case-section" id="method" aria-labelledby="rules-title">
+      <h2 id="rules-title">From order lines to recommendation rules</h2>
+      <ol class="basket-method">
+        <li><strong>Build baskets that represent purchases.</strong> I started with 541,909 order lines. I excluded cancellations, nonpositive quantities and prices, and identifiable charges and vouchers. I kept merchandise with letter-based product codes and grouped by invoice, counting each product once per basket. That left 19,773 baskets.</li>
+        <li><strong>Separate reach from strength.</strong> The two Jumbo bags appeared together in 825 baskets, or 4.17% of orders. The bell and heart ornaments appeared together in 110 baskets (0.56%), but their lift was much higher. To shortlist recommendations, I required 1% support, 40% directional confidence, and 2× lift.</li>
+        <li><strong>Check the effect of dates.</strong> The Jumbo pair appeared every month, while ornament purchases clustered in a few periods and peaked in January 2011. I selected ten rules using purchases through August 2011 and froze the list before scoring September through November. Nine still met the thresholds. The split was retrospective, with too little history to establish recurring seasonality.</li>
+      </ol>
     </section>
 
-    <section class="case-section" aria-labelledby="experiment-title">
-      <h2 id="experiment-title">From offline results to an A/B test</h2>
-      <p>A hidden-item hit shows that the suggestion matches a product already in a historical order. To measure the effect on purchases, I designed a test that would randomize eligible shoppers between popularity and rule-based recommendations. The notebook includes synthetic outcomes and illustrative revenue scenarios. Measuring actual incremental revenue would require live exposure and purchase data.</p>
+    <section class="case-section" id="evaluation" aria-labelledby="evaluation-title">
+      <h2 id="evaluation-title">When did the rules beat popularity?</h2>
+      <p>I revealed one product per basket and compared one suggestion from each strategy on the same later purchases. An offline hit means the suggestion matched an item hidden from the basket.</p>
+      <figure class="olist-evidence" aria-labelledby="basket-case-evidence">
+        <figcaption id="basket-case-evidence">
+          <strong>Offline hit rate across all 6,139 eligible baskets</strong>
+          <span>September–November 2011 · one suggestion per basket</span>
+        </figcaption>
+        <div class="olist-evidence-row">
+          <span>Rules + popularity</span><meter min="0" max="12" value="10.07" aria-hidden="true"></meter><strong>10.07%</strong>
+        </div>
+        <div class="olist-evidence-row olist-evidence-baseline">
+          <span>Popularity alone</span><meter min="0" max="12" value="9.19" aria-hidden="true"></meter><strong>9.19%</strong>
+        </div>
+      </figure>
+      <p>A rule was available for 141 baskets (2.3% coverage). On those same baskets, rules matched 63 hidden items (44.68%) and popularity matched nine (6.38%). I used popularity for the remaining baskets to keep a suggestion available even when a rule was missing.</p>
     </section>
 
-    <section class="case-section" aria-labelledby="source-title">
+    <section class="case-section" id="revenue" aria-labelledby="revenue-title">
+      <h2 id="revenue-title">What would the conversion difference be worth?</h2>
+      <p>In the simulated A/B test, 427 of 3,841 treatment shoppers made a qualifying purchase, compared with 374 of 3,841 control shoppers. That is 53 more conversions in the simulated treatment group, or +1.38 percentage points. I translated the difference into three revenue scenarios.</p>
+
+      <figure class="basket-revenue" aria-labelledby="basket-revenue-title">
+        <figcaption class="basket-revenue-head">
+          <div>
+            <strong id="basket-revenue-title">Estimated additional revenue</strong>
+            <span>Simulated A/B test · per 3,841 eligible shoppers in treatment</span>
+          </div>
+          <div class="basket-revenue-highlight">
+            <strong>£1,325</strong>
+            <span>at £25 extra per conversion</span>
+          </div>
+        </figcaption>
+
+        <div class="basket-revenue-legend" aria-hidden="true">
+          <span><i class="basket-estimate-key"></i> Estimate</span>
+          <span><i class="basket-range-key"></i> 95% interval</span>
+        </div>
+
+        <ul class="basket-revenue-rows" role="list">
+          <li style="--estimate: 530; --low: 5.14; --high: 1054.86">
+            <div class="basket-revenue-label">
+              <span>£10 per extra conversion</span><strong>£530</strong>
+            </div>
+            <div class="basket-revenue-track" aria-hidden="true"><span class="basket-revenue-bar"></span><span class="basket-revenue-range"></span></div>
+            <small>95% interval £5.14 to £1,054.86</small>
+          </li>
+          <li class="basket-revenue-featured" style="--estimate: 1325; --low: 12.85; --high: 2637.15">
+            <div class="basket-revenue-label">
+              <span>£25 per extra conversion</span><strong>£1,325</strong>
+            </div>
+            <div class="basket-revenue-track" aria-hidden="true"><span class="basket-revenue-bar"></span><span class="basket-revenue-range"></span></div>
+            <small>95% interval £12.85 to £2,637.15</small>
+          </li>
+          <li style="--estimate: 2650; --low: 25.71; --high: 5274.29">
+            <div class="basket-revenue-label">
+              <span>£50 per extra conversion</span><strong>£2,650</strong>
+            </div>
+            <div class="basket-revenue-track" aria-hidden="true"><span class="basket-revenue-bar"></span><span class="basket-revenue-range"></span></div>
+            <small>95% interval £25.71 to £5,274.29</small>
+          </li>
+        </ul>
+
+        <div class="basket-revenue-axis" aria-hidden="true"><span>£0</span><span>£2,000</span><span>£4,000</span><span>£6,000</span></div>
+        <p class="basket-revenue-note">Each estimate multiplies 53 simulated extra conversions by the assumed revenue per conversion. The intervals reflect conversion uncertainty with that revenue assumption held fixed.</p>
+      </figure>
+
+      <h3>What I would measure in a store</h3>
+      <p>I would randomly assign eligible shoppers to popularity or the association rule in the same recommendation slot. The primary outcome would be a paid order with at least two products within seven days. I would also compare net revenue per assigned shopper, including shoppers who spent zero and accounting for refunds. The offline hits and the simulated revenue serve different purposes. The store test would measure the actual change in purchases.</p>
+    </section>
+
+    <section class="case-section" id="source" aria-labelledby="source-title">
       <h2 id="source-title">Reproduce the analysis</h2>
-      <p>Download the notebook and the UCI CSV. Save the CSV as <code>data/online-retail.csv</code> next to the notebook, then run it in Jupyter with pandas, NumPy, and Matplotlib. Dataset by Daqing Chen, licensed under CC BY 4.0.</p>
-      <div class="hero-actions">
+      <p>Download the notebook and save the UCI CSV as <code>data/online-retail.csv</code> beside it. Run the notebook in Jupyter with pandas, NumPy, and Matplotlib. Dataset by Daqing Chen, licensed under CC BY 4.0.</p>
+      <div class="actions">
         <a class="button primary" href="../assets/documents/online-retail-basket-analysis.ipynb" download>Download the notebook</a>
         <a class="button" href="https://archive.ics.uci.edu/static/public/352/data.csv">Download the UCI CSV</a>
         <a class="button" href="https://archive.ics.uci.edu/dataset/352/online+retail">View the dataset source</a>
