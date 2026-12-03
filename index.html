@@ -76,8 +76,8 @@
               <strong>2.54 → 1.02</strong>
               <span class="impact-change">↓ ~60% fewer</span>
             </span>
-            <span class="impact-label">Robot submissions per reissue</span>
-            <small>Estimated · same 438 requests over 30 days</small>
+            <span class="impact-label">Robot submissions needed per reissue</span>
+            <small>Estimate for the same 438 reissue requests · 30 days</small>
             <span class="impact-link">View case <span aria-hidden="true">›</span></span>
           </a>
           <a href="projects/vpn-broker.html#mexico-vpn-failures" data-return="project-results">
@@ -86,8 +86,8 @@
               <strong>7.1% → 0.6%</strong>
               <span class="impact-change">↓ ~92% fewer</span>
             </span>
-            <span class="impact-label">VPN failures in Mexico</span>
-            <small>40 observed vs. ~487 expected at the old rate</small>
+            <span class="impact-label">VPN failure rate in Mexico after rollout</span>
+            <small>40 failures observed vs. ~487 expected at the old rate</small>
             <span class="impact-link">View case <span aria-hidden="true">›</span></span>
           </a>
           <a href="projects/rpa-core-job.html#production-scale" data-return="project-results">
@@ -96,7 +96,7 @@
               <strong>331,717</strong>
             </span>
             <span class="impact-label">Estimated automation runs</span>
-            <small>90 days · Brazil and Mexico · may include retries</small>
+            <small>90 days in Brazil and Mexico · may include retries</small>
             <span class="impact-link">View case <span aria-hidden="true">›</span></span>
           </a>
           <a href="projects/wildfire.html#modeling" data-return="project-results">
@@ -104,7 +104,7 @@
             <span class="impact-metric">
               <strong>188 of 188</strong>
             </span>
-            <span class="impact-label">Wildfire cases detected</span>
+            <span class="impact-label">Wildfire cases detected by the SVM</span>
             <small>Retrospective test · 300 samples · 4 false alarms</small>
             <span class="impact-link">View case <span aria-hidden="true">›</span></span>
           </a>
@@ -113,8 +113,8 @@
             <span class="impact-metric">
               <strong>68</strong>
             </span>
-            <span class="impact-label">PDF invoices processed</span>
-            <small>Branch invoices converted to structured data</small>
+            <span class="impact-label">PDF invoices converted into structured data</span>
+            <small>Invoices collected from Coamo branches</small>
             <span class="impact-link">View case <span aria-hidden="true">›</span></span>
           </a>
         </div>
@@ -168,8 +168,8 @@
               <article class="project project-summary" id="trend-lab">
                 <div class="project-body">
                   <p class="project-label">Trend Lab · Reinforcement learning</p>
-                  <h4>Would a trading agent hold up on a later test?</h4>
-                  <p>I built a futures simulator and trained a MaskablePPO agent that could choose only actions valid for its current position. I selected its weights before opening a later month of data.</p>
+                  <h4>A trading agent for futures</h4>
+                  <p>I trained a MaskablePPO agent in a futures simulator. In the reserved September 2026 test, it lost R$102.65 after trading costs.</p>
                 </div>
                 <figure class="trend-result" aria-labelledby="featured-trend-result">
                   <figcaption id="featured-trend-result">
@@ -189,7 +189,7 @@
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="data-science">Data science</li><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>MaskablePPO</li></ul>
-                  <a class="project-link" href="projects/trend-lab.html#reinforcement-learning">See how I tested the agent <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/trend-lab.html#reinforcement-learning">Read the Trend Lab case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
@@ -197,7 +197,7 @@
                 <div class="project-body">
                   <p class="project-label">Mottu · Platform engineering</p>
                   <h4>VPN Broker</h4>
-                  <p>I built a shared API and .NET SDK for on-demand VPN access and took it from a pilot to six production deployments.</p>
+                  <p>I built a shared API and .NET SDK that let production automations request VPN access on demand.</p>
                   <p class="project-evidence">
                     <strong>7.1% → 0.6%</strong>
                     <span>VPN failure rate in Mexico · pre-rollout baseline vs. Nov 2026</span>
@@ -217,8 +217,8 @@
               <article class="project project-summary project-summary-compact" id="mottu-regulatory">
                 <div class="project-body">
                   <p class="project-label">Mottu Mexico · Regulatory operations</p>
-                  <h4>Automating Motorcycle Registration at Scale</h4>
-                  <p>I build .NET services and browser automations for first-plate applications, government payments and document reissues in Mexico.</p>
+                  <h4>Motorcycle registration automation</h4>
+                  <p>I built .NET services and browser automations for first plates, government payments and document reissues in Mexico.</p>
                   <p class="project-evidence">
                     <strong>16 → 8 days</strong>
                     <span>Typical time to issue a plate · May–Sep 2026</span>
@@ -226,7 +226,7 @@
                 </div>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="backend-platform">Backend &amp; platform</li><li>C#/.NET</li><li>RPA</li></ul>
-                  <a class="project-link" href="projects/mottu-regulatory.html">Read the Fleet Registration case <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/mottu-regulatory.html">Read the registration case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
@@ -234,7 +234,7 @@
                 <div class="project-body">
                   <p class="project-label">Mottu · Automation infrastructure</p>
                   <h4>RPA Core Job</h4>
-                  <p>I implemented Pub/Sub events and telemetry for the XAML runtime and containerized its .NET workers for Kubernetes.</p>
+                  <p>I added Pub/Sub events and telemetry to the XAML runtime and containerized its .NET workers for Kubernetes.</p>
                   <p class="project-evidence">
                     <strong>331,717 runs</strong>
                     <span>Estimated over 90 days in Brazil and Mexico · may include retries</span>
@@ -249,12 +249,12 @@
               <article class="project project-summary" id="wildfire">
                 <div class="project-body">
                   <p class="project-label">UTFPR · Undergraduate thesis</p>
-                  <h4>Wildfire prediction with SVM</h4>
+                  <h4>An SVM for wildfire prediction</h4>
                   <div class="project-card-results">
                     <div class="cover-stat"><strong>0.989</strong><span>Wildfire-class F1 · retrospective Q4 2024 test, 300 samples</span></div>
                     <div class="cover-stat"><strong>12 → 0</strong><span>Missed wildfire samples · baseline to biome one-hot</span></div>
                   </div>
-                  <p>Biome encoding detected all 188 wildfire cases and produced four false alarms. The retrospective test used a risk indicator from the same quarter.</p>
+                  <p>I compared SVM configurations for wildfire prediction. In a retrospective test, the biome-based model detected all 188 wildfire cases and produced four false alarms.</p>
                 </div>
                 <figure class="project-cover cover-wildfire">
                   <div class="project-preview">
@@ -263,15 +263,15 @@
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li class="topic-tag" data-topic="data-science">Data science</li><li>Python</li><li>Geospatial analysis</li></ul>
-                  <a class="project-link" href="projects/wildfire.html">Explore the thesis <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/wildfire.html">Read the wildfire case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
               <article class="project project-summary project-summary-compact" id="invoice-extraction">
                 <div class="project-body">
                   <p class="project-label">Coamo · Document processing</p>
-                  <h4>Invoice extraction API</h4>
-                  <p>I built a FastAPI service that converts supplier invoices to structured data and validated the output with Coamo users.</p>
+                  <h4>An API for invoice extraction</h4>
+                  <p>I built a FastAPI service that converts PDF invoices into structured data. I validated the output with Coamo users.</p>
                   <p class="project-evidence">
                     <strong>68 PDF invoices</strong>
                     <span>Processed from Coamo branches</span>
@@ -279,15 +279,15 @@
                 </div>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="backend-platform">Backend &amp; platform</li><li>Python</li><li>Azure</li></ul>
-                  <a class="project-link" href="projects/invoice-extraction.html">Read the Invoice Extraction case <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/invoice-extraction.html">Read the invoice extraction case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
               <article class="project project-summary" id="market-basket-analysis">
                 <div class="project-body">
                   <p class="project-label">UCI Online Retail · Basket analysis</p>
-                  <h4>What should a shopper buy next?</h4>
-                  <p>I mined product pairs from 19,773 baskets, checked whether the rules held in later orders, and tested whether they improved on recommending the most popular product.</p>
+                  <h4>A recommender based on shopping baskets</h4>
+                  <p>I built a recommender from product pairs shoppers bought together. In a historical test, it matched the hidden item in 618 of 6,139 baskets, compared with 564 using popularity alone.</p>
                 </div>
                 <figure class="olist-evidence" aria-labelledby="basket-card-evidence">
                   <figcaption id="basket-card-evidence">
@@ -304,7 +304,7 @@
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li class="topic-tag" data-topic="data-science">Data science</li><li>Association rules</li><li>Python</li></ul>
                   <div class="project-card-actions">
-                    <a class="project-link" href="projects/market-basket-analysis.html">Read the Market Basket case <span aria-hidden="true">→</span></a>
+                    <a class="project-link" href="projects/market-basket-analysis.html">Read the market basket case <span aria-hidden="true">→</span></a>
                     <a href="projects/market-basket-analysis.html#revenue" data-project="market-basket-analysis">Revenue scenarios</a>
                   </div>
                 </div>
@@ -322,7 +322,7 @@
                 </div>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="automation">Automation</li><li class="topic-tag" data-topic="backend-platform">Backend &amp; platform</li><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>Python</li></ul>
-                  <a class="project-link" href="projects/meu-dinheiro.html">See the finance app <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/meu-dinheiro.html">Read the Meu Dinheiro case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
             </div>
@@ -333,90 +333,90 @@
               <article class="project project-summary" id="machine-learning-coursework">
                 <div class="project-body">
                   <p class="project-label">UTFPR · Machine learning coursework</p>
-                  <h4>Video game age ratings</h4>
-                  <p>I compared classifiers on 1,895 games. Random forest reached 0.87 macro F1 across ten stratified folds.</p>
+                  <h4>A classifier for video game age ratings</h4>
+                  <p>I compared classifiers on 1,895 games. Random forest reached a macro F1 of 0.87 across ten stratified folds.</p>
                 </div>
                 <figure class="project-cover course-cover course-cover-esrb">
                   <img src="assets/images/covers/course-esrb.webp" alt="An assortment of video game controllers" width="960" height="640" loading="lazy" decoding="async">
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>Random forest</li></ul>
-                  <a class="project-link" href="projects/machine-learning-coursework.html#esrb-title" aria-label="See charts and notebook for video game age ratings">See charts and notebook <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/machine-learning-coursework.html#esrb-title">Read the age ratings case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
               <article class="project project-summary" id="dota-2">
                 <div class="project-body">
                   <p class="project-label">UTFPR · Machine learning coursework</p>
-                  <h4>Dota 2 match prediction</h4>
-                  <p>I explored how PCA changed model performance on 9,264 matches using hero lineups and match settings.</p>
+                  <h4>PCA for Dota 2 match data</h4>
+                  <p>I tested how much match data PCA could compress. On 92,650 UCI training matches, 64 components retained 42% of the original feature variance.</p>
                 </div>
                 <figure class="project-cover course-cover course-cover-dota-2">
                   <img src="assets/images/covers/course-dota-2.webp" alt="Crowd watching The International Dota 2 tournament" width="960" height="640" loading="lazy" decoding="async">
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>PCA</li></ul>
-                  <a class="project-link" href="projects/machine-learning-coursework.html#dota2-title" aria-label="See charts and notebook for dota 2 match prediction">See charts and notebook <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/machine-learning-coursework.html#dota2-title">Read the Dota 2 case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
               <article class="project project-summary" id="handwritten-digits">
                 <div class="project-body">
                   <p class="project-label">UTFPR · Machine learning coursework</p>
-                  <h4>Handwritten digit recognition</h4>
-                  <p>I compared SVM and KNN on 1,500 mini-MNIST images. SVM averaged 88% accuracy across ten stratified folds.</p>
+                  <h4>A classifier for handwritten digits</h4>
+                  <p>I trained SVM and KNN classifiers on 1,500 mini-MNIST images. Across ten stratified folds, SVM averaged 88% accuracy and KNN averaged 84%.</p>
                 </div>
                 <figure class="project-cover course-cover course-cover-handwritten-digits">
                   <img src="assets/images/covers/course-handwritten-digits.webp" alt="Grid of handwritten MNIST digits" width="639" height="652" loading="lazy" decoding="async">
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>SVM</li></ul>
-                  <a class="project-link" href="projects/machine-learning-coursework.html#digits-title" aria-label="See charts and notebook for handwritten digit recognition">See charts and notebook <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/machine-learning-coursework.html#digits-title">Read the digit recognition case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
               <article class="project project-summary" id="iris-classification">
                 <div class="project-body">
                   <p class="project-label">UTFPR · Machine learning coursework</p>
-                  <h4>Iris species classification</h4>
-                  <p>A petal-width threshold averaged 94.7% accuracy across 20 stratified splits of two iris species.</p>
+                  <h4>A classifier for two iris species</h4>
+                  <p>I built a classifier using a single petal-width threshold. It averaged 94.7% accuracy across 20 stratified test splits.</p>
                 </div>
                 <figure class="project-cover course-cover course-cover-iris">
                   <img src="assets/images/covers/course-iris.webp" alt="A purple Iris versicolor flower" width="960" height="640" loading="lazy" decoding="async">
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>Threshold classifier</li></ul>
-                  <a class="project-link" href="projects/machine-learning-coursework.html#iris-title" aria-label="See charts and notebook for iris species classification">See charts and notebook <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/machine-learning-coursework.html#iris-title">Read the iris case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
               <article class="project project-summary" id="water-potability">
                 <div class="project-body">
                   <p class="project-label">UTFPR · Machine learning coursework</p>
-                  <h4>Water potability classification</h4>
-                  <p>I implemented KNN from scratch and explored how chemical measurements and feature selection affected potability classification.</p>
+                  <h4>A classifier for water potability</h4>
+                  <p>I implemented KNN from scratch to classify water samples. In the saved evaluation, the best setting reached 60.2% accuracy across 30 folds.</p>
                 </div>
                 <figure class="project-cover course-cover course-cover-water-potability">
                   <img src="assets/images/covers/course-water-potability.webp" alt="EPA workers testing water quality in Flint" width="960" height="540" loading="lazy" decoding="async">
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>KNN</li></ul>
-                  <a class="project-link" href="projects/machine-learning-coursework.html#water-title" aria-label="See charts and notebook for water potability classification">See charts and notebook <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/machine-learning-coursework.html#water-title">Read the water potability case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
               <article class="project project-summary" id="mushroom-classification">
                 <div class="project-body">
                   <p class="project-label">UTFPR · Machine learning coursework</p>
-                  <h4>Mushroom classification</h4>
-                  <p>I compared one-hot encoded KNN and SVM on a labeled dataset of 1,000 mushroom samples.</p>
+                  <h4>A classifier for poisonous mushrooms</h4>
+                  <p>I compared KNN and SVM on 1,000 labeled mushroom samples. In ten outer folds, KNN averaged 0.96 F1 for the poisonous class and SVM averaged 0.95.</p>
                 </div>
                 <figure class="project-cover course-cover course-cover-mushrooms">
                   <img src="assets/images/covers/course-mushrooms.webp" alt="Cultivated Agaricus bisporus mushrooms" width="960" height="720" loading="lazy" decoding="async">
                 </figure>
                 <div class="project-summary-footer">
                   <ul class="tags" aria-label="Topics and technologies"><li class="topic-tag" data-topic="ai-ml">Machine learning</li><li>Nested cross-validation</li></ul>
-                  <a class="project-link" href="projects/machine-learning-coursework.html#mushrooms-title" aria-label="See charts and notebook for mushroom classification">See charts and notebook <span aria-hidden="true">→</span></a>
+                  <a class="project-link" href="projects/machine-learning-coursework.html#mushrooms-title">Read the mushroom case <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
@@ -424,7 +424,7 @@
                 <div class="project-body">
                   <p class="project-label">UTFPR · Distributed systems coursework</p>
                   <h4>Batalha Naval</h4>
-                  <p>A distributed Battleship prototype with a Python client and room coordinator, backed by a multithreaded C server.</p>
+                  <p>I built a distributed Battleship prototype with a Python client, a room coordinator and a multithreaded C server.</p>
                   <p class="project-evidence">
                     <strong>Two-player matches</strong>
                     <span>Two TCP clients per room · one server thread per room</span>
