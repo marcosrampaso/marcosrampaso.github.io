@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Basket Analysis | Marcos Bezner</title>
+  <meta name="description" content="An association-rule recommender evaluated on historical online retail baskets, with temporal validation and an A/B test design.">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Market Basket Analysis | Marcos Bezner">
+  <meta property="og:url" content="https://marcosrampaso.github.io/projects/market-basket-analysis.html">
+  <meta property="og:image" content="https://marcosrampaso.github.io/assets/images/covers/market-basket-analysis.webp">
+  <link rel="canonical" href="https://marcosrampaso.github.io/projects/market-basket-analysis.html">
+  <link rel="icon" type="image/png" href="../assets/images/favicon-32x32.png">
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/case-navigation.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Marcos Bezner<span>.</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="../index.html#work">Projects</a>
+        <a class="nav-about" href="../index.html#experience">Experience</a>
+        <a href="../index.html#contact">Contact</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" hidden><span aria-hidden="true"></span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="case-main">
+    <a class="back-link" href="../index.html?topic=ai-ml#market-basket-analysis">Back to projects</a>
+    <p class="eyebrow">Personal project · Retail data mining</p>
+    <h1>Market Basket Analysis</h1>
+    <p class="case-lead">I mined product pairs from the UCI Online Retail dataset and tested whether association rules could recover a hidden item from a later basket more often than a popularity baseline.</p>
+
+    <figure class="project-cover case-cover">
+      <img src="../assets/images/covers/market-basket-analysis.webp" alt="On 6,139 later baskets, the rule recommender with a popularity fallback matched a hidden item in 10.07% of cases, compared with 9.19% for popularity alone." width="960" height="540" decoding="async">
+    </figure>
+
+    <section class="case-section" aria-labelledby="rules-title">
+      <h2 id="rules-title">From order lines to product rules</h2>
+      <p>I cleaned 541,909 transaction lines into 19,773 baskets, counting each product once per invoice. I found 8,061 pairs present in at least 100 baskets. I used support to measure reach, confidence to preserve the direction of each rule, and lift to account for product popularity.</p>
+      <p>I selected ten rules using purchases through August 2011 and evaluated them from September through November. Nine still met the original thresholds. This was a retrospective time split in a dataset I had already explored.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="evaluation-title">
+      <h2 id="evaluation-title">Offline recommendation test</h2>
+      <p>I revealed one product from each of 6,139 later baskets and asked each strategy to suggest one of the hidden items. Rules were available for 141 baskets (2.3%). On those same baskets, the association-rule hit rate was 44.68%, versus 6.38% for popularity. Using popularity as a fallback on the remaining baskets recovered 618 hidden items overall, compared with 564 for popularity alone.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="experiment-title">
+      <h2 id="experiment-title">From offline results to an A/B test</h2>
+      <p>A hidden-item hit shows that the suggestion matches a product already in a historical order. To measure the effect on purchases, I designed a test that would randomize eligible shoppers between popularity and rule-based recommendations. The notebook includes synthetic outcomes and illustrative revenue scenarios. Measuring actual incremental revenue would require live exposure and purchase data.</p>
+    </section>
+
+    <section class="case-section" aria-labelledby="source-title">
+      <h2 id="source-title">Reproduce the analysis</h2>
+      <p>Download the notebook and the UCI CSV. Save the CSV as <code>data/online-retail.csv</code> next to the notebook, then run it in Jupyter with pandas, NumPy, and Matplotlib. Dataset by Daqing Chen, licensed under CC BY 4.0.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="../assets/documents/online-retail-basket-analysis.ipynb" download>Download the notebook</a>
+        <a class="button" href="https://archive.ics.uci.edu/static/public/352/data.csv">Download the UCI CSV</a>
+        <a class="button" href="https://archive.ics.uci.edu/dataset/352/online+retail">View the dataset source</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Marcos Bezner · São Paulo, Brazil</p>
+      <nav class="footer-links" aria-label="Social links">
+        <a href="mailto:marcosbezner@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/marcos-bezner/">LinkedIn</a>
+        <a href="https://github.com/marcosrampaso">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
