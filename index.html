@@ -16,7 +16,7 @@
   <link rel="canonical" href="https://marcosrampaso.github.io/">
   <link rel="icon" type="image/png" href="assets/images/favicon-32x32.png">
   <script src="assets/theme.js"></script>
-  <link rel="stylesheet" href="assets/site.css?v=20261203-backend-cards">
+  <link rel="stylesheet" href="assets/site.css?v=20261203-skills-evidence">
   <link rel="stylesheet" href="assets/project-carousel.css?v=20261201-recruiting">
   <script src="assets/project-filters.js?v=20261203-backend-cards" defer></script>
 </head>
@@ -48,6 +48,7 @@
           <div class="hero-profile-links">
             <a href="assets/documents/marcos-bezner-curriculo.pdf" download>Résumé (PDF, Portuguese)</a>
             <a href="https://www.linkedin.com/in/marcos-bezner/">LinkedIn</a>
+            <a href="#services">Technical skills <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure class="hero-portrait">
@@ -440,6 +441,49 @@
         </div>
       </section>
 
+      <section class="section skills-section" id="services" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <h2 id="skills-title">Technical skills</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Data science &amp; machine learning</h3>
+            <p>I build recommenders, compare models against baselines and evaluate them on historical test sets.</p>
+            <ul class="tags" aria-label="Tools"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>SQL</li></ul>
+            <div class="skill-evidence">
+              <a href="projects/brazilian_ecommerce.html#recommendation-method" data-return="services">Olist recommender <span aria-hidden="true">→</span></a>
+              <a href="projects/market-basket-analysis.html#evaluation" data-return="services">Market Basket evaluation <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="skill-card">
+            <h3>Backend &amp; APIs</h3>
+            <p>I build REST APIs, SDKs and data integrations for automation and document processing.</p>
+            <ul class="tags" aria-label="Tools"><li>C#</li><li>ASP.NET Core</li><li>FastAPI</li><li>PostgreSQL</li></ul>
+            <div class="skill-evidence">
+              <a href="projects/vpn-broker.html#architecture" data-return="services">VPN Broker architecture <span aria-hidden="true">→</span></a>
+              <a href="projects/invoice-extraction.html#contribution" data-return="services">Invoice extraction API <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="skill-card">
+            <h3>Automation &amp; internal tools</h3>
+            <p>I automate browser workflows and build tools operators use to move cases through review, payment and reissue.</p>
+            <ul class="tags" aria-label="Tools"><li>RPA</li><li>Angular</li><li>TypeScript</li><li>Pub/Sub</li></ul>
+            <div class="skill-evidence">
+              <a href="projects/mottu-regulatory.html#automations" data-return="services">Mottu regulatory workflows <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="skill-card">
+            <h3>Cloud &amp; observability</h3>
+            <p>I containerize workers for Kubernetes and build dashboards and alerts for production workflows.</p>
+            <ul class="tags" aria-label="Tools"><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>Datadog</li><li>Loki</li></ul>
+            <div class="skill-evidence">
+              <a href="projects/rpa-core-job.html#production-scale" data-return="services">RPA production telemetry <span aria-hidden="true">→</span></a>
+              <a href="projects/mottu-regulatory.html#monitoring" data-return="services">Regulatory monitoring <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="section" id="experience" aria-labelledby="experience-title">
         <div class="section-heading">
           <h2 id="experience-title">Experience</h2>
@@ -491,12 +535,6 @@
           </article>
         </div>
 
-        <div class="skills-grid" id="services" aria-label="Technical skills">
-          <div><h3>Backend &amp; integration</h3><p>C#, ASP.NET Core, Python, FastAPI, Django, REST APIs, and RPA.</p></div>
-          <div><h3>Data &amp; machine learning</h3><p>Python, SQL, pandas, scikit-learn, PostgreSQL, and Oracle.</p></div>
-          <div><h3>Frontend &amp; cloud</h3><p>Angular 16, TypeScript, Docker, Kubernetes, Argo, Azure, and Terraform.</p></div>
-          <div><h3>Quality &amp; observability</h3><p>Jest, automated tests, CI/CD, Datadog RUM, Grafana, and Loki.</p></div>
-        </div>
       </section>
 
       <section class="section" id="education" aria-labelledby="education-title">

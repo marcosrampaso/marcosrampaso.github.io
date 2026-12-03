@@ -10,6 +10,7 @@
     if (link.classList.contains('back-link')) {
       url.hash = project;
       if (project === 'project-results') link.textContent = '← Back to results';
+      if (project === 'services') link.textContent = '← Back to skills';
     }
     link.href = url.href;
   }

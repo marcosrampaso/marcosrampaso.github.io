@@ -1195,25 +1195,43 @@ li + li {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 25px;
 }
 
-.skills-grid > div {
-  padding: 18px;
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 26px);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 7px;
+  background: var(--panel);
 }
 
-.skills-grid h3 {
-  margin-bottom: 6px;
-  font-size: 1rem;
+.skill-card h3 {
+  margin: 0;
+  font-size: clamp(1.12rem, 2vw, 1.45rem);
 }
 
-.skills-grid p {
-  margin-bottom: 0;
-  font-size: .89rem;
+.skill-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.skill-card .tags {
+  margin: 2px 0 auto;
+}
+
+.skill-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: .875rem;
+  font-weight: 600;
 }
 
 .contact-box {
@@ -1602,10 +1620,6 @@ iframecaption {
 }
 
 @media (max-width: 980px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 154px);
   }
