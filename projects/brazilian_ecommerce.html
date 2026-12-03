@@ -21,12 +21,12 @@
   <script src="../assets/olist-charts.js" defer></script>
   <script src="../assets/data/olist-category-catalog.js?v=20261202-retention" defer></script>
   <script src="../assets/olist-retention.js?v=20261202-retention" defer></script>
-  <link rel="stylesheet" href="../assets/site.css?v=20261201-recruiter-evidence">
+  <link rel="stylesheet" href="../assets/site.css?v=20261202-results-ui">
   <link rel="stylesheet" href="../assets/olist-case.css?v=20261202-retention">
   <link rel="stylesheet" href="../assets/olist-charts.css">
   <link rel="stylesheet" href="../assets/olist-impact.css">
 
-  <script src="../assets/case-navigation.js" defer></script>
+  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="../index.html">Marcos Bezner<span>.</span></a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="../index.html#work">Projects</a>
+        <a href="../index.html#project-results">Projects</a>
         <a class="nav-about" href="../index.html#experience">Experience</a>
         <a href="../index.html#contact">Contact</a>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" hidden><span aria-hidden="true"></span></button>
@@ -64,36 +64,22 @@
             <h2>Start here</h2>
             <a href="#resumo-pt-br" lang="pt-BR">Resumo em português</a>
             <a href="#executive-summary">Executive summary</a>
-            <a href="#insights">What to test first</a>
           </div>
           <div class="olist-index-group">
             <h2>Customers</h2>
             <a href="#recommendation-demo">Try the recommender</a>
-            <a href="#category-catalog">Browse the catalog</a>
-            <a href="#recommendation-method">How the ranking works</a>
             <a href="#late-delivery-benefits">Benefits after a late order</a>
-            <a href="#benefit-pilot">How to run the pilot</a>
             <a href="#eda">Who came back</a>
-            <a href="#feature-engineering">What the model knew</a>
-            <a href="#modeling">Repeat-purchase models</a>
-            <a href="#outreach-demo">Outreach shortlist</a>
           </div>
           <div class="olist-index-group">
             <h2>Delivery</h2>
+            <a href="#olist-hero-evidence">Delays flagged in the July replay</a>
             <a href="#delivery-workflow">Carrier checkpoint</a>
             <a href="#delivery-impact">Impact simulator</a>
-            <a href="#rating-impact">Effect on ratings</a>
-            <a href="#delivery-risk">Risk at order approval</a>
           </div>
           <div class="olist-index-group">
             <h2>More analysis</h2>
             <a href="#olist-analyses">All models</a>
-            <a href="#review-analysis">Review themes</a>
-            <a href="#experience-clustering">Customer groups</a>
-            <a href="#order-forecast">Demand forecast</a>
-            <a href="#delivery-performance">Delivery performance</a>
-            <a href="#category-quality">Product quality</a>
-            <a href="#marketplace-features">Features by stage</a>
             <a href="#reproduce">Code and data</a>
           </div>
         </div>
@@ -115,8 +101,8 @@
       </div>
     </figure>
 
-    <section class="case-section" id="resumo-pt-br" lang="pt-BR" aria-labelledby="resumo-pt-br-title">
-      <h2 id="resumo-pt-br-title">O que eu faria com esses dados</h2>
+    <details class="case-section olist-portuguese" lang="pt-BR">
+      <summary id="resumo-pt-br">Resumo em português</summary>
       <p><strong>Começaria pela categoria da primeira compra.</strong> A regra sugeriu pelo menos uma categoria comprada depois por <strong>68 de 103 clientes</strong> que voltaram. A Random Forest empatou em acertos. A lista de populares acertou 44.</p>
       <p><strong>Testaria um benefício depois do atraso.</strong> Em 90 dias, voltaram <strong>1,09%</strong> dos clientes que receberam no prazo e <strong>0,69%</strong> dos que receberam atrasado. Um piloto com sorteio ajudaria a saber se um cupom ou crédito de frete traz recompra suficiente para pagar o benefício.</p>
       <p><strong>Tentaria evitar o atraso antes disso.</strong> Em julho de 2018, meu modelo sinalizou 31 entregas que acabaram atrasando. A regra por rota sinalizou 23, com 260 revisões para cada método.</p>
@@ -125,7 +111,7 @@
         <a href="#late-delivery-benefits">Ver piloto de benefícios</a>
         <a href="#delivery-impact">Simular prevenção</a>
       </div>
-    </section>
+    </details>
 
     <section class="case-executive" id="executive-summary" aria-labelledby="executive-heading">
       <h2 id="executive-heading">Executive summary</h2>

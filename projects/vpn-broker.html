@@ -59,7 +59,7 @@
     }
   </style>
 
-  <script src="../assets/case-navigation.js" defer></script>
+  <script src="../assets/case-navigation.js?v=20261202-results-ui" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,7 +67,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="../index.html">Marcos Bezner<span>.</span></a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="../index.html#work">Projects</a>
+        <a href="../index.html#project-results">Projects</a>
         <a class="nav-about" href="../index.html#experience">Experience</a>
         <a href="../index.html#contact">Contact</a>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" hidden><span aria-hidden="true"></span></button>
@@ -171,7 +171,8 @@
       <p>I took the VPN Broker from a pilot in Mexico to six production Kubernetes deployments of the automation system, with VPN access in Brazil, Mexico, and the United States. A 15-day snapshot recorded 46 automation workflows using the service.</p>
       <p>I tracked lease requests and fallback behavior in Datadog to monitor adoption and connection reliability. For an AI feature, I would follow the same rollout practice and add checks for suggestion quality, coverage, and how often people correct the output.</p>
       <p>The chart compares the 2026 pre-rollout baselines with the production snapshot measured on November 25. The reductions are relative to each baseline. Mexico counts VPN failures in robot results. Brazil counts automation errors from all causes in Datadog, with November 3–4 excluded due to an automation registration-error spike. Brazil’s error rate had already started falling before rollout.</p>
-      <p id="mexico-vpn-failures">In the seven days through November 21, 2026, Mexico logged <strong>40 VPN failures across 6,859 runs</strong>. At the pre-rollout rate of 7.1%, about <strong>487 failures</strong> would be expected over the same number of runs.</p>
+      <h3 id="mexico-vpn-failures">Mexico VPN failures · 7.1% to 0.6%</h3>
+      <p>In the seven days through November 21, 2026, Mexico logged <strong>40 VPN failures across 6,859 runs</strong>. At the pre-rollout rate of 7.1%, about <strong>487 failures</strong> would be expected over the same number of runs.</p>
     </section>
 
     <section class="case-section" id="presentation">
